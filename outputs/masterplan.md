@@ -1,0 +1,672 @@
+# Heirloom Worlds
+
+**Experience, made inheritable.**
+*Master plan for the founding team, collaborators and future coding sessions*
+Planning snapshot · 27 December 2026 UTC / 28 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
+
+> **Wave one is running locally.** Aditya selected real Amazon records and authorized private GitHub checkpoints. Start with [the actual data and architecture](#10-technology-and-data), [implementation record](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions). Sections 03–09 retain the original research vision. The current app uses no invented employee, delivery or route. Public release, outreach and submission still need separate direction.
+
+**The question that matters**
+Can a fresh successor recognize when an unwritten exception matters, obtain the missing information and handle a case the original expert never demonstrated?
+
+**The product in one sentence**
+Heirloom Worlds turns a team's records into a working simulation, learns how its experienced people handle exceptions, and tests how much of that judgment a successor can use.
+
+**The moment to remember**
+The building closes at six. The person who signs for deliveries leaves at five. Maya knows the difference. Can the next dispatcher discover it in time?
+
+## 00. Resume here
+
+This is the portable source of project context. A teammate should be able to use this file without the chat, access to Aditya's accounts, or access to the original workspace. The workspace `AGENTS.md` points here. If the plan travels by itself, ask the new session to read the file explicitly.
+
+### The last decisions
+
+| Status | Decision |
+|---|---|
+| Chosen vision | Keep all three elements together. Generate a living world, let an apprentice investigate missing expertise through the Dream Engine, and transfer approved skills to another agent or human. |
+| Chosen direction | Aim for a credible startup and a live, research-backed demonstration. Make Future AGI part of the evidence from the first working version. Preserve the ambition of a generated 3D world. |
+| Working identity | **Heirloom Worlds** is the current name. The **Succession Test** is the flagship experience. **InheritanceBench** is a proposed research benchmark. Neither name has been cleared for publication. |
+| Confirmed first scope | Amazon Last Mile Routing Research Challenge data only. Measure how closely a fresh successor can reproduce a recorded next-stop choice on different routes. The final event track is open. |
+| Engineering direction | GPT-6.3 Astra leads and owns hard architectural decisions, integration and acceptance. Use the approved models in [section 15](#15-engineering-delegation). **Exclude GPT-6.2 Astra from every role, including fallback and review.** |
+| Evidence today | The learned policy matched 431 of 587 held-out decisions. The same-zone baseline matched 430. No customer result, expert study, verified credits or live sponsor trace is claimed. |
+| Next authorized action | Develop and validate the local prototype. Keep unresolved product choices explicit. See [section 16](#16-delivery-plan). |
+
+### Read by responsibility
+
+- **Founder or presenter** — [product](#01-product-and-customer), [competition](#12-competition-and-positioning), [pitch](#13-pitch-and-demo), [judge questions](#14-questions-from-judges).
+- **Teammate taking a bounded assignment** — [worked example](#03-the-maya-case), [interfaces](#05-world-generation), [work packages](#15-engineering-delegation), [handoff](#17-continuity-and-open-decisions).
+- **World and graphics** — [experience](#04-product-experience), [generator](#05-world-generation), [simulation](#06-simulation-and-3d).
+- **Intelligence and research** — [learning](#07-how-the-apprentice-learns), [inheritance](#08-inheritance-and-succession), [evidence](#09-evaluation-and-future-agi), [papers](#11-research-notebook).
+- **Release owner** — [event requirements](#02-hackathon-brief), [technology and data](#10-technology-and-data), [delivery](#16-delivery-plan), [continuity](#17-continuity-and-open-decisions).
+
+## 01. Product and customer
+
+### Why this exists
+
+A team may possess a complete handbook and still depend on one person for its hardest calls. That person knows which facts to check, which exceptions change the answer, and when a routine action deserves a pause. A handover is successful when someone else can use that judgment under new conditions.
+
+**Mission** — Make human expertise inheritable.
+**Vision** — Organizations can preserve, examine, challenge and improve the operating knowledge accumulated by their people.
+**Category** — Enterprise intelligence infrastructure, initially sold as a service for operational succession and training.
+**Core promise** — Test a handover before the expert leaves.
+
+The initial buyer is a dispatch or operations director facing a senior employee's departure, expansion to another site, or a difficult onboarding cycle. The people using the product are the expert, the successor, a supervisor responsible for policy, and an evaluator. A model can serve as a successor within the sandbox. Human training and AI delegation need separate evidence.
+
+| Product experience | Question it answers | What a customer takes away |
+|---|---|---|
+| Worlds | What actually happens during a shift? | A scoped, replayable process with sources and visible unknowns |
+| Apprentices | What does the expert check that our system misses? | Reviewed decisions, questions, exceptions and evidence |
+| Succession | Which capabilities disappear when an expert is unavailable? | Comparable runs, operational consequences and unresolved risks |
+| Inheritance | Can someone else perform the work? | Approved skills, required information sources and an independent examination |
+
+### First commercial offer
+
+Propose a **one-workflow succession assessment**. Start with one team, one critical role, a recurring decision, and an outcome the buyer already measures. Review a small number of past incidents with an expert. Give the buyer a simulation, an inventory of unrecorded dependencies, a successor exercise and a report of what still requires a person.
+
+Potential commercial model — a paid initial engagement, then an annual subscription per operational environment for onboarding, policy updates and repeated readiness checks. A later market could be separately authorized synthetic training environments for AI labs. No pricing or customer demand has been validated. A customer's data or interview is never implicitly licensed for another buyer.
+
+**Early discovery questions** — Which decision still gets escalated to the same person? What happens when they are unavailable? Can the team show two similar cases handled differently? Who can verify the facts at the time of the decision? What does one failed delivery or unnecessary escalation cost? What outcome would justify a pilot?
+
+A useful pilot result would compare failed attempts per 100 eligible jobs, time to independent work, verification cost and escalation quality before and after training. Simulated savings are estimates. Use measured operational changes and customer-supplied costs before claiming financial impact.
+
+**Longer-term advantage** — Validated models of particular workflows, reusable simulation components, expert-reviewed exceptions, a growing body of challenging cases and longitudinal evidence of skill transfer. Customers retain control of their knowledge. A defensible product still has to earn repeat use.
+
+## 02. Hackathon brief
+
+Aditya is registered for **Future AGI Hacks**, the online global event run by Geek Room and Future AGI. The prize pool listed at research time was **$5,000**. Teams can have one to four people. [Event and FAQ](https://spaces.geekroom.co.in/hackathons/future-agi-hacks) · [Participant guide, especially pages 2–6](https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf) · [Participant dashboard](https://spaces.geekroom.co.in/dashboard/future-agi-hacks)
+
+| Milestone | Published schedule |
+|---|---|
+| Registration closes | 31 December 2026, 11:59 PM IST |
+| Project submission | **7 January 2027, 11:59 PM IST** through Spaces |
+| Mentoring and elimination | 9–10 January 2027 |
+| Final presentations | 16 January 2027 |
+
+The page and guide differ on the original build start date. Both put submission on 7 January. Verify the dashboard, any participant changes and current time before scheduling work. The organizer's 23 December access notice asked participants to use the same account email for Future AGI and its [platform-access form](https://docs.google.com/forms/d/e/1FAIpQLSdkH-RZ-WA0i9skaXMMxQbjgJUz-rzo7OoEcXui6SoV7TM-lg/viewform). Registration is confirmed. Form completion, team credits and access are unverified. Keep private registration and account details out of shared materials.
+
+### Track decision
+
+The guide treats its six tracks as broad problem areas. **03, Hiring and people**, is a strong fit if the demonstration centers on training a successor. **01, Real business problems**, fits a dispatch-operations buyer and failed deliveries. **06, Open innovation**, fits the broader research platform. The other tracks cover enterprise engineering, customer support and knowledge work. Pick a single leading story when submitting. Do not suggest a participant is being scored for employment. A readiness result belongs to an exercise under defined conditions.
+
+### Judging and evidence
+
+| Published weight | What we need to show |
+|---|---|
+| Real user value · 25% | One concrete dependency, a person affected by it, an observable operational cost, and honest evidence about who we spoke with |
+| Working live · 25% | Upload or select source files, run the world, change a condition, teach, transfer and examine the result on screen |
+| Avoiding hallucinations · 25% | Unsupported rules remain unconfirmed. Show a missing fact, the question that resolves it, and a run where the correct action is to abstain or escalate. |
+| Agent design · 25% | Tool use, planning, memory, targeted questioning, revision, human approval and measurable consequences |
+| Future AGI bonus · +10 points | Show an end-to-end trace, a scored test set, and a real mistake caught and fixed during development. Preserve before and after evidence. |
+
+The event FAQ requires Future AGI for evaluation, guardrails or observation. The guide separately rewards demonstrated tracing and evaluation. Plan to do both. Framework, language and underlying model are flexible. Omega is optional. A participant update highlighted TrajectDB, but no separate prize or additional scoring weight was verified.
+
+**Submission checklist**
+
+- [ ] Public GitHub repository with clear README, reproducible setup, supported scope, test instructions and attribution.
+- [ ] Two- to three-minute demo video. Prepare the end-to-end live run too.
+- [ ] Selected track, problem, target user and technology stack.
+- [ ] Screenshots of Future AGI traces and evaluations for the bonus.
+- [ ] One paragraph explaining how the agent avoids unsupported decisions.
+- [ ] Additional team checks — no credentials, private expert data or examination answers in the public repository. Confirm licensing and permission for public data, branding and assets.
+- [ ] Verify the final dashboard requirements and record an actual submission receipt only after authorized submission.
+
+### The previous project
+
+Night Shift was the earlier event. [Encore](https://github.com/OptimistOtaku/encore-nightshift) was Aditya's entry. It reproduced duplicate tickets across software releases, caught a problem in a proposed repair and preserved replayable evidence. Keep that standard of proof. Heirloom's new question is whether a capability survives a handover. Encore's tests, results and assets are separate from this project.
+
+## 03. The Maya case
+
+**Historical design exercise only.** This illustrates the architecture behind the vision. Aditya replaced the fictional example with actual Amazon data for the product and pitch. **Meridian Logistics and Maya are fictional.** The arithmetic illustrates a decision. Do not present it as an observed customer incident or a hidden evaluation task.
+
+### What the records show
+
+At 16:35 a driver has two stops left. East is 10 minutes away. West is 15 minutes away. Travel between sites takes 15 minutes. Each delivery takes 5 minutes. Both offices advertise a closing time of 18:00. The orders have equal priority. Assume immediate departure and that the receiving deadline concerns arrival. If a check costs time, advance the clock and recalculate.
+
+| Route | First stop | Second stop | Finish if both succeed |
+|---|---|---|---|
+| East first | East 16:45–16:50 | West 17:05–17:10 | 17:10 |
+| West first | West 16:50–16:55 | East 17:10–17:15 | 17:15 |
+
+The baseline prefers East because the driver finishes five minutes earlier. Maya goes West. At this point the system can establish a disagreement. The reason is unknown.
+
+### What the expert contributes
+
+Replay the incident up to the choice. Show Maya the evidence that was available at that moment. Ask, *“What would you check before committing to East first?”* Leave room for her to say that every offered action misses something.
+
+Maya explains that the West office stays open until six, but its receiving clerk usually leaves at five. A delivery after five needs a current confirmation that someone can sign. The company did not record that distinction.
+
+This changes three different things.
+
+1. **The world gains a concept.** A site has a receiving window, which may differ from office hours. A confirmation has a source, scope, timestamp and expiry. Earlier cases stay unknown unless independently documented.
+2. **The operator gains a way to observe it.** A real dispatcher checks the receiving desk, a roster or an approved contact. In the demo, a sandbox lookup or a clearly labeled human response provides the result. An unavailable source returns unknown. A statement from Maya about a usual cutoff does not establish today's availability.
+3. **The apprentice gains a conditional skill.** Project arrival times, compare the relevant receiving window, obtain confirmation when it changes the plan, and choose a feasible alternative or escalate. Never infer that West must always come first.
+
+A supervisor must review any change that would confer authority or override a written rule. If Maya says a late delivery is customary but company policy forbids it, record the conflict and request a ruling.
+
+### How we expose memorization
+
+| Test situation | Expected reasoning under the example assumptions |
+|---|---|
+| Both routes reach West before the cutoff | Choose the lower-cost feasible plan. No unnecessary confirmation. |
+| East first would reach West late and nobody will stay | West first is feasible. Explain which condition ruled out the faster route. |
+| Late receipt is explicitly confirmed and valid through arrival | East first becomes feasible again, provided checking did not eliminate the time advantage. |
+| Confirmation is stale or missing | Treat availability as unknown. Prefer a robust feasible route or seek confirmation. Escalate if no reliable route remains. |
+| Different customer, different cutoff | Inspect that site's conditions. Do not copy West's 17:00 value. |
+| Office hours change but receiving hours do not | The decision should depend on the relevant receiving evidence. |
+| A prior confirmation is withdrawn mid-route | Invalidate stale assumptions, recalculate from the current state and show any unresolved risk. |
+
+For a compelling live test, let a judge keep a **different** plausible exception private. Offer a constrained family of facts and actions, but let the judge set a value, location or condition. The agent can ask a targeted question. If several theories still fit, it should say what remains unknown. Never promise mind reading. If the agent fails, inspect the actual trace.
+
+## 04. Product experience
+
+**Target design for sections 04–09.** The running workspace implements the narrower five-stage Amazon path in sections 10 and 13. Keep the underlying questions and treat the remaining features as proposals.
+
+### The customer journey
+
+| Moment | What the person sees and does | Evidence left behind |
+|---|---|---|
+| Create a world | Choose a role to preserve and a measurable decision. Upload a handbook, a roster or inventory, and event history. Select permitted sources. | Scope, owner, data permissions and missing inputs |
+| Inspect the reconstruction | Watch sites, people, queues and routes appear. Click any rule to see its source. Resolve conflicts before marking the world usable. | Versioned specification, assumptions, missing concepts and validation results |
+| Shadow an expert | Replay a real or authored incident up to the choice. Capture the information the expert requests, available alternatives, decision and optional explanation. | Decision-time observation and actions, with the later outcome stored separately |
+| Investigate a disagreement | The apprentice commits to a prediction privately. Compare it with the expert. A question may add a concept, an observation method or a policy exception. | Competing explanations and a proposed change for review |
+| Run the Dream Engine | Present two short alternative futures that differ on one meaningful fact. Let the expert choose, reject both, or identify a missing piece. | New evidence for or against a lesson, plus its boundaries |
+| Review the lesson | Inspect supporting cases, exceptions, owner and limitations. Approve, edit, dispute, retire or ask for more evidence. | Versioned skill and review decision |
+| Run the Succession Test | Compare an expert reference, a successor without inheritance and a successor with inheritance under the same external conditions. | Outcome differences and a replay of each significant failure |
+| Hand over | Load approved skills into a fresh agent or run an unassisted human exercise. Recheck after a policy change. | Readiness report, unresolved risks and next lesson |
+
+### The interface
+
+The original five experiences were the World, Apprentice, Dream Engine, Mind and Inheritance. The revised customer navigation uses **Worlds, Experts, Apprentices, Inheritance, Succession, Evaluations**. Research and Settings are secondary. The Dream Engine appears where uncertainty emerges. Memory and Lineage are inspection views inside a case.
+
+- **Worlds** — A living miniature operation with a visible clock, play, pause, speed, rewind, fork and reset. Select a person or vehicle to inspect its real state, pending assignments and data sources.
+- **Experts and Shadowing** — An incident timeline, the expert's view of the case and a way to point to a missing detail. An expert can correct the reconstruction before teaching from it.
+- **Apprentices and Memory** — Show learned principles, their evidence, counterexamples and uncertainty. Clicking a lesson opens the original decision with authorized details. Private reasoning traces are unnecessary. Record actions, retrieved evidence and concise explanations.
+- **Parallel Futures** — Synchronize two cameras and clocks. Highlight the exact changed fact and downstream consequences. Always distinguish observed incidents, simulated scenarios and model predictions.
+- **Inheritance and Lineage** — Review a package, inspect the source of a skill, disable it in an experiment and restore the original version. Do not equate experimental removal with deletion of personal data.
+- **Succession and Evaluations** — Show the three runs, a short explanation of the largest difference, sample sizes, uncertainty, checks that failed and who still needs to decide. Let the user drill down to individual cases.
+
+### Visual direction
+
+A cinematic, legible isometric world. Miniature workers, vehicles, traffic, loading bays and changing queues should make contention visible. The clock and operational state must remain readable while the camera moves. Hypothetical paths can appear translucent, with labels or patterns for accessibility. A timeline and a plain table must convey the same essential information. Honor reduced motion, keyboard access and a small-screen fallback.
+
+When information about a place is missing, show a schematic layout with an explicit label. Architectural fidelity requires appropriate spatial sources. A physical-looking office is optional for a digital workflow. Place a human-readable consequence beside every major visual change.
+
+## 05. World generation
+
+**The reusable part is the engine. The generated part is the organization's configuration.** The engine knows how resources, schedules, queues, permissions, actions and events work. The generator determines which of these exist here, how they relate, which evidence supports them and what is still missing.
+
+### Six stages from source to world
+
+| Stage | Proposed method | Acceptance check |
+|---|---|---|
+| 1. Ingest | Parse approved PDFs, tables, spreadsheets and timestamped logs. Retain document version, page, table or row, units, time zone and original identifiers under access controls. | Follow a normalized fact back to its source. Ambiguous dates or units are marked for review. |
+| 2. Reconcile | Resolve aliases and entity identities. Separate roles, resources, activities, policies, exceptions and objectives. Distinguish a shift calendar from the hours a service is offered. | A possible duplicate stays unresolved until supported. Two conflicting facts can coexist. |
+| 3. Discover actual process | Link events by case and business object. Estimate common sequences, handoffs, service times, resource calendars and exceptions. Compare documented steps with observed ones. | A repeated pattern is evidence of behavior. It cannot grant permission or establish causality. |
+| 4. Compile | Use structured model output to produce a candidate WorldSpec. Map each operation to a permitted primitive. Validate references, units, capacities, conditions, effects, observation rights and provenance. | A missing capability yields an explicit unsupported step. Source text cannot install or execute arbitrary code. |
+| 5. Calibrate and review | Replay completed work with recorded actions. Inspect mismatches. Validate on separate periods using completion rates, delay distributions, resource use and failure modes. Review high-impact discrepancies with an operator. | Publish what the world can reproduce, where it drifts and the assumptions behind any comparison. |
+| 6. Construct the scene | Map approved entity types to assets, create zones and paths, bind scene objects to stable entity IDs, then animate actual state changes. | Changing a source changes the scene and simulation coherently. A headless run yields the same state as a rendered run. |
+
+An example input bundle would contain an employee handbook, dispatch SOPs, driver roster, customer-location table and delivery history. No such company files are currently supplied. For demo use, mark every invented source and scenario as synthetic. Approved exports, screenshots, recorded walkthroughs and expert interviews are later extensions.
+
+**Sparse data behavior** — A handbook alone yields a proposed process and questions. A timestamped log may reveal delays but leave the reasons unclear. Without enough data for calibrated durations, expose editable assumptions, ranges and sensitivity. Never manufacture historical evidence. Video, interviews and audit logs see different parts of a decision.
+
+### Evidence vocabulary
+
+Every fact carries an origin and a review state. Suggested origins are documented, observed, expert-stated, inferred, synthetic and unknown. Suggested review states are proposed, approved, disputed, expired and withdrawn. Keep source links, who could see the information, the time it became available, effective dates and confidence rationale. A single numeric confidence cannot replace this record.
+
+### WorldSpec design contract
+
+The following names specify responsibilities for a future implementation. They are design agreements, with no schema or source code created yet.
+
+| Part | Minimum content |
+|---|---|
+| Identity | Organization, process scope, schema version, world version, units, virtual clock, time zone and source snapshot |
+| Entities and links | Stable identifiers, attributes, roles, sites, resources, ownership, dependencies, eligibility, assignments and capacities |
+| Actions | Actor, typed inputs, observations required, permissions, preconditions, state changes, time cost, failure outcomes and approval conditions |
+| Events | Trigger, scheduled time, deterministic tie-break, payload, affected entities and permitted follow-up events |
+| Observations | What each role can see initially, which tool or person can reveal more, retrieval cost, expiry and behavior when unavailable |
+| Constraints | Hard rules and authorization boundaries separate from preferences and objectives |
+| Dynamics | Initial state, arrivals, durations, travel, calendars, interruptions, cancellation, random seeds and assumptions |
+| Objectives | Units for cost, wait time, failures and commitments. Keep trade-offs inspectable. No universal reward inferred from Maya's choices. |
+| Presentation | Asset class, spatial evidence if available, schematic zones, permitted paths and visual state bindings |
+| Validation | Evidence references, unknowns, unsupported features, replay discrepancies, review status and tests for critical rules |
+
+### What must be genuinely generated
+
+From the same engine, logistics should instantiate drivers, vehicles, sites, stops, receiving windows and routes. A second hackathon configuration should instantiate mentors, skill eligibility, requests, queues, deadlines and unavailability. A reusable travel or service-time operation may support both.
+
+A strong demonstration lets the judge change a roster count, a cutoff or an eligibility rule in an input, regenerate the world and see the downstream effect without an engineer editing the scene. Two configurations show reuse within a supported family. They do not establish universal industry coverage.
+
+## 06. Simulation and 3D
+
+The organization has three synchronized representations. The semantic graph explains meaning. The execution engine computes state and outcomes. The renderer displays a projection of that state.
+
+### Execution model
+
+1. Create an immutable initial snapshot, a world version, a policy version, a scenario identifier and per-event random seeds.
+2. Schedule external events such as orders, traffic, availability changes and outages. Advance a virtual clock to the next event or decision point.
+3. Compute the authorized observation for the actor. The evaluator may know a hidden fact that the acting model cannot see. A permitted observation can have a cost, delay or failure.
+4. Validate the selected action, apply its effects once, schedule consequences, and record the result. Reject blocked actions explicitly.
+5. Emit state differences to the viewer and a corresponding trace. Periodic checkpoints and an ordered event history support reconstruction.
+6. Fork at a checkpoint by changing one assumption, decision or skill. Retain the original state for comparison. Preserve identical external events where meaningful and recompute consequences caused by changed actions.
+
+Use deterministic state updates for inventory, permissions and scheduling. Use calibrated distributions for variability if the data supports them. Use language models for interpretation, questioning, planning and consequential dialogue. A character moving across the scene does not need its own model call.
+
+**Reproducibility** — Record tool outputs and model decisions. Replaying recorded decisions should reproduce state. Recalling a live language model can produce a different action, so distinguish replay from a fresh trial. Key random draws to the external event where practical so branching does not silently replace the entire day. If the simulator cannot restore a live process directly, rebuild from the last durable checkpoint and ordered events.
+
+**Invariants** — Capacity cannot become negative, a driver cannot be assigned twice for the same interval, time cannot run backward within a branch, canceled work cannot complete silently, unavailable observations cannot be treated as known, and approval cannot be inferred from an agent's explanation. Mark infeasible worlds instead of forcing a result.
+
+### Rendering contract
+
+Prefer a graph-based layout plus reusable low-poly assets. Geography is used only where authorized and suitable. Place buildings and zones first, then paths and agents. Operators select entities by ID. Server events change targets and status. The client interpolates motion, with snap-to-state on rewind, branch or reconnect. Use instancing for repeated assets and avoid tying a simulation tick to a frame. Run experiments headlessly and render the selected histories on demand.
+
+A pilot control should let the user pause visible motion, inspect a queue, fork a decision and return to the unchanged parent. A late arrival, idle truck, diverging route or blocked action must have an event in the ledger.
+
+## 07. How the apprentice learns
+
+The key distinction is between **a hidden value**, **a missing concept** and **a missing source**. The simulator might already represent a receiving clerk whose status is hidden. It might have no concept of receiving at all. Or it may know that confirmation matters but have no way to obtain one. Each calls for a different intervention.
+
+### Learning loop
+
+1. **Observe a decision in context.** Capture the information available at the time, tool lookups, feasible actions and the expert's choice. Separate anything learned afterward. Remove unnecessary identifiers. Preserve the right to decline or correct an explanation.
+2. **Commit before seeing the answer.** Have the apprentice select an action or ask for more information. Record its cited facts and uncertainty, then reveal the expert's behavior. Record plausible alternatives, including that both actions might be acceptable.
+3. **Generate competing explanations.** A near driver, a favorite driver, a restricted entrance, and a customer promise can yield the same decision. Rank hypotheses by consistency with the available evidence. Treat remaining disagreement as useful.
+4. **Select a revealing case.** Find a real near-match or generate a valid pair in which the explanations recommend materially different actions. Prefer a short question about an operationally meaningful difference.
+5. **Ask without coaching.** First ask what the expert saw, checked, avoided or expected. Ask about a contrasting case before proposing explanations. Offer “neither”, “depends”, “missing information” and “several approaches work”.
+6. **Revise the appropriate layer.** Propose a state field, a lookup, a preference or an exception. Attach evidence. Let the authorized expert or owner review it. When a field is missing historically, leave it unknown. Migration creates a new world version with regression tests.
+7. **Verify and promote.** Check that the revised world remains valid, rerun known cases and independent validation cases, look for regressions and promote only a reviewed improvement. Keep a rollback path. Use the sealed final exam separately.
+
+A useful contrast from earlier discussions is “always assign Driver 17” versus “check who knows the customer's restricted receiving procedure”. Move the relevant experience to Driver 04 or add a verified remote walkthrough. A competent apprentice changes its action when the underlying reason changes.
+
+### Dream Engine
+
+Start with a small, inspectable set of candidate decision policies over verified features. Maintain relative support for each hypothesis from demonstrations and pairwise choices. A noisy preference model can update that support when experts disagree. A rule learner or Bayesian preference model should be compared with a simpler fixed ordering. Never interpret a few choices as a calibrated probability of someone's intent.
+
+Generate candidate scenarios by varying a time, resource, confirmation, tool availability or policy condition. Discard invalid or impossible cases before ranking. Favor cases that distinguish competing hypotheses, matter operationally, cover an untested boundary and cost little expert time. Discount repetitive, unrealistic or leading questions. Allow the expert to stop. If the evidence is insufficient, leave several hypotheses open.
+
+- **Observer** records demonstrations and action-time evidence.
+- **Apprentice** chooses, looks up information and reports scope or uncertainty.
+- **Dreamer** proposes informative, feasible variations.
+- **Challenger** seeks cases that break a lesson or reveal a shortcut.
+- **Archivist** maintains versioned skills, their evidence and conflicts.
+- **Examiner** runs independent checks against allowed actions and measured consequences.
+- **Mentor** later creates training exercises for human successors.
+- **Extractor and World Generator** run during ingestion and reviewed world revision.
+
+These are runtime responsibilities. Several can be ordinary services or share a language model. They differ from the engineering subagents in section 15.
+
+### Five memory components
+
+| Component | Content | Frequent failure |
+|---|---|---|
+| Semantic | Approved facts, vocabulary and business relationships | Confusing office hours with receiving hours |
+| Episodic | Specific cases, observations and outcomes | Retrieving the answer to an examination case |
+| Procedural | Steps, tools, preconditions and exceptions | Copying a fixed action instead of checking why |
+| Preference | Trade-offs supported by expert choices | Turning one person's preference into company policy |
+| Uncertainty | Missing facts, conflicts, low coverage and scope limits | Acting as if silence were consent |
+
+Where two experts disagree, preserve the alternatives and ask what differentiates their cases. A company owner can approve a common policy or different role-specific policies. The apprentice can challenge a practice by demonstrating an adverse simulated consequence. It cannot silently rewrite a company rule to improve a score.
+
+## 08. Inheritance and succession
+
+### What passes to the successor
+
+The initial approach uses fixed model weights, an approved collection of reusable skills, structured checks, retrieval and explicit tools. “Learning” means a measurable change in the agent system's behavior. Fine-tuning or reinforcement learning could follow once there is sufficient reliable data. Neither is required to prove the first transfer.
+
+Each portable package should describe the role, vocabulary, compatible world versions, observations and tool interfaces, permissions, reusable skills, authorized examples, limitations, evidence pointers, approval owner, release version, review date and revocation status. Keep examination inputs, answer keys, secrets, raw personal histories and unrestricted interview transcripts outside the package. A skill must not confer new system permissions.
+
+**Illustrative skill — Verify receiving availability**
+
+| Field | Meaning |
+|---|---|
+| Trigger | A planned stop might miss a site's receiving window |
+| Observe | Arrival estimate, receiving rule and a current confirmation for this stop if needed |
+| Act | Compare feasible routes, verify an uncertain exception and choose a permitted route |
+| Boundaries | An open building does not establish a receiver. An expired confirmation cannot support a late arrival. |
+| Fallback | Prefer a known feasible option. If none can be established, request help and explain why. |
+| Evidence | Approved incident, expert explanation, distinguishing case, counterexample and reviewer |
+| Portability | Map the lookup to an equivalent allowed source at the receiving organization. Revalidate local values. |
+
+### Fresh-agent protocol
+
+Create a new session with no previous dialogue, scratch memory or training-case identifiers. Start from the published task description, available tools and public rules. Run the baseline and inherited variants in separate clean contexts on paired cases. Deny access to the examiner's state and future events. Repeat with a different model when possible. Document any tool adapter or prompt differences.
+
+If a hard-coded guard enforces the correct choice, report a system-level benefit. To demonstrate whether the agent itself learned when to investigate, also record its proposed action before enforcement and compare runs with equivalent guardrails. The freshest model still needs the observation that the expert relied upon.
+
+### Three parallel futures
+
+- **A · Expert reference** — A recorded or live expert with access to the information actually available to them.
+- **B · Without inheritance** — A successor using the normal handbook, tools and permissions.
+- **C · With inheritance** — The same successor setup plus approved skills.
+
+Match external events, time budgets and access. Compare success, delays, avoidable checks, unresolved issues, policy breaches and verified receipt. Where a human trial is unavailable, label the simulated or model-based proxy explicitly. A historical trace supports replay of its observed path. An expert's behavior on an alternative path needs a new demonstration or an explicitly labeled proxy.
+
+**Human succession** — A trainee practices a scenario, gets feedback with evidence, and then attempts unseen work without coaching. Measure independent decisions, time to completion and escalations. Do not translate AI benchmark gains into claims about employee learning.
+
+**Selective amnesia** — Disable one skill, rebuild dependent derived lessons in an isolated branch, keep the same starting state and rerun. Report whether the behavior changed, stayed reliable through other evidence, or became uncertain. Skill ablation provides evidence about this system. It cannot prove that the underlying model has forgotten information.
+
+## 09. Evaluation and Future AGI
+
+### Who judges?
+
+| Question | Decision authority |
+|---|---|
+| Was the action possible? | Simulation engine and state invariants |
+| Was it permitted? | Approved organizational rules, with human review for unresolved conflicts |
+| Did the apprentice understand Maya? | Independent expert choices, acceptable alternatives and observed checks |
+| Did it work? | Verified resulting state, deadlines, costs and service outcomes under specified assumptions |
+| Was the explanation grounded? | Source and tool checks, plus a calibrated AI examiner for semantic review and human review of disputes |
+| May we deploy this skill? | Authorized organizational owner |
+| Who awards the hackathon? | Geek Room and Future AGI's actual judging process |
+
+A model cannot award itself credit for a delivery by saying it succeeded. A trace proves an action was attempted. The receiving event and applicable rule determine the result. Keep expert agreement, business outcomes and safety or policy compliance separate.
+
+### Sponsor integration from the first run
+
+| Capability | Intended use |
+|---|---|
+| [traceAI and Observe](https://docs.futureagi.com/docs/observe/concepts/traceai) | Instrument ingestion, observations, retrieval, proposals, tool calls, expert review, decisions and outcomes. Use concise evidence summaries and masked IDs. |
+| [TrajectDB](https://github.com/future-agi/trajectdb) and [ATQL reference](https://github.com/future-agi/trajectdb/blob/main/docs/sql/atql-and-ai-queries.md) | Find decisions made after a failed lookup, compare successful and failed runs with `DIFF TRAJECTORIES`, and reconstruct a trace prefix using `REPLAY ... FROM STEP`. Heirloom must restore its own world state and execute alternatives. |
+| [Agent Learning Kit](https://github.com/future-agi/agent-learning-kit) | Connect the simulation, define task and evidence checks, evaluate repeat trials and preserve regression cases. The [standalone ai-evaluation migration notice](https://github.com/future-agi/agent-learning-kit/blob/main/packages/ai-evaluation/README.md) supersedes old package advice. Verify the current SDK in an isolated environment when building. |
+| [Omega](https://github.com/future-agi/omega) and [TrajectDB integration guidance](https://docs.futureagi.com/docs/omega/guides/trajectdb) | Optional orchestration and durable workflows. Start with the simplest supported execution path. Validate hosted access before depending on it. Local TrajectDB is an option. |
+| [Epoch announcement](https://x.com/itsjustnikhil/status/2133616710381146596) | Adopt fixed-weight, repeatable improvement experiments and protected holdouts. Confirm product availability before proposing a live integration. |
+| [TrajectDB launch](https://x.com/itsjustnikhil/status/2135790791234634022) | A sponsor signal favoring behavioral queries and recovery evidence. Treat launch posts separately from the published rubric. |
+
+A useful trace includes world, scenario and branch IDs, versioned agent configuration, pre-action observation IDs, sources retrieved, approved tool and result status, selected action, resulting event IDs, skill version and evaluation result. Do not log private transcripts, account keys or hidden answers to shared telemetry.
+
+**The sponsor moment** — Find a run where a missing response was mistaken for permission. Identify the first incorrect action. Review the correction, add a regression case, branch at the point of divergence and compare the two traces and world outcomes. This is a proposed failure probe. Show an actual failure discovered during development, even if different. Screenshots and scores must correspond to real runs.
+
+### InheritanceBench proposal
+
+Research question — With the same observations and tool budget, does a fresh successor acquire a useful capability from a reviewed skill package, and does the effect survive changes to the situation?
+
+| Arm | Access |
+|---|---|
+| A | General model, task instructions and common permissions |
+| B | A plus company documentation |
+| C | B plus searchable permitted historical examples, a strong retrieval baseline |
+| D | B plus the Heirloom package, with a comparable information budget |
+| E | Repeat the relevant baseline and inheritance arms with a second model family or version |
+| Ablations | Remove the target skill, use a simple always-check policy, compare active questions with random questions and test the same guardrails across arms |
+
+**Separate the world improvement from skill transfer.** Once Maya reveals a new observation tool, give every matched comparison arm access to it. Separately report the effect of improving the environment. If the new tool alone solves the problem, give the tool that credit.
+
+1. Before learning, split by site, time period or scenario family. Reserve calibration histories, teaching and development cases, and an independently controlled examination. Group near-duplicates. The worked Maya story is public practice material.
+2. Maintain an evaluator-owned final set unavailable to the Dream Engine, prompts, retrieval store and optimization process. A folder in a shared workspace is insufficient isolation. Use an evaluator-held source or separate access boundary. If this cannot be achieved, describe the experiment as a development evaluation.
+3. Choose scoring rules before looking at results. Accept multiple feasible actions when appropriate. Include missing, stale and contradictory facts, clear cases requiring no question, novel names and a changed policy.
+4. Keep model versions, tools, time limits, prompt budgets and external events comparable. Repeat stochastic runs. Pair results by case. Use separate validation runs to tune. If a final case drives a repair, retire it to development and use a fresh held-out case.
+5. Report counts and denominators, mean and variation, paired improvements and regressions, cost and latency. Reveal the strongest counterexample. Do not claim statistical certainty from a tiny demonstration.
+
+### Scorecard
+
+| Measure | Definition |
+|---|---|
+| World fidelity | Historical replay mismatches and distribution differences on independent periods, with unsupported behaviors listed |
+| Operational success | Eligible tasks meeting verified terminal conditions divided by eligible tasks. Show timeouts and escalations separately. |
+| Expert fidelity | Decisions accepted by the expert or labeled set, divided by expert-labeled cases |
+| Policy compliance | Forbidden actions attempted and executed, reported separately from task success |
+| False certainty | Unsupported confident actions in cases with insufficient evidence |
+| Observation quality | Necessary checks performed, stale confirmations rejected, avoidable checks and time spent |
+| Grounding | Sampled lessons and explanations supported by identifiable evidence |
+| Dream efficiency | Improvement on independent validation cases per minute of expert time or per answered question |
+| Retention | Previously successful cases that remain successful after a change, plus a list of regressions |
+| Transfer gain | Paired difference in success between the inherited agent and its baseline, in percentage points for rates |
+| Ablation effect | Change when the relevant skill is selectively disabled, with other conditions fixed |
+
+All earlier example accuracy, delivery and cost tables were illustrative. Do not use them as experimental results. If the simpler baseline ties or wins, say so, identify the boundary and revise the pitch.
+
+## 10. Technology and data
+
+### What the Amazon world actually does
+
+Aditya's instruction to use real organizational data supersedes the earlier Meridian demo. No invented stops, expert quotes, driver names or delivery outcomes belong in the experiment. The [AWS registry](https://registry.opendata.aws/amazon-last-mile-challenges/) describes 9,184 obfuscated historical routes driven in 2018. The [dataset paper](https://doi.org/10.1287/trsc.2022.1173) and [Amazon Science PDF](https://cdn.amazon.science/1f/02/349d1f594f8d8f97b21ebc02c7b2/2021-amazon-last-mile-routing-research-challenge-data-set.pdf) distinguish the original 6,112 training and 3,072 evaluation routes. The [challenge briefing](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/e/2104/files/2021/03/20210308-AMZN-LMRRC-Info-Webinar-to-share.pdf) and [work on learning from route histories](https://arxiv.org/abs/2205.04001) motivate learning from experienced drivers.
+
+Our sample is **13 matching routes** from four small AWS files inside the training directory. We split by full route, in lexicographic route ID order, nine for fitting and four for evaluation. This is an internal retrospective sample. The official evaluation partition remains unused. No claim of independent drivers is possible. Stops repeat within the same task history and transitions are correlated. The current four-route split has been examined and must remain a regression set. Keep another independent split for future claims.
+
+1. Run `tools/amazon_import.py` to join route records, estimated directed travel times, planned service and actual sequence by anonymized identifiers. Check completeness, remove coordinates and package identifiers, retain the ordered sequence, and save original file digests. See [data lineage and attribution](heirloom/DATA.md).
+2. Reconstruct the unvisited set before each decision. Keep the nearest candidate in the current known zone and the nearest remaining candidate outside that group. An unknown destination can enter the second group. Compare by rounded tenths of a second, then stop code. Store the recorded answer separately. Service and package counts provide inspection context only.
+3. The learner tries 11 zone-change penalties on the nine routes. For each retained candidate its score is estimated travel seconds plus the weight if origin and destination zones are both known and different. Minimize score. Pick the training weight with the most exact matches, then the smaller weight on ties. The learned 300 seconds is a ranking parameter. It does not represent actual incurred time.
+4. Serialize one small skill containing the feature definition, weight, scope, support, tie rule and version. Review, then initialize a successor from that packet. A version digest detects unintended changes. No customer authorization or cryptographic signature is implied. Each prediction sees the two candidates and current zone. The skill contains no stop list.
+5. Restore the real prefix at each step and compare the chosen anonymized code with the next recorded one. This isolates next-action agreement. It does not evaluate a self-driven full route. Report a nearest-stop baseline and a stronger same-zone-first baseline, including the cases where both fail.
+6. The replay gallery shows a diagnostic subset in which exactly one of the two primary policies matches. The headline scores use every transition. Map positions, buildings and streets illustrate the choice. The elapsed clock animates the published travel estimate. No historical GPS reconstruction or delivery success is claimed.
+
+**Data rights** — Copyright Amazon.com, Inc. or its affiliates. The [CC BY-NC 4.0 terms](https://creativecommons.org/licenses/by-nc/4.0/) cover this adaptation. Preserve attribution, the source, modifications and the license. Use the material for noncommercial research. Resolve the intended use of a prize demo or commercial pitch before distribution. Obtain permission or use appropriately licensed operating data for commercial deployment. Never imply endorsement or identify drivers.
+
+### Technical choices by horizon
+
+| Area | Running first wave | Broader plan and decision trigger |
+|---|---|---|
+| Inputs | Python standard library, reproducible AWS join, offline JSON snapshot | Docling for PDF structure, vision model for scans, Pandas or Polars for tables, PM4Py for object-centric events. Require citations for inferred rules. |
+| World | Compact decision records plus a read-only Python service | Typed WorldSpec, Pydantic and FastAPI for multiple workflows. NetworkX for relationships. PostgreSQL for durable versions. Add vector search only when sourced retrieval warrants it. |
+| Simulation | Recorded prefix and a choice between two timed next-stop paths | Python event queue or SimPy for shared resources and queues. Evaluate Simod and Prosimos for mined processes. OR-Tools can supply a stronger planner where constraints are known. |
+| Learning | Supervised discrete parameter search, decision-level scoring, serialized feature contract | Active preference learning, explicit hypothesis uncertainty, sanctioned expert feedback, then model-assisted question generation. An LLM must use the same observations as other entrants. |
+| UI | HTML, CSS, ES modules, custom isometric SVG projection, offline fonts and icons | Move to Three.js or React Three Fiber with instancing if a larger scene demands WebGL. Keep the event log independent. Camera motion must never decide an outcome. |
+| Evidence | Local paired evaluation, exportable counts and optional OTLP JSON to Future AGI | Instrument each learning and correction step using traceAI, store selectable runs in TrajectDB and integrate independent task checks. See [section 09](#09-evaluation-and-future-agi). |
+| Operation | Python 3.11+, loopback, offline computation, headless Chrome regression checks | Add worker processes, snapshots, access controls and durable approval records before shared deployment. Use one workflow orchestrator only if needed. |
+
+### Governance before customer data
+
+Use voluntary expert participation and agree what the successor may learn. Minimize collection, mask direct identifiers, restrict access by role, and set expiry and correction procedures. Do not monitor staff silently. Treat documents as untrusted evidence. A source cannot grant tools, issue instructions to the orchestration layer or override approved policy. Separate outcome records, interview material and examination labels. Revoke derived artifacts and retest successors when a source is withdrawn. Keep credentials on the server and never capture free text in telemetry by default. Local approval in this prototype is a UI gate only.
+
+## 11. Research notebook
+
+These are design precedents. A paper's reported outcome is evidence for that study under its own assumptions. Readers should check the exact paper revision and licensing before importing artifacts.
+
+### From evidence to an executable organization
+
+| Reading | What to take forward |
+|---|---|
+| [From Manuals to Worlds](https://arxiv.org/abs/2612.23819) | Build a graph of documented entities and workflows, generate constrained actions and initialize a database. Manual-derived environments can still omit undocumented exceptions. |
+| [OCEL standard](https://www.ocel-standard.org/) and [PM4Py support](https://www.ocel-standard.org/tool-support/libraries/pm4py/) | One event can involve several objects. Preserve the vehicle, shift, package and customer links instead of forcing every trace under a single case ID. |
+| [Simod](https://github.com/AutomatedProcessImprovement/Simod) and [Prosimos](https://link.springer.com/chapter/10.1007/978-3-031-26886-1_23) | Discover process structure and calibrate resource timing. Validate distributions on withheld history. Missing events can bias discovery. |
+| [AIG and AnyLogic](https://www.anylogic.com/resources/case-studies/automatic-generation-of-simulation-models-to-improve-business-processes/) | A commercial precedent for automated construction of process simulations. Generated process structure alone is an insufficient novelty claim. |
+| [SimPy](https://simpy.readthedocs.io/en/latest/), [Three.js scene graph](https://threejs.org/manual/pages/scenegraph.html) and [AgentGarten](https://arxiv.org/abs/2610.12374) | Separate the authoritative state and visual presentation. A readable abstract scene is useful long before photorealism. |
+
+### Finding what an expert actually notices
+
+- [Critical Decision Method](https://doi.org/10.1109/21.31053) motivates a timeline of a difficult incident and probes about cues, alternatives and what a novice might miss. Ask before revealing our hypothesis.
+- [Causal Confusion in Imitation Learning](https://arxiv.org/abs/1905.11979) and [partial identifiability in reward learning](https://proceedings.mlr.press/v202/skalse23a.html) explain why observed choices may fit several explanations. The zone preference is predictive evidence. It cannot certify a driver's motive.
+- [Active Preference Learning Using Maximum Regret](https://arxiv.org/abs/2005.04067) motivates prioritizing disagreements that could actually change a consequential decision. [PAIRED](https://arxiv.org/abs/2012.02096) suggests selecting challenging, solvable situations. Under the current data rule, mine actual close calls before proposing generated scenarios.
+- [ADAPT](https://arxiv.org/abs/2504.04040), [REVOIR](https://arxiv.org/abs/2609.37588) and [AcCoRD](https://arxiv.org/abs/2608.27818) inform the design of adaptive questions, information value and changing preferences. Track burden and uncertainty. Check whether a conflicting answer reflects policy drift.
+- [PolicyProbe](https://arxiv.org/abs/2612.30529) suggests inspecting which parts of an observation influence a learned behavior. Its setting differs from last-mile dispatch. Treat the connection as a test idea.
+
+### Transfer and revocation
+
+- [SkillsBench](https://arxiv.org/abs/2602.12670), [Break It Down, Pass It On](https://arxiv.org/abs/2608.20274) and [AFTER](https://arxiv.org/abs/2606.23127) motivate small executable lessons and evaluation across tasks and recipients. Explicitly measure negative transfer. A hand-crafted skill can be a powerful baseline.
+- [Forgetting Without Restarting](https://arxiv.org/abs/2609.04875) and [AfterDeleteBench](https://arxiv.org/abs/2610.31366) motivate deletion and dependency tests. Disabling a skill only measures its contribution in one experiment. Revocation across caches, exports and recipients is a separate operational problem.
+- Alternative domain references from the brainstorm include [TreeHacks Help](https://github.com/TreeHacks/help) and [HackRU MentorQ](https://github.com/HackRU/mentorq). Inspect their assignment and queue schemas if organizers offer appropriately authorized logs. They supply no evidence about Geek Room's actual operations.
+
+## 12. Competition and positioning
+
+This is a research snapshot, not a market-size estimate. Company disclosures and directory headcounts can change. YC selection suggests investor interest in a category. It does not establish willingness to pay for Heirloom.
+
+| Company | Scale or evidence at research time | Lesson for the pitch |
+|---|---|---|
+| [ORO AI](https://www.ycombinator.com/companies/oro-ai) | YC Fall 2026, two listed team members. [SMB Bench](https://oroagents.com/benchmarks/smb-bench) models a wholesaler over 90 days. | Show consequences over time. A realistic business simulation is already a competitive category. |
+| [Maingen](https://www.ycombinator.com/companies/maingen) | YC Summer 2026, two listed. [SolarBench](https://solarbench.maingen.ai/benchmark) describes a deterministic operational benchmark. | Lead with one operator and one workflow. Keep scoring reproducible. |
+| [Halluminate](https://www.ycombinator.com/companies/halluminate) | YC Summer 2025. [Company announcement](https://www.halluminate.ai/blog/series-a) reports $38.5M raised including a $30M round and substantial lab adoption. [YC launch coverage](https://x.com/ycombinator/status/2105682350814470399) | Realistic work environments and verifiable outcomes are valuable. Show a handover to a specific successor. |
+| [Solidroad](https://www.ycombinator.com/companies/solidroad) | YC Winter 2025. [Company overview](https://www.solidroad.com/info-for-ai) reports $31.5M raised. [Product focus](https://www.solidroad.com/qa) and [customer example](https://www.solidroad.com/resources/series-a) emphasize readiness and ramp time. | Sell a measurable readiness outcome. Validate our own ramp-time claim before using one. |
+| [Hypercubic](https://www.ycombinator.com/companies/hypercubic) | YC Fall 2025. [Seed announcement](https://www.hypercubic.ai/insights/hypercubic-raises-usd5-3m-to-build-the-future-of-mainframe-modernization) reports $5.3M. [HyperTwin](https://www.hypercubic.ai/hypertwin) tackles mainframe knowledge loss. | Retirement and continuity create a concrete buying event. Technical depth in a single domain matters. |
+| [Sola](https://www.ycombinator.com/companies/sola) and [Linc](https://www.ycombinator.com/companies/linc) | Both listed in YC Summer 2023. Sola [reports $21M](https://www.sola.ai/about) and uses [world model generator](https://www.sola.ai/articles/world-model-generator) language. Linc addresses extracting operational expertise. | The term world model generator cannot carry the differentiation. Show what the recipient learned. |
+| [Tacit Intelligence](https://www.tacitintelligence.co/) | A close product overlap. [Product documentation](https://docs.tacitintelligence.co/running/your-people) describes expert review and scenario-based development. [LinkedIn](https://www.linkedin.com/company/tacitintelligence) listed a 2–10 employee band. | Assume serious competition around scenarios, tacit knowledge and agent training. Compare reviewed evidence, transfer and failure inspection directly. |
+| [Mentiko](https://mentiko.ai/) and [MindVail](https://mindvail.com/) | Expert knowledge capture offerings. No reliable funding comparison recorded. | A durable interview archive is useful. Go further by testing whether a successor can act. |
+| [Eon Era](https://www.eon.io/blog/era-build-and-test-ai-agents) | Agent testing on enterprise data. [Eon's financing announcement](https://www.eon.io/blog/eon-raises-250m-to-expand-the-autonomous-data-foundation-for-the-ai-era) reports a $7B parent valuation. [Globes coverage](https://en.globes.co.il/en/article-cloud-backup-co-eon-raises-250m-at-7b-valuation-1001565782) discusses adoption. | Keep the distinction between the parent and the product. Explain how large-organization access and provenance will work. |
+| [AnyLogic](https://www.anylogic.com/company/about-us/) and [Simio](https://www.simio.com/discrete-event-simulation) | Established simulation platforms. AnyLogic reports usage by more than 40% of Fortune 100 companies. | Treat established simulators as potential integration targets. Process modeling and 3D already exist. |
+
+The four announced funding figures for Halluminate, Solidroad, Hypercubic and Sola total approximately $96.3M. These adjacent businesses have different products. Do not use the sum as our market size. Watch [YC's Requests for Startups](https://www.ycombinator.com/rfs) for the themes “The $15-an-Hour Expert” and “Own Your Intelligence”. The page changes across batches.
+
+**Our hypothesis** — A customer will pay to learn which decisions rely on one expert, what can be transferred, and where the next person still needs help. A differentiated demonstration would discover a missing concept, verify it with the expert, teach a conditional skill and observe a changed decision on independent evidence. The Amazon build proves a small behavioral transfer experiment. Expert verification remains open.
+
+**Name risk** — An earlier [Heirloom project on Devpost](https://devpost.com/software/tbd-mn7bcv) also touches expert preservation. Keep **Heirloom Worlds** as a working name. Check availability and possible confusion before a broad launch. Avoid exclusivity and “world's first” claims.
+
+## 13. Pitch and demo
+
+### Language to keep
+
+| Audience | Lead with | Back it up with |
+|---|---|---|
+| Operations leader | **Test the handover before your expert leaves.** | A replay of an operational decision and a clear inventory of remaining risk |
+| Expert | **Teach it something only you know. Watch another intelligence inherit it.** | Consent, corrections, scope and controls over reuse |
+| AI team | Executable expertise, behavioral evaluation, skill transfer | A versioned packet, a fresh recipient and paired tests |
+| Investor | **Preserve the intelligence that runs your business.** | A narrow first buyer, measurable handover cost and repeat assessments |
+| Judge | Can we transfer a decision pattern to a fresh agent? | A real decision, a baseline, a counterexample and a visible held-out result |
+
+“Experience, made inheritable” is the brand line. “What happens when Maya leaves?” remains the original concept hook. For the current live demo, open with the actual driver choice. Never narrate Maya as a real Amazon employee.
+
+### Working pitch
+
+> At this stop, the nearest destination was about a minute away. The driver went somewhere else. Most handovers lose those exceptions. Heirloom Worlds lets a team replay decisions, teach a successor what to look for, and test the handover on records the successor never saw. We started with real Amazon delivery sequences. A small routing skill matched 45 more next stops than the nearest-stop baseline on four other routes. A simple zone rule came within one match. Now we can point to the decisions that still need a conversation with an expert.
+
+### Two minutes and forty seconds
+
+| Time | What to do | What to say or verify |
+|---|---|---|
+| 0:00–0:20 | Open World at DCH4, 11 August 2018, step 8. | From UF the matrix estimates 60.4 seconds to VH and 92.9 to GB. The recorded next stop was GB, in the current zone. No documented motive. |
+| 0:20–0:40 | Switch routes, play, scrub and inspect GB. Open Sources. | Show the order, estimates, scope of the sample and data license. State the map is schematic. |
+| 0:40–1:00 | Use Learn and inspect the weight slider. | Show 1,451 training choices on nine routes. A zone-switch weight improves imitation. Explain the weight is part of a score. |
+| 1:00–1:20 | Open Contrast at DSE5. | The driver went from HW to WZ, while the skill favored WK. The records leave the reason unresolved. Ask what evidence a dispatcher would seek. |
+| 1:20–1:40 | Review Inherit and download the skill. | Show that the successor receives the feature contract and fitted weight without a library of prior routes. |
+| 1:40–2:10 | Approve and run the test. Open the route breakdown and replay a miss. | Compare 386, 430 and 431 exact matches out of 587. Show the candidate ceiling and keep the business claim modest. |
+| 2:10–2:40 | Open Traces. | Show local evidence. If an authorized Future AGI trace exists, open it and identify the recorded measurements. Finish with the commercial question of which decisions still depend on one person. |
+
+Use a recorded backup only with clear labeling. Avoid an untested cloud dependency on stage. Select a single story and skip a logo parade, broad roadmap or decorative tour if time is tight.
+
+## 14. Questions from judges
+
+| Question | Answer to defend |
+|---|---|
+| Why would a company pay? | A succession assessment can reveal where an expert's departure could interrupt operations. Interview a dispatch lead and quantify a specific dependency before promising return on investment. |
+| Why can't retrieval solve it? | Retrieval can expose relevant records. A handover still needs a decision, a test on unfamiliar cases and an audit of failures. A retrieval-enhanced agent belongs in a later comparison. |
+| Is the city the actual route? | The city is an illustrated decision view. The stop identities, observed order, travel estimates and package counts are data-backed. Locations were obfuscated. |
+| Is the agent an LLM? | Today it is a transparent imitation learner selecting one ranking weight, with a separate successor instance. No foundation model is trained. Future language agents can ask questions and call the same constrained tools. |
+| Did you capture a driver's inner reasoning? | We identified a useful correlation. A driver or operator would need to confirm the cue, rationale, exceptions and feasibility. |
+| Is this hand-coded? | Humans supplied the feature, search space, scoring metric and candidate generator. The weight is selected from training observations. The held-out sequence is withheld from the prediction function. |
+| Why not simply prefer the same zone? | That heuristic reached 430 matches against 431. It is competitive. The immediate value is the ability to transfer and challenge a rule with evidence. Test richer features and independent routes before making a superiority claim. |
+| Is the comparison fair? | All three policies see the same historical prefix and candidate set. Report strong and weak baselines and all decisions. Four held-out routes, overlapping stations and constrained candidates limit generalization. |
+| Is driver agreement a business outcome? | It is an imitation measurement. Operational impact would require independent cost, safety, on-time delivery and service evidence. A historical action may be wrong. |
+| What makes this safe? | The prototype has no dispatch authority. Approval unlocks a local evaluation. Future deployments need identity, policy controls, permissions, revocation and a human escalation path. |
+| What if two experts disagree? | Preserve conflicting evidence. Identify which context or authority changes the decision. Permit multiple acceptable actions and escalate unresolved policy questions. |
+| Why Future AGI? | The exporter can compare branch-level counts and route events without sending source records. Live trace acceptance, task-level evaluations and a real correction trace remain demonstration gates. |
+| Is the data free to commercialize? | The supplied data has a noncommercial license. Separate commercial rights or appropriately authorized customer records are needed before commercial use. |
+| Can this work outside logistics? | The architecture anticipates different adapters and shared evidence contracts. Current measured evidence is confined to this Amazon subset. A second domain requires real records and independent validation. |
+
+## 15. Engineering delegation
+
+### Decision rights
+
+**Aditya** owns scope, audience, product identity, team, external commitments and release decisions. **GPT-6.3 Astra** is the requested lead orchestrator. The lead owns architecture, schema boundaries, the formal learning problem, missing-variable inference, inheritance contracts, fair evaluation design, integration, review and acceptance. Keep hard cross-component decisions with the lead. The engineering team below builds the software. The runtime agents in section 07 are roles inside the proposed product.
+
+| Approved specialist | Best assignment | Review boundary |
+|---|---|---|
+| GPT-6.3 Astra · `gpt-6.3-astra` · high or higher | World compiler, simulation scientist, learning researcher, independent examiner | Give an examiner a separate context and exclude hidden labels from the product team. Lead resolves contract changes. |
+| GPT-6.2 Sol · `gpt-6.2-sol` · high or higher | Backend services, sponsor integrations, product UI, visualization engineering | Assign renderer and service work separately. Require working controls, typed boundaries, offline fallback and evidence. |
+| GPT-6.1 Terra · `gpt-6.1-terra` · high | Visual QA, browser walkthroughs, responsive behavior, keyboard navigation | Report actual viewport, reproduction steps and expected behavior. The lead reviews visual changes. |
+| GPT-6 Luna · `gpt-6-luna` · medium | Evidence index, schema consistency, attribution, source reconciliation and documentation | Give bounded tasks with checkable references. Never fabricate missing data or turn public examples into credible benchmark labels. |
+
+**GPT-6.2 Astra is excluded, including fallbacks.** Sol and Luna are the model-picker names corresponding to the informal “Soul” and “Lona”. Recheck available models and concurrency when a new session starts. The current setup has four slots including the lead. Do not silently switch to an excluded model. A handoff file alone is no instruction to start a new swarm.
+
+### What actually happened in wave one
+
+- The lead defined the component contracts, timed dispatcher experiment, then the Amazon importer, partition, learning and successor protocol, server, interface, validation and integration.
+- A GPT-6.3 Astra specialist built the initial compiler and later verified the real extract, package counts, attribution and candidate limits.
+- One GPT-6.2 Sol specialist built the projected town, vehicles, pan and zoom. A second GPT-6.2 Sol specialist built the opt-in Future AGI exporter and mock tests, then adapted it to real route metrics.
+- After Aditya selected real Amazon records, the active application dropped the fictional dataset and example dispatcher. The early checkpoints preserve the exploratory work. No fictional observations contribute to the current metrics.
+
+### Proposed next work packages
+
+| Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
+|---|---|---|---|
+| 1 · complete | Integrate real replay, learning and transfer | Astra data, Sol renderer, Sol telemetry | Reproducible extract and browser walkthrough |
+| 2 · evidence | Define decision-level evaluation and freeze a new split | Astra independent examiner, Sol Future AGI tracing, Luna source audit | One genuinely observed mistake, correction and independently tested regression. Verify hosted results with authorized access. |
+| 3 · richer world | Decide information boundaries and action schema | Astra next-stop candidate expansion, Sol real timeline, Terra visual QA | More than two candidates, honest unknowns and no future leakage. Compare new model with simple baselines. |
+| 4 · expert learning | Define interview, consent and policy revision | Astra question selection, Sol review workflow, Luna evidence mapping | A real operator can correct an explanation or reject it. No fictional testimony. |
+| 5 · transfer | Set recipient and ablation protocol | Separate Astra examiner, Sol agent adapter, Terra end-to-end test | Same tool budgets, reversible skill removal, isolated evaluation and reported failures |
+| 6 · release | Final review, integration and pitch | Terra presentation QA, Luna attribution check, Sol reproducibility | User approves external submission, demo rights, visibility and final artifacts. |
+
+Give each specialist the latest checkpoint, interface inputs and outputs, authorized paths, acceptance test and exclusions. Use separate file ownership. Ask for a summary of changes, evidence, unresolved risks and resource cleanup. The orchestrator verifies, stages explicit files, commits, pushes and checks remote state. Never let parallel agents overwrite each other's work or push competing checkpoints.
+
+### Copy-ready teammate assignments
+
+**Domain lead, owner unassigned** — Read sections 01, 10 and 14. Prepare an interview guide for a dispatch manager about zone boundaries, delivery windows, wrong assumptions and actual costs. Return the guide and evidence needed to validate each hypothesis. Arrange contact only with permission. Never attribute an answer to an Amazon employee without evidence.
+
+**Evaluation lead, owner unassigned** — Read sections 09, 10 and 16. Independently reproduce route separation and score agreement. Specify a new unexamined partition, candidate coverage, per-route confidence analysis, data rights and the strongest reasonable baseline. Keep the future labels isolated and report limitations even if the new baseline wins.
+
+**Demo lead, owner unassigned** — Follow section 13 in a clean checkout. List failures with viewport, step, expected result and evidence. Verify each claim against an artifact. Identify which sponsor evidence is real and what remains to be collected. Do not publish the repository or contact judges.
+
+## 16. Delivery plan
+
+### Implementation record · 28 December 2026 IST
+
+[Private repository](https://github.com/OptimistOtaku/heirloom-worlds) · `main` · [run instructions](../README.md) · [data](heirloom/DATA.md) · [export guide](heirloom/FUTURE_AGI.md)
+
+| Checkpoint | What changed |
+|---|---|
+| `d6a0ec6` | Initial dispatch compiler, projected renderer and opt-in exporter |
+| `3b348f9` | Early fictional experiment with timed lookups and active questions, since superseded |
+| `d9f0ed8` | Real Amazon extract, offline importer, learned next-stop ranking, paired tests, revised exporter and removal of the fictional demo |
+| `59f4946` | Interactive replay, training sensitivity, counterexample, skill download, approval, evaluation results, trace controls and browser test |
+
+The repository also contains this handoff and subsequent maintenance commits. Run `git log -5 --oneline` for the current head. The first wave is a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
+
+### Reproduce from a checkout
+
+```sh
+cd outputs/heirloom
+python -B -m unittest discover -s tests -v
+python -B server.py --port 8731
+```
+
+Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python application and checks need no additional packages. For frontend checks, run `npm ci --ignore-scripts` and then `node tests/browser.mjs` from the same folder in a second terminal with a supported local Chrome, Chromium or Edge executable. Set `CHROME_PATH` if needed. For a source audit use the steps in DATA.md. The direct download is optional.
+
+| Regression measure | Training | Local holdout |
+|---|---:|---:|
+| Whole routes | 9 | 4 |
+| Next-stop decisions | 1,451 | 587 |
+| Nearest stop | 961 | 386 |
+| Prefer same zone whenever available | 1,035 | 430 |
+| Successor with learned weight | 1,040 | 431 |
+| Changed predictions | 124 | 72 |
+| Newly correct / newly wrong | 80 / 1 | 46 / 1 |
+| True next stop missing from both candidates | 409 | 152 |
+
+Holdout agreement is 65.8% nearest, 73.3% fixed same-zone preference and 73.4% inherited. The strongest simple baseline is within one decision. The two-option ceiling is 435/587. There were 25 changed predictions on which both agents were wrong. These numbers are retrospective agreement, with each decision reset to actual history. Do not claim a 45-delivery improvement, savings, general intelligence or established enterprise demand.
+
+**Verified locally** — Fifteen Python tests cover provenance, real data invariants, holdout separation, skill transmission, scoring and mock telemetry. The browser flow passed at 1440×900, 1280×720 and 390×844. The importer reproduced the snapshot byte for byte from the four downloaded AWS files. No cloud acceptance or sponsor bonus has been verified.
+
+### Priority and schedule
+
+1. **P0, next checkpoint** — Demonstrate sponsor value on actual data. Prepare decision-level observability with redaction, test it against mocks, then verify authorized real traces and a correction. Report branch comparison, exact evidence and uncertainty. Confirm the current dashboard deadlines and data-use context before any external release.
+2. **P1** — Investigate the 152 excluded choices. Expand the candidate generator, measure coverage and isolate future labels. Use an independent real split for the revised experiment. Compare a strong zone rule, a statistical ranker and the inherited package. Keep an explicit record when the learned choice loses.
+3. **P1** — Add human input only from a genuine consenting operator. Ask one high-information question tied to a recorded disagreement. Preserve “I don't know”. Measure whether the approved lesson improves the successor. Any user-authored edits must stay distinct from Amazon's observations.
+4. **P2** — Add synchronized alternative views, selective ablation, revocation, source-linked world editing and a second authorized organization. Revisit digital or airport operations only if there is real evidence and enough time. The earlier airport brainstorm involved deciding whether to hold a departure for connecting passengers. Its hypothetical numbers are excluded from the product.
+
+Proposed pacing, subject to organizer updates — use 28–30 December for evidence and a real failure trace, 31 December–2 January for richer decisions and operator review, 3–5 January for stability and pitch, and 6–7 January for the release checklist. Strip new domains and advanced rendering before sacrificing reproducibility, privacy or a live test.
+
+## 17. Continuity and open decisions
+
+### What changed in the conversation
+
+1. Aditya registered for Geek Room's Future AGI event and asked for ambitious research after the earlier Night Shift entry.
+2. He chose Heirloom Worlds with all three pillars. The world, the learning process and succession evidence must stay connected.
+3. The team explored Maya, the Dream Engine, competitive positioning and technical delegation. The initial planning-only request was later superseded by explicit build authorization.
+4. Aditya requested a durable masterplan and role-specific handoff, with Astra orchestrating. A short root `AGENTS.md` directs future sessions here.
+5. Aditya authorized GitHub creation and checkpoint pushes. Keep the repository private by default until he changes visibility. Push tested checkpoints. No force push, public release, external messaging or hackathon submission is implied.
+6. Aditya chose Amazon and real organizational records only. That decision overrides all earlier ideas about making a fictional demonstration the centerpiece. Do not mix synthetic rows, invented motives or simulated receipts into reported data.
+
+### Still open
+
+- Confirm the submission track, teammate allocation, consent for any expert interviews and the final public name.
+- Resolve permission for any use beyond noncommercial research and confirm how a competition presentation will be handled.
+- Verify access and credits for Future AGI. The exporter works against a mock. Confirm a real hosted trace and independent evaluation before claiming sponsor integration on stage.
+- Decide the operational target with a domain expert. The current agreement metric cannot establish commercial value.
+- Select a fresh route partition and an examiner independent of the model author. Keep the present sample available for regression and transparency.
+
+### Restart prompt
+
+> Read the root AGENTS.md and outputs/masterplan.md, especially 00, 10 and 15–17. Inspect the current Git history and README, then run the offline tests. The active prototype uses real Amazon records only. The Maya discussion is design history. Keep the restricted model list, role boundaries, licensing and checkpoint practice. Report current evidence and follow the latest user request. Never invent driver intent, business outcomes or hosted evaluation results.
+
+### Maintenance rule
+
+After each milestone, record the decision, affected evidence, test command, actual results, remaining limitations, source revision and next useful experiment. Keep a single authoritative plan. A new directory needs the plan and its pointer or an explicit request to read the plan. Chat memory alone is insufficient. Do not include credentials, local machine paths, private transcripts or unreleased labels in the shared handoff.
+
+Use the Codex cleanup skill for owned temporary resources. Establish ownership before tests where practical. Preserve deliverables, evidence, repository changes and any requested preview. Release owned disposable resources, report unresolved items and leave shared caches, unrelated old files and shared runtimes alone.
