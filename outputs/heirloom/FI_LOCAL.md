@@ -1,0 +1,32 @@
+# Rescore Amazon next-stop decisions with Future AGI
+
+Run the [Agent Learning Kit](https://docs.futureagi.com/docs/agent-learning-kit/quickstart) locally in a dedicated Python environment. Its `fi` namespace overlaps the Future AGI platform SDK. The app and cloud exporter run independently of this environment. [Agent Learning Kit 0.3.8 on PyPI](https://pypi.org/project/agent-learning-kit/0.3.8/)
+
+## Reproduce the Windows run
+
+Use 64-bit CPython 3.13 from the app directory. The first three commands install into an isolated directory. Only installation requires internet access. Use a fresh `fi-local` path if you already have a different installation.
+
+```powershell
+python -B -m pip install --no-cache-dir --no-compile --target ../../work/fi-local --no-deps agent-learning-kit==0.3.8
+python -B -m pip install --no-cache-dir --no-compile --target ../../work/fi-local --prefer-binary jsonschema==4.26.0 pydantic==2.14.4 requests==2.34.2 requests-futures==1.1.0 nltk==3.10.4 levenshtein==0.28.0 rouge-score==0.0.4 jmespath==1.1.0 pyyaml==6.0.5
+python -B -m pip install --no-cache-dir --no-compile --target ../../work/fi-local/imports --prefer-binary litellm==1.115.1
+python -I -S -B tools/evaluate_local.py --sdk ../../work/fi-local --sample
+```
+
+This installation targets the Equals import path only. The kit's metrics module imports text similarity packages and LiteLLM even for a string comparison. The complete kit requires rouge-score 0.1.2 or later, which lacked a compatible binary on the tested Windows setup. The local run uses the 0.0.4 wheel for its import only. Other evaluators can require additional dependencies. The SDK path goes on the import path after its `imports` subdirectory. The `-I -S` flags exclude the user's Python packages. If you already installed the full kit into a dedicated virtual environment, use its interpreter with `-B` and omit `--sdk`, `-I` and `-S`.
+
+## Choose the population
+
+`--sample` fits the policy on the first nine bundled routes, then rescores every next-stop decision in the other four. Both predictions come from the local policy. Only predicted and actual stop codes enter the SDK. Expect a slow first import on Windows because the SDK imports numerous optional metrics.
+
+On Windows with Python 3.13.1 and Agent Learning Kit 0.3.8, the sample produced **386 baseline matches and 431 inherited matches in 587 decisions**. That is an increase of 7.67 percentage points, with 46 gains and one loss. The SHA-256 of the bundled Amazon sample was `70f59280493d2673680357f39ddf0387eaf9d0888d2a5b7b7d5babee9c938f32`. See [the Amazon data notes](DATA.md) for attribution and limitations.
+
+The default command reads the examples in `data/full_report.json`. Each case contains the driver's actual next stop and both predictions. The gallery deliberately selects decisions where one policy matched and the other missed. Treat the resulting `selected_cases` scores as an audit of the gallery. Use the full prediction file to measure overall agreement.
+
+```powershell
+python -I -S -B tools/evaluate_local.py --sdk ../../work/fi-local --predictions path/to/predictions.tsv
+```
+
+The UTF-8 tab-separated file must start with the header `actual`, `baseline`, `inherited` and contain every held-out decision once, including decisions where both policies miss. The evaluator runs the case-sensitive Future AGI Equals metric twice per row. It compares each proposed stop code with the historical next stop. The CLI rejects discrepancies in decision, match, gain and loss counts against the report. Aggregate agreement alone cannot detect swapped rows or duplicated decisions that preserve the same counts.
+
+The output gives the evaluation scope, exact-match rates, percentage-point difference, SDK version and SHA-256 fingerprints of the inputs. This measures agreement with historical decisions. It cannot establish faster deliveries. The CLI disables Python socket connections and strips credential environment variables before loading the SDK. No API keys, model calls or cloud export are needed. [Future AGI local evaluation](https://docs.futureagi.com/docs/sdk/evals/local/)
