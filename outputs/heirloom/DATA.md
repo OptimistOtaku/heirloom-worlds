@@ -4,7 +4,7 @@ Heirloom Worlds uses 13 historical routes from the [2021 Amazon Last Mile Routin
 
 ## Attribution and permitted use
 
-Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. Amazon provides the challenge data under [Creative Commons Attribution–NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) ([legal code](https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt)). Heirloom Worlds adapted the data as described below for noncommercial research. Keep this attribution, link to the license, and identify further changes when sharing. The license excludes commercial use. Amazon does not endorse this project. The material comes without warranties.
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. Amazon provides the challenge data under [Creative Commons Attribution–NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) ([legal code](https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt)). Heirloom Worlds adapted the data as described below for noncommercial research. Keep this attribution, link to the license, and identify further changes when sharing. The license excludes commercial use. No Amazon endorsement is implied. The material comes without warranties.
 
 Daniel Merchán, Jatin Arora, Julian Pachon, Karthik Konduri, Matthias Winkenbach, Steven Parks and Joseph Noszek (2022). [2021 Amazon Last Mile Routing Research Challenge: Data Set](https://doi.org/10.1287/trsc.2022.1173). *Transportation Science* 58(1), 8–11.
 

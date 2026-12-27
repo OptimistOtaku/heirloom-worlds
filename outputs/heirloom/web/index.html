@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heirloom Worlds · Dispatch lab</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/mark.svg" alt="">Heirloom <em>Worlds</em></div>
+  <button id="company" data-act="sources" title="Inspect world sources"></button>
+  <div class="spacer"></div>
+  <span class="mode"><i></i>Local simulation</span>
+  <button aria-label="Traces" class="topbtn" data-act="traces"><span data-icon="activity"></span>Traces</button>
+  <button aria-label="Sources" class="topbtn" data-act="sources"><span data-icon="database"></span>Sources</button>
+  <button class="icon" data-act="help" aria-label="How to use the lab"><span data-icon="circle-help"></span></button>
+</header>
+<main>
+  <nav aria-label="Handoff stages"><div id="steps"></div><button data-act="reset"><span data-icon="rotate-ccw"></span>Reset</button></nav>
+  <section id="stage" aria-label="Schematic dispatch map">
+    <div id="map"></div>
+    <span class="schematic">Schematic view</span>
+    <div class="floats">
+      <div class="clock"><span data-icon="clock-3"></span><strong id="clock">16:35</strong><span id="playing">Paused</span></div>
+      <button id="route" data-act="routes"></button>
+    </div>
+    <div class="zoom">
+      <button data-act="in" aria-label="Zoom in"><span data-icon="plus"></span></button>
+      <button data-act="out" aria-label="Zoom out"><span data-icon="minus"></span></button>
+      <button data-act="fit" aria-label="Reset camera"><span data-icon="scan"></span></button>
+    </div>
+    <div class="timeline">
+      <button class="play" data-act="play" id="play" aria-label="Play"></button>
+      <button data-act="rewind" aria-label="Restart route"><span data-icon="skip-back"></span></button>
+      <div class="track">
+        <div class="tracklabel"><b id="event">Preparing shift</b><span id="duration"></span></div>
+        <input type="range" aria-label="Route time" id="slider" step="0.01" min="0" max="1" value="0">
+      </div>
+      <button data-act="speed" id="speed" title="Change playback speed">8×</button>
+    </div>
+  </section>
+  <aside id="lab" aria-label="Decision lab"><div class="body">Preparing the dispatch world…</div></aside>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Enable JavaScript to run Heirloom Worlds.</noscript>
+</body></html>

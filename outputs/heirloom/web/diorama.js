@@ -207,7 +207,8 @@ function truck(direction) {
     box(cab,-.21,.4,.42,7,13,'#fff9e8','#e7debe',direction>0?'#425255':'#9e9d8f') +
     box(cab+.04,-.195,.32,.405,12,7,'#f8f5dc','#365963','#4a707d') +
     box(cargo,-.25,.69,.5,6,20,'#fffdf1','#f4efdf','#c8c6b6') +
-    box(cargo,-.25,.69,.5,8,4,'var(--hw-road)','var(--hw-road)','var(--hw-road)') +
+    polygon('var(--hw-road)',[cargo,.25,10],[cargo+.69,.25,10],[cargo+.69,.25,14],[cargo,.25,14]) +
+    polygon('var(--hw-road)',[cargo+.69,-.25,10],[cargo+.69,.25,10],[cargo+.69,.25,14],[cargo+.69,-.25,14]) +
     slab(cargo+.18,-.125,.3,.25,26,'var(--hw-road)')
   for (const x of [-.35,.35]) {
     const [u,v]=project([x,.24,5])
@@ -240,7 +241,7 @@ function road(legs) {
     const points = itinerary(leg.from,leg.to)
     for (let k=1;k<points.length;k++) segment(points[k-1],points[k])
   }
-  for (const p of Object.values(hubs)) {
+  for (const p of new Set(legs.map(l=>hubs[l.to]))) {
     const [u,v] = project(p)
     lines += `<ellipse cx="${u}" cy="${v}" rx="12" ry="7" fill="var(--hw-road)" stroke="#fffcee" stroke-width="3"/>`
   }
@@ -259,7 +260,7 @@ export function createDiorama(container,onSelect) {
       display:flex;align-items:center;gap:6px;justify-content:center;position:absolute;
       padding:6px 10px;border:1px solid #21352b24;background:#fffdf6;color:#20392f;
       border-radius:8px;box-shadow:0 3px 8px #263d3326,0 1px 2px #273d3422;
-      cursor:pointer;font-family:inherit;font-size:13px;
+      cursor:pointer;font-family:inherit;font-size:13px;transition:none;
       font-weight:600;line-height:17px;white-space:nowrap;transform:translate(-50%,-50%);
     }
     .${scope} button span {overflow:hidden;text-overflow:ellipsis}
@@ -319,8 +320,8 @@ export function createDiorama(container,onSelect) {
     town.setAttribute('transform',`translate(${centerX} ${centerY}) scale(${scale})`)
     for (const [id,{button,pin}] of Object.entries(labels)) {
       const isDepot = id==='depot'
-      const x = centerX+(id==='east'?290:id==='west'?-290:0)*scale
-      const y = centerY+(isDepot?-136:143)*scale
+      const x = centerX+(id==='east'?270:id==='west'?-270:0)*scale
+      const y = centerY+(isDepot?-136:135)*scale
       const maxWidth = Math.min(210,width*(isDepot ? .62 : .45))
       const left = clamp(x,maxWidth*.5+5,width-maxWidth*.5-5)
       const top = clamp(y-(compact?29:37),81,height-81)
