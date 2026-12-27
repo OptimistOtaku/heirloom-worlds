@@ -1,0 +1,9 @@
+/work/
+/outputs/*.zip
+/outputs/*.png
+.env
+.env.*
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db

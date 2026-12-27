@@ -1,0 +1,17 @@
+{
+  "name": "heirloom-worlds",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python -B server.py",
+    "test": "python -B -m unittest discover -s tests",
+    "check": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "@fontsource-variable/newsreader": "^5.2.5",
+    "playwright-core": "^1.54.0",
+    "lucide-static": "^0.544.0"
+  }
+}
