@@ -1,0 +1,79 @@
+{
+  "train": {
+    "routes": 6112,
+    "valid_sequences": 6112,
+    "station_origins": 6112,
+    "stops_including_stations": 904527,
+    "dropoffs": 898415,
+    "dropoffs_per_route": {
+      "min": 32,
+      "median": 150.0,
+      "max": 237
+    },
+    "dates": {
+      "first": "2018-07-19",
+      "last": "2018-08-26",
+      "distinct": 39
+    },
+    "distinct_stations": 17,
+    "routes_missing_score": 0,
+    "dropoffs_missing_zone": 6515,
+    "dropoffs_with_zone": 891900,
+    "routes_missing_any_dropoff_zone": 2544,
+    "routes_missing_all_dropoff_zones": 0,
+    "legacy_route_id_matches": 13,
+    "legacy_metadata_matches": 14
+  },
+  "eval": {
+    "routes": 3052,
+    "valid_sequences": 3052,
+    "station_origins": 3052,
+    "stops_including_stations": 433231,
+    "dropoffs": 430179,
+    "dropoffs_per_route": {
+      "min": 18,
+      "median": 144.0,
+      "max": 224
+    },
+    "dates": {
+      "first": "2018-06-01",
+      "last": "2018-10-02",
+      "distinct": 85
+    },
+    "distinct_stations": 18,
+    "routes_missing_score": 3052,
+    "dropoffs_missing_zone": 3573,
+    "dropoffs_with_zone": 426606,
+    "routes_missing_any_dropoff_zone": 1319,
+    "routes_missing_all_dropoff_zones": 0,
+    "legacy_route_id_matches": 0,
+    "legacy_metadata_matches": 0
+  },
+  "input_sha256": {
+    "train/route_data.json": "da3a5d4e73b683d756111f0d9e6d3f20eb8e82adf7c89ee6ee0cb2239abd2f38",
+    "train/actual_sequences.json": "3de44067242e8fa841d4b852db8809afaa23fe852e452ee4a2f54f0f0fb77e3c",
+    "eval/route_data.json": "dfd8a198b9df5e3b194d3a268f6f442edcd77f028870d54a8d7397a7bc366466",
+    "eval/actual_sequences.json": "30e924b5f263bd5e0a4bb58a756c8f6767b49d59a6bfa718ce26d2767a2c90e9"
+  },
+  "published_route_counts": {
+    "train": 6112,
+    "eval": 3072
+  },
+  "shortfall_vs_published": {
+    "train": 0,
+    "eval": 20
+  },
+  "distinct_routes": 9164,
+  "shared_route_ids": 0,
+  "shared_dates": 1,
+  "shared_stations": 17,
+  "legacy_routes": 13,
+  "legacy_ids_absent_from_both": 0,
+  "caveats": [
+    "Both evaluation files contain 3,052 routes, 20 fewer than the published 3,072. The cause is unknown.",
+    "Distinct route IDs do not establish independence of drivers, stations or locations.",
+    "Legacy metadata matches use date, station, UTC departure and dropoff count. Collisions are possible.",
+    "Zone coverage excludes stations. Missing fields, null, NaN and empty strings count as missing.",
+    "Sequence checks establish structural validity only. This audit excludes packages and travel matrices."
+  ]
+}
