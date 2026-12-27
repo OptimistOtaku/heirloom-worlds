@@ -2,9 +2,9 @@
 
 **Test the handover before the expert leaves.**
 
-Heirloom Worlds is a local simulation of operational decisions. A dispatcher takes a slower route for a reason the handbook misses. Can a successor learn when to check for a receiving clerk, then make the right call on a different shift?
+Heirloom Worlds learns a next-stop preference from recorded Amazon delivery sequences and tests whether a fresh planner can use it on different routes. The illustrated city is schematic. All scored decisions come from the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/).
 
-This repository starts with a deliberately small, synthetic company. The first checkpoint covers a validated world compiler, an isometric city renderer and an opt-in trace exporter. See [the project](outputs/heirloom) and [Future AGI setup](outputs/heirloom/FUTURE_AGI.md).
+This noncommercial research prototype uses a 13-route subset under CC BY-NC 4.0. Read [data attribution, changes and reproduction](outputs/heirloom/DATA.md) before reuse. See [the project](outputs/heirloom) and [Future AGI setup](outputs/heirloom/FUTURE_AGI.md).
 
 Run the offline checks with Python 3.11 or newer.
 

@@ -1,4 +1,4 @@
-"""One explicitly requested simulation export to Future AGI Cloud via OTLP/HTTP."""
+"""One explicitly requested route evaluation export to Future AGI Cloud via OTLP/HTTP."""
 
 import json
 import os
@@ -23,16 +23,14 @@ def status() -> dict:
     return {
         "configured": configured,
         "message": (
-            "Ready to share one simulation with Future AGI."
+            "Ready to share one route evaluation with Future AGI."
             if configured else "Local only. See FUTURE_AGI.md to enable sharing."
         ),
     }
 
 
 def _attribute(key, value):
-    if type(value) is bool:
-        encoded = {"boolValue": value}
-    elif type(value) is int and 0 <= value <= 2**63 - 1:
+    if type(value) is int and 0 <= value <= 2**63 - 1:
         encoded = {"intValue": str(value)}
     elif type(value) is str:
         encoded = {"stringValue": value}
@@ -41,43 +39,42 @@ def _attribute(key, value):
     return {"key": key, "value": encoded}
 
 
+def _counts(row):
+    decisions, matches = row["decisions"], row["matches"]
+    if type(decisions) is not int or type(matches) is not int or not 0 <= matches <= decisions:
+        raise ValueError("Invalid route counts")
+    return [_attribute("heirloom.decisions", decisions), _attribute("heirloom.matches", matches)]
+
+
 def _payload(trace, project):
     branch = trace["branch"]
     if branch not in ("baseline", "inherited"):
         raise ValueError("Invalid branch")
     metrics = trace["metrics"]
     attributes = [_attribute("fi.span.kind", "chain"), _attribute("heirloom.branch", branch)]
-    for key in ("delivered", "missed", "checks", "duration", "escalated"):
-        expected = bool if key == "escalated" else int
-        if type(metrics[key]) is not expected:
-            raise ValueError("Invalid metric")
-        attributes.append(_attribute("heirloom." + key, metrics[key]))
+    attributes.extend(_counts(metrics))
+    penalty = metrics["zone_penalty_seconds"]
+    if type(penalty) is not int:
+        raise ValueError("Invalid zone penalty")
+    attributes.append(_attribute("heirloom.zone_penalty_seconds", penalty))
 
     start = time.time_ns()
     events = []
+    if not isinstance(trace["events"], list):
+        raise ValueError("Invalid route list")
     for event in trace["events"]:
-        if event["kind"] not in ("plan", "lookup", "depart", "arrive", "service", "escalate", "finish"):
+        if event["kind"] != "route":
             raise ValueError("Invalid event kind")
-        if event["status"] not in (
-            "selected", "unknown", "confirmed", "unavailable", "moving",
-            "delivered", "missed", "escalated", "complete", "incomplete",
-        ):
-            raise ValueError("Invalid event status")
-        if type(event["minute"]) is not int:
-            raise ValueError("Invalid minute")
         events.append({
             "timeUnixNano": str(time.time_ns()),
-            "name": "simulation." + event["kind"],
-            "attributes": [
-                _attribute("heirloom.minute", event["minute"]),
-                _attribute("heirloom.status", event["status"]),
-            ],
+            "name": "evaluation.route",
+            "attributes": _counts(event),
         })
 
     span = {
         "traceId": secrets.token_hex(16),
         "spanId": secrets.token_hex(8),
-        "name": "heirloom.simulation",
+        "name": "heirloom.route_evaluation",
         "kind": 1,
         "startTimeUnixNano": str(start),
         "endTimeUnixNano": str(time.time_ns()),
@@ -101,7 +98,7 @@ def publish(trace: dict) -> dict:
     try:
         body = _payload(trace, project)
     except (TypeError, ValueError, KeyError):
-        return {"sent": False, "message": "Simulation data failed validation."}
+        return {"sent": False, "message": "Route evaluation data failed validation."}
 
     connection = HTTPSConnection("api.futureagi.com", timeout=5)
     try:
@@ -115,7 +112,7 @@ def publish(trace: dict) -> dict:
             return {"sent": False, "message": f"Future AGI returned HTTP {response.status}."}
         reply = json.loads(response.read(4097) or b"{}")
         if reply == {} or reply == {"partialSuccess": {}}:
-            return {"sent": True, "message": "Future AGI accepted the simulation trace."}
+            return {"sent": True, "message": "Future AGI accepted the route_evaluation trace."}
     except (OSError, HTTPException, ValueError):
         pass
     finally:

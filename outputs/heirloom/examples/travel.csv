@@ -1,7 +1,0 @@
-from,to,minutes
-depot,east,10
-depot,west,15
-east,depot,10
-east,west,15
-west,depot,15
-west,east,15

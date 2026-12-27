@@ -17,16 +17,14 @@ class ObserveTests(unittest.TestCase):
             "FI_BASE_URL": "https://example.invalid",
         }
         self.trace = {
-            "id": "private-run",
-            "world_id": "private-world",
-            "skill_id": "private-skill",
+            "sequence_id": "private-sequence",
             "branch": "inherited",
             "events": [
-                {"minute": 3, "kind": "service", "site": "private-site",
-                 "status": "delivered", "detail": "private-text"},
+                {"kind": "route", "decisions": 3, "matches": 2,
+                 "route_id": "private-route", "source": "private-text"},
             ],
-            "metrics": {"delivered": 1, "missed": 0, "checks": 1, "duration": 4,
-                        "escalated": False, "extra": "private-extra"},
+            "metrics": {"decisions": 3, "matches": 2, "zone_penalty_seconds": 90,
+                        "extra": "private-extra"},
         }
         client = patch.object(observe, "HTTPSConnection")
         self.client = client.start()
@@ -67,19 +65,21 @@ class ObserveTests(unittest.TestCase):
         span = resource["scopeSpans"][0]["spans"][0]
         self.assertRegex(span["traceId"], "^[0-9a-f]{32}$")
         self.assertRegex(span["spanId"], "^[0-9a-f]{16}$")
-        self.assertEqual(span["events"][0]["name"], "simulation.service")
+        self.assertEqual(span["events"][0]["name"], "evaluation.route")
         fields = {a["key"]: a["value"] for a in span["attributes"]}
-        self.assertEqual(fields["heirloom.delivered"], {"intValue": "1"})
-        self.assertEqual(fields["heirloom.escalated"], {"boolValue": False})
+        self.assertEqual(fields["heirloom.matches"], {"intValue": "2"})
+        self.assertEqual(fields["heirloom.zone_penalty_seconds"], {"intValue": "90"})
 
     def test_rejects_text_in_structured_fields(self):
         with patch.object(observe, "os") as env:
             env.getenv.side_effect = self.settings.get
             self.trace["events"][0]["kind"] = "private-name"
             self.assertFalse(observe.publish(self.trace)["sent"])
-            self.trace["events"] = []
-            self.trace["metrics"]["duration"] = "private-text"
-            self.assertFalse(observe.publish(self.trace)["sent"])
+            self.trace["events"][0]["kind"] = "route"
+            for bad in ("private-text", -1, 4, True, 0.5, None):
+                with self.subTest(bad=bad):
+                    self.trace["metrics"]["matches"] = bad
+                    self.assertFalse(observe.publish(self.trace)["sent"])
         self.client.assert_not_called()
 
     def test_failures_are_redacted_and_never_retried(self):

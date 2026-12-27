@@ -6,8 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from heirloom import observe
-from heirloom.compiler import compile_world, example_sources
-from heirloom.lab import exercise
+from heirloom.amazon import train, transfer, trace
 
 WEB = Path(__file__).resolve().parent / "web"
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
@@ -39,8 +38,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
-        if path == "/api/example":
-            return self.reply({"sources": example_sources(), "observe": observe.status()})
+        if path == "/api/world":
+            return self.reply({**train(), "observe": observe.status()})
         target = (WEB / ("index.html" if path == "/" else path.lstrip("/"))).resolve()
         if not target.is_relative_to(WEB) or not target.is_file() or target.suffix not in TYPES:
             return self.reply({"error": "Not found."}, 404)
@@ -49,23 +48,23 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/lab", "/api/export"):
+        if self.path not in ("/api/transfer", "/api/export"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
-            if not 0 < size <= 700000:
-                return self.reply({"error": "Limit each source to 64 KB."}, 413)
+            if not 0 < size <= 2048:
+                return self.reply({"error": "Invalid request size."}, 413)
             data = json.loads(self.rfile.read(size))
-            if not isinstance(data, dict) or not isinstance(data.get("sources"), dict):
-                raise ValueError("Select four source files first.")
-            result = exercise(compile_world(**data["sources"]), data)
+            if not isinstance(data, dict):
+                raise ValueError("Expected a JSON object.")
+            result = transfer(data.get("approval"))
             if self.path == "/api/export":
                 if data.get("confirm") is not True or data.get("branch") not in ("baseline", "inherited"):
                     raise ValueError("Confirm the specific trace for export.")
-                return self.reply(observe.publish(result["comparison"][data["branch"]]))
+                return self.reply(observe.publish(trace(result, data["branch"])))
             return self.reply(result)
         except (TypeError, KeyError, AttributeError, RecursionError, OverflowError):
-            return self.reply({"error": "Invalid inputs. Review your source fields and lesson."}, 400)
+            return self.reply({"error": "Invalid request. Review your approval."}, 400)
         except ValueError as err:
             return self.reply({"error": str(err)}, 400)
 
