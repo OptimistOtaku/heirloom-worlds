@@ -101,6 +101,12 @@ class LessonAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "search proposal"):
             self.score()
 
+    def test_expanded_search_is_out_of_scope_even_for_shortlisted_stops(self):
+        i = next(i for i,row in enumerate(self.rows[1:],1) if row[1]!=row[2])
+        self.original[i][4] = "1"
+        with self.assertRaisesRegex(ValueError,"changed an expanded search"):
+            self.score()
+
     def test_source_checked_even_if_files_agree(self):
         self.original[1][0] = self.rows[1][0] = self.rows[1][1]
         with self.assertRaisesRegex(ValueError, "Historical"):

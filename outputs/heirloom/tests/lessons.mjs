@@ -1,6 +1,7 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
 
 const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium',
@@ -10,7 +11,7 @@ const endpoint=url+'api/lessons'
 const browser=await chromium.launch({executablePath,headless:true})
 try{
   for(const [width,height] of [[1440,900],[390,844],[1280,720]]){
-    const page=await browser.newPage({viewport:{width,height},acceptDownloads:false})
+    const page=await browser.newPage({viewport:{width,height},acceptDownloads:true})
     page.setDefaultTimeout(30000)
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
@@ -21,6 +22,19 @@ try{
     const control=id=>page.locator('[data-lesson="'+id+'"]')
     const choice=id=>page.locator('[data-choice="'+id+'"]')
     const title=page.locator('[data-lesson-heading]')
+    async function fresh(trial){
+      const [file]=await Promise.all([page.waitForEvent('download'),control('packet').click()])
+      assert.equal(file.suggestedFilename(),'heirloom-lesson.json')
+      try{
+        const proof=JSON.parse(execFileSync(process.env.PYTHON||'python',
+          ['-I','-S','-B','tools/replay_lesson.py',await file.path()],{encoding:'utf8'}))
+        assert.equal(proof.version,trial.packet.version)
+        assert.deepEqual(proof.by_route,trial.by_route)
+        assert.equal(proof.switches_sha256,trial.switches_sha256)
+        assert.equal(proof.revoked_sha256,trial.baseline_sha256)
+        assert.deepEqual(proof.totals,{...trial.totals,restored:430179,revoked:trial.totals.base})
+      }finally{await file.delete()}
+    }
     async function post(button,phase){
       const [response]=await Promise.all([
         page.waitForResponse(r=>r.url()===endpoint&&r.request().method()==='POST'),
@@ -78,8 +92,7 @@ try{
       await control('example').nth(i).click()
       assert.equal(await selected.innerText(),item.alternative)
     }
-    const [file]=await Promise.all([page.waitForEvent('download'),control('packet').click()])
-    assert.equal(file.suggestedFilename(),'heirloom-lesson.json')
+    await fresh(trial)
     const {trial:after}=await post(control('revoke'),'revoked')
     assert.ok(after.restored)
     assert.equal(after.totals.restored,430179)
@@ -91,6 +104,7 @@ try{
     assert.equal(second.lesson.version,'a4901405fbdb016c')
     const gain=await post(control('inherit'),'inherited')
     assert.equal(gain.trial.totals.inherited-gain.trial.totals.base,33)
+    if(width===1440)await fresh(gain.trial)
     await shot('lesson-gain')
     await post(control('revoke'),'revoked')
     await post(control('revise'),undefined)

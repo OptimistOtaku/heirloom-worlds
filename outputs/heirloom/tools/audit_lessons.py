@@ -47,6 +47,8 @@ def score(original, predictions, choices, matches):
         # A previous expansion can stand. The lesson may only switch to a shortlisted stop.
         if inherited != base and inherited not in shortlist:
             raise ValueError(f"Lesson change outside the shortlist on line {line}")
+        if expanded=="1" and inherited!=base:
+            raise ValueError(f"Lesson changed an expanded search on line {line}")
         if revoked != base:
             raise ValueError(f"Revocation failed on line {line}")
         before = matches(base, actual)
