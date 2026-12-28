@@ -1,0 +1,17 @@
+{
+  "evaluator": "fi.alk.evals.Equals",
+  "agent_learning_kit": "0.3.8",
+  "scope": "full_holdout",
+  "counts": {
+    "decisions": 430179,
+    "baseline": 288880,
+    "inherited": 328201,
+    "gains": 46032,
+    "losses": 6711
+  },
+  "baseline_accuracy": 0.6715344077697889,
+  "inherited_accuracy": 0.762940543355208,
+  "delta_percentage_points": 9.14061355854191,
+  "report_sha256": "dc6bf96b1d21ab46857bdf1308026ea772f4b47832fae53d337303bbe3d75469",
+  "predictions_sha256": "9ac828486a89f6d0dce4b1969ded28fc2a701fdf7511e46c7f0a08d57e19c38b"
+}

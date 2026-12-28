@@ -1,0 +1,42 @@
+{
+  "train/actual_sequences.json": {
+    "url": "https://amazon-last-mile-challenges.s3.us-west-2.amazonaws.com/almrrc2021/almrrc2021-data-training/model_build_inputs/actual_sequences.json",
+    "bytes": 9665078,
+    "sha256": "3de44067242e8fa841d4b852db8809afaa23fe852e452ee4a2f54f0f0fb77e3c"
+  },
+  "eval/actual_sequences.json": {
+    "url": "https://amazon-last-mile-challenges.s3.us-west-2.amazonaws.com/almrrc2021/almrrc2021-data-evaluation/model_score_inputs/eval_actual_sequences.json",
+    "bytes": 4625218,
+    "sha256": "30e924b5f263bd5e0a4bb58a756c8f6767b49d59a6bfa718ce26d2767a2c90e9"
+  },
+  "train/route_data.json": {
+    "url": "https://amazon-last-mile-challenges.s3.us-west-2.amazonaws.com/almrrc2021/almrrc2021-data-training/model_build_inputs/route_data.json",
+    "bytes": 78972162,
+    "sha256": "da3a5d4e73b683d756111f0d9e6d3f20eb8e82adf7c89ee6ee0cb2239abd2f38"
+  },
+  "eval/route_data.json": {
+    "url": "https://amazon-last-mile-challenges.s3.us-west-2.amazonaws.com/almrrc2021/almrrc2021-data-evaluation/model_apply_inputs/eval_route_data.json",
+    "bytes": 37777768,
+    "sha256": "dfd8a198b9df5e3b194d3a268f6f442edcd77f028870d54a8d7397a7bc366466"
+  },
+  "train/package_data.json": {
+    "url": "https://amazon-last-mile-challenges.s3.us-west-2.amazonaws.com/almrrc2021/almrrc2021-data-training/model_build_inputs/package_data.json",
+    "bytes": 375437806,
+    "sha256": "9ac858358e9f43d34cb65198c03601c814328a06dec9b71ee88b40aaec7f0966"
+  },
+  "eval/package_data.json": {
+    "url": "https://amazon-last-mile-challenges.s3.us-west-2.amazonaws.com/almrrc2021/almrrc2021-data-evaluation/model_apply_inputs/eval_package_data.json",
+    "bytes": 166201035,
+    "sha256": "612f9aae67df34e637b106a6e2b1cd627fee11fdc0107937bdb56f8c61ec7848"
+  },
+  "train/travel_times.json": {
+    "url": "https://amazon-last-mile-challenges.s3.us-west-2.amazonaws.com/almrrc2021/almrrc2021-data-training/model_build_inputs/travel_times.json",
+    "bytes": 1817146363,
+    "sha256": "0023d7517380f15b611d77bc0f8a41a1b89459c7c12c37e88981ea16a2b99e2d"
+  },
+  "eval/travel_times.json": {
+    "url": "https://amazon-last-mile-challenges.s3.us-west-2.amazonaws.com/almrrc2021/almrrc2021-data-evaluation/model_apply_inputs/eval_travel_times.json",
+    "bytes": 843104906,
+    "sha256": "5ba2f1add7f43eb90eb17ec9ac032636e891baeac7b15d7963651baeaf12edfd"
+  }
+}
