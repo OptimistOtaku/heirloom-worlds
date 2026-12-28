@@ -97,7 +97,7 @@ export function createLessons({request,icon,esc,number,signed}){
       const cue=root.querySelector('#lesson-cue').value
       if(cue!==''&&body.choice!=='defer')body.cue=Number(cue)
     }
-    if(action==='inherit')body.approval=active.lesson.version
+    if(action==='inherit'||action==='protect')body.approval=active.lesson.version
     update(body)
   }
 
@@ -191,13 +191,22 @@ export function createLessons({request,icon,esc,number,signed}){
       ${counts([['Gains',number(m.gains),'gain'],['Losses',number(m.losses),'loss'],['Neutral',number(m.neutral)]])}</div>`
   }
 
-  function validation({phase,lesson}){
+  function validation({phase,lesson,protection}){
+    if(phase==='protected'){
+      const t=protection.totals
+      return `${label('shield-check','Protected handover')}
+        <h2>${protection.retained?'Lesson tested':'Inheritance refused'}</h2>
+        <p>${esc(protection.reason)}</p>
+        ${counts([['Decisions',number(t.decisions)],['Changed',number(t.changed)],['Net matches',signed(t.inherited-t.base)]])}
+        <p>A fresh recipient matched ${number(t.inherited)} recorded choices. ${protection.retained?'The original policy stays available.':'It kept the original policy.'}</p>
+        <div class="lesson-actions">${button('revise','Revisit case')}${clear()}</div>`
+    }
     const outcomes={
       confirmed:['Proposal confirmed','The chosen stop agrees with the proposal. There’s no correction to test.'],
       outside:['Neither finalist matched','The recorded next stop fell outside this pair. No two-choice lesson can reproduce this example.'],
       deferred:['Question deferred','The recorded choice is now visible. No lesson was created.'],
       discarded:['Lesson discarded','The successor keeps its original policy.'],
-      validated:['Ready for a fresh successor','Approval runs an isolated replay. The original planner stays unchanged.'],
+      validated:[lesson?.screen?.outcome==='refuse'?'The apprentice would refuse':'Ready for a protected trial','Both options run locally. A trial alone cannot change the reference planner.'],
       blocked:['Transfer blocked','The successor keeps its original policy.']
     }
     const [title,detail]=outcomes[phase]
@@ -205,9 +214,10 @@ export function createLessons({request,icon,esc,number,signed}){
       ${lesson?`${metric('Discovery',lesson.discovery)}${metric('Validation',lesson.validation)}
         <small>Gains add a recorded match. Losses remove one. Neutral cases still miss.</small>
         ${lesson.reasons.length?list(lesson.reasons):`<small class="lesson-screen">Validation net ${signed(lesson.validation.gains-lesson.validation.losses)} · Required above ${(2*Math.sqrt(lesson.validation.gains+lesson.validation.losses)).toFixed(1)} and at least 40 routes.</small>`}`:''}
+      ${lesson?.screen?`<div class="lesson-verdict ${lesson.screen.outcome==='refuse'?'regressed':''}"><b>Route uncertainty</b> · ${esc(lesson.screen.reason)}</div>`:''}
       <p>${detail}</p>
       <div class="lesson-actions">
-        ${phase==='validated'?primary('inherit','Approve & inherit','layers'):''}
+        ${phase==='validated'?primary('protect','Run protected','shield-check')+button('inherit','Test without guard','layers'):''}
         ${['validated','blocked'].includes(phase)?button('revise','Revise')+button('discard','Discard lesson','x'):clear()}
       </div>`
   }
@@ -269,7 +279,7 @@ export function createLessons({request,icon,esc,number,signed}){
     }
     const {active,cards}=data
     const card=active?cards.find(c=>c.id===active.id):cards[index]
-    const step=active?.trial?2:active?.lesson?1:0
+    const step=active?.trial||active?.protection?2:active?.lesson?1:0
     const steps=['Correct','Validate','Transfer'].map((name,i)=>
       `<li ${i===step?'aria-current="step"':i<step?'class="complete"':''}><span>${i<step?icon('check',14):i+1}</span>${name}</li>`).join('')
     root.innerHTML=`<div class="lesson-head"><h2>Teach a successor</h2>

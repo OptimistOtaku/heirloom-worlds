@@ -1,0 +1,109 @@
+/* Fit the six Dream views into two equal rows on narrow screens. */
+@media(max-width:1340px){
+  #dream .dream-tabs button{padding-inline:10px}
+}
+@media(max-width:920px){
+  .dream-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  #dream .dream-tabs button:nth-child(n){grid-column:auto;font-size:12px;padding-inline:3px}
+  #dream .dream-tabs svg{display:none}
+}
+@media(max-width:370px){
+  #dream .dream-tabs button:nth-child(n){font-size:11px}
+}
+#arena-work{max-width:1160px;margin:clamp(18px,3vh,36px) auto;--pad:clamp(16px,1.8vw,27px);overflow-wrap:anywhere}
+#arena-work :is(.ar-line,.ar-head,.ar-form,.ar-record>div,.ar-row>span:first-child,.ar-probe){
+  display:flex;align-items:center;gap:8px
+}
+.ar-line,.ar-head{justify-content:space-between;flex-wrap:wrap}
+#arena-work .ar-head{margin:20px 0 16px;gap:16px}
+#arena-work .ar-head>div:first-child{max-width:610px;flex:1 1 340px}
+#arena-work .ar-head h2{font-size:clamp(27px,2.4vw,36px)}
+#arena-work .ar-head p,.ar-race p,#arena-work .ar-result p{margin:6px 0 0}
+.ar-form{flex-wrap:wrap}
+#arena-work .ar-form{align-items:flex-end}
+.ar-form label{display:grid;gap:5px;font-size:12px;font-weight:650;color:var(--muted)}
+.ar-form :is(input,select),#arena-work :is(.ar-outline,[data-start]){
+  border:1px solid #bdcfc3;border-radius:8px;background:white;padding:6px 10px;font:550 13px/1.2 DM,sans-serif;color:var(--ink);height:38px
+}
+.ar-form input{width:95px}
+#arena-work :is(.ar-outline,[data-start]):hover{background:var(--mint)}
+.ar-stage{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:16px;align-items:start}
+.ar-board,.ar-inspector,.ar-race,.ar-gate{
+  padding:var(--pad);border-radius:17px;border:1px solid var(--line);background:var(--paper)
+}
+.ar-board small,.ar-race small,#arena-work .ar-source{display:block;font-size:13px;color:var(--muted)}
+.ar-grid{display:grid;gap:4px;margin:10px 0 15px}
+#arena-work .ar-row{
+  display:grid;grid-template-columns:minmax(110px,1.85fr) repeat(var(--slices),minmax(0,1fr)) minmax(0,.8fr);
+  align-items:center;gap:4px;text-align:center;padding:7px 10px;font-size:13px;color:var(--ink);min-height:41px
+}
+#arena-work .ar-labels{font-size:12px;min-height:32px;color:var(--muted);font-weight:650}
+.ar-row>span:first-child{text-align:left}
+.ar-row i{font-size:11px;color:var(--muted);font-style:normal;min-width:16px;text-align:center}
+.ar-receipt{font-size:13px;margin:16px 0}
+.ar-receipt summary{color:var(--green);font-weight:650;cursor:pointer}
+.ar-breakdown{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:14px}
+#arena-work .ar-screen{font-size:14px;margin:12px 0}
+.ar-probe{grid-column:2/-1;justify-content:flex-end;color:var(--green)}
+#arena-work button.ar-row{border:1px solid #dde5dc;background:#f8faf6}
+#arena-work button.ar-row:hover{background:#edf4ed;border-color:#7baf92}
+#arena-work button.ar-row[aria-pressed=true]{border-color:#207450;background:#e3f1e5;box-shadow:inset 3px 0 #207450}
+.ar-win{color:#106548}
+.ar-loss{color:#9b4023}
+#arena-work .ar-lock{font-size:13px;border-top:1px solid var(--line);padding-top:13px}
+.ar-inspector{background:#103e31;color:var(--paper);border-color:#103e31}
+#arena-work .ar-inspector p{color:#e1efe7}
+#arena-work .ar-inspector b:not(.ar-win,.ar-loss){color:#fff}
+#arena-work .ar-title .eyebrow,#arena-work .ar-board .eyebrow{overflow-wrap:anywhere}
+#arena-work .ar-inspector h2{margin-top:17px;font-size:clamp(27px,2.3vw,35px)}
+#arena-work .ar-inspector :is(.eyebrow,.ar-win){color:#b8ebbe}
+.ar-inspector .ar-loss{color:#ffc394}
+.ar-inspector small{display:block;color:#cee2d7;font-size:12px}
+.ar-group{border-top:1px solid #ffffff36;padding:12px 0;font-size:13px}
+.ar-bar{height:7px;border-radius:8px;display:flex;gap:2px;overflow:hidden;margin:7px 0}
+.ar-bar i:first-child{background:#9cdfb0}
+.ar-bar i:nth-child(2){background:#ffb477}
+.ar-bar i:last-child{background:#93b3ab}
+.ar-race,.ar-gate{margin-top:16px}
+.ar-result,.ar-gate{background:#e5f0e6;border-radius:11px;padding:14px;font-size:14px;line-height:1.55}
+.ar-fail,.ar-record:last-child{background:#fbecdd}
+#arena-work .ar-result p{margin-bottom:10px}
+.ar-trio,.ar-pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.ar-trio article{border-top:1px solid var(--line);padding:12px 6px 0;font-size:14px}
+.ar-pair{grid-template-columns:1fr 1fr}
+.ar-record{background:var(--mint);padding:14px;border-radius:10px;font-size:13px}
+.ar-record:last-child .eyebrow{color:#8d391e}
+.ar-record>div:nth-child(2){font-size:20px;font-weight:650;margin:12px 0}
+.ar-record s{color:#804025}
+.ar-stats{border-collapse:collapse;font-size:14px;width:100%;margin:12px 0}
+.ar-stats caption{text-align:left;font-weight:650;margin-bottom:6px}
+.ar-stats :is(td,th){padding:8px 3px;border-bottom:1px solid var(--line);text-align:right}
+.ar-stats th:first-child{text-align:left;font-weight:500}
+.ar-stats thead th{font-size:12px;color:var(--muted)}
+.ar-board ul{font-size:14px;line-height:1.6;padding-left:19px}
+.ar-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#arena-work [role=alert]{background:#ffecdf;padding:12px;border-radius:10px}
+@media(max-width:1090px){
+  .ar-stage{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .ar-pair{grid-template-columns:1fr}
+}
+@media(max-width:840px){
+  .ar-stage,.ar-trio{grid-template-columns:minmax(0,1fr)}
+  .ar-pair{grid-template-columns:1fr 1fr}
+}
+@media(max-width:580px){
+  #arena-work{--pad:13px}
+  #arena-work .ar-title .dream-switch{width:100%}
+  #arena-work .ar-head{margin-top:14px;gap:12px}
+  #arena-work .ar-row{font-size:12px;grid-template-columns:minmax(86px,2fr) repeat(var(--slices),minmax(0,1fr)) minmax(0,.9fr);padding:6px 3px;gap:2px}
+  #arena-work .ar-row>span:first-child{gap:4px}
+  #arena-work .ar-labels{font-size:11px}
+  #arena-work .ar-lock{font-size:12px}
+  .ar-pair{grid-template-columns:1fr}
+  .ar-stats{font-size:13px}
+}
+@media(max-width:365px){
+  #arena-work .ar-row svg{display:none}
+  #arena-work .ar-form{gap:5px}
+  #arena-work .ar-form :is(input,button,select){padding-inline:5px;font-size:12px}
+}

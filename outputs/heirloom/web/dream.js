@@ -1,6 +1,7 @@
 import {createReview} from './review.js'
 import {createSearch} from './search.js'
 import {createLessons} from './lessons.js'
+import {createArena} from './arena.js'
 
 const percentage=rate=>(100*rate).toFixed(2)+'%'
 const selected=active=>`aria-pressed="${active}"`
@@ -15,11 +16,12 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
   const review=createReview({control,esc,icon})
   const search=createSearch({request,icon,esc,number,pct,signed})
   const lessons=createLessons({request,icon,esc,number,signed})
+  const arena=createArena({request,icon,esc,number,signed})
+  const sections=['search','lessons','arena']
   const tab=(id,text,glyph)=>control(id,text,glyph,'',selected(page===id))
   const download=(file,text)=>`<a href="/api/dream/${file}" download="heirloom-${file}.json">${icon('download',15)}${text}</a>`
 
   function open(){
-    const sections=['search','lessons']
     const hash=location.hash.slice(1)
     const next=sections.includes(hash)?hash:sections.includes(page)?'atlas':page
     if(!sections.includes(next)&&hash!=='dream')history.replaceState(null,'','#dream')
@@ -48,7 +50,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     return pending
   }
   function close(){
-    if(['#dream','#search','#lessons'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
+    if(['dream',...sections].includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)
     main.classList.remove('dream-open')
     trigger.removeAttribute('aria-current')
     root.hidden=true
@@ -64,6 +66,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     review.reset()
     search.reset()
     lessons.reset()
+    arena.reset()
     root.replaceChildren()
   }
   function render(focus){
@@ -74,13 +77,15 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
           ${tab('atlas','Failure atlas','git-branch')}${tab('blind','Blind review','git-fork')}${tab('skills','Skill transfer','layers')}
           ${tab('search','Adaptive search','scan')}
           ${tab('lessons','Teach','sparkles')}
+          ${tab('arena','Arena','shield-check')}
         </div>
       </div>
-      ${page==='lessons'?'<div id="lesson-work"></div>':page==='search'?'<div id="search-work"></div>':page==='atlas'?atlasView():page==='blind'?review.view(data):skillsView()}
+      ${page==='arena'?'<div id="arena-work"></div>':page==='lessons'?'<div id="lesson-work"></div>':page==='search'?'<div id="search-work"></div>':page==='atlas'?atlasView():page==='blind'?review.view(data):skillsView()}
       <div id="dream-status" role="status"></div>
     </div>`
     if(page==='search')search.open(root.querySelector('#search-work'))
     if(page==='lessons')lessons.open(root.querySelector('#lesson-work'))
+    if(page==='arena')arena.open(root.querySelector('#arena-work'))
     if(focus)root.querySelector(`[data-dream="${focus}"]`)?.focus({preventScroll:true})
   }
 
@@ -289,13 +294,13 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
       else {root.scrollTop=0;if(innerWidth<=900)window.scrollTo(0,0)}
       return
     }
-    if(['blind','skills','atlas','search','lessons','try'].includes(action)){
+    if(['blind','skills','atlas',...sections,'try'].includes(action)){
       if(action==='try'){
         const id=data.session.impact[data.atlas[group][index].id].case_id
         caseIndex=id==null?0:Math.max(0,data.session.cases.findIndex(c=>c.id===id))
       }
       page=action==='try'?'skills':action
-      history.replaceState(null,'',['search','lessons'].includes(page)?'#'+page:'#dream')
+      history.replaceState(null,'',sections.includes(page)?'#'+page:'#dream')
       render(action==='try'?(data.session.cases[caseIndex].gain?'gain':'loss'):page)
       root.scrollTop=0
       if(action==='try'&&innerWidth<=900)root.querySelector('#dream-detail').scrollIntoView({block:'start'})
