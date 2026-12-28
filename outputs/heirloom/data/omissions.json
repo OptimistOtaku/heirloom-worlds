@@ -1,0 +1,217 @@
+{
+  "version": "311241343728003a",
+  "predictions_sha256": "d7011050a86a3a33f70c53809c855869603a208cde79a4262d805c123ec58598",
+  "routes": 3052,
+  "all": {
+    "decisions": 430179,
+    "candidates": 4960716,
+    "covered": 420284,
+    "missing": 9895,
+    "omitted_travel_rank": {
+      "1-12": 125,
+      "13-24": 5319,
+      "25-48": 2419,
+      "49-96": 1286,
+      "97+": 746
+    },
+    "expansion": [
+      {
+        "extra": 12,
+        "added": 4521243,
+        "recovered": 5414,
+        "covered": 425698,
+        "missing": 4481
+      },
+      {
+        "extra": 36,
+        "added": 12246058,
+        "recovered": 7858,
+        "covered": 428142,
+        "missing": 2037
+      },
+      {
+        "extra": 84,
+        "added": 22487663,
+        "recovered": 9146,
+        "covered": 429430,
+        "missing": 749
+      },
+      {
+        "extra": "all",
+        "added": 27252346,
+        "recovered": 9895,
+        "covered": 430179,
+        "missing": 0
+      }
+    ]
+  },
+  "departure": {
+    "decisions": 3052,
+    "candidates": 36624,
+    "covered": 1041,
+    "missing": 2011,
+    "omitted_travel_rank": {
+      "1-12": 23,
+      "13-24": 332,
+      "25-48": 452,
+      "49-96": 616,
+      "97+": 588
+    },
+    "expansion": [
+      {
+        "extra": 12,
+        "added": 36618,
+        "recovered": 342,
+        "covered": 1383,
+        "missing": 1669
+      },
+      {
+        "extra": 36,
+        "added": 109785,
+        "recovered": 802,
+        "covered": 1843,
+        "missing": 1209
+      },
+      {
+        "extra": 84,
+        "added": 251217,
+        "recovered": 1420,
+        "covered": 2461,
+        "missing": 591
+      },
+      {
+        "extra": "all",
+        "added": 393555,
+        "recovered": 2011,
+        "covered": 3052,
+        "missing": 0
+      }
+    ]
+  },
+  "other": {
+    "decisions": 427127,
+    "candidates": 4924092,
+    "covered": 419243,
+    "missing": 7884,
+    "omitted_travel_rank": {
+      "1-12": 102,
+      "13-24": 4987,
+      "25-48": 1967,
+      "49-96": 670,
+      "97+": 158
+    },
+    "expansion": [
+      {
+        "extra": 12,
+        "added": 4484625,
+        "recovered": 5072,
+        "covered": 424315,
+        "missing": 2812
+      },
+      {
+        "extra": 36,
+        "added": 12136273,
+        "recovered": 7056,
+        "covered": 426299,
+        "missing": 828
+      },
+      {
+        "extra": 84,
+        "added": 22236446,
+        "recovered": 7726,
+        "covered": 426969,
+        "missing": 158
+      },
+      {
+        "extra": "all",
+        "added": 26858791,
+        "recovered": 7884,
+        "covered": 427127,
+        "missing": 0
+      }
+    ]
+  },
+  "examples": [
+    {
+      "route": "RouteID_00092558-dece-4fb7-8d0d-7d0df3a4864e",
+      "station": "DLA8",
+      "step": 1,
+      "current": "UZ",
+      "actual": "YM",
+      "predicted": "JT",
+      "category": "missing_start",
+      "remaining": 165,
+      "travel_rank": 17,
+      "outside_rank": 5,
+      "shortlist": [
+        "JT",
+        "SY",
+        "OF",
+        "JM",
+        "RG",
+        "WW",
+        "EI",
+        "QL",
+        "UP",
+        "TX",
+        "CG",
+        "WC"
+      ]
+    },
+    {
+      "route": "RouteID_0034b931-97a7-485f-a6b3-b22798489094",
+      "station": "DLA4",
+      "step": 14,
+      "current": "MX",
+      "actual": "YV",
+      "predicted": "QC",
+      "category": "missing_open",
+      "remaining": 129,
+      "travel_rank": 13,
+      "outside_rank": 1,
+      "shortlist": [
+        "JQ",
+        "XO",
+        "WW",
+        "CY",
+        "KH",
+        "QC",
+        "ZP",
+        "DX",
+        "BE",
+        "ND",
+        "VM",
+        "CN"
+      ]
+    },
+    {
+      "route": "RouteID_0085d8a2-71a3-4205-9c46-e62139eca47b",
+      "station": "DSE4",
+      "step": 25,
+      "current": "QG",
+      "actual": "DG",
+      "predicted": "TN",
+      "category": "missing_other",
+      "remaining": 147,
+      "travel_rank": 21,
+      "outside_rank": 9,
+      "shortlist": [
+        "TN",
+        "YJ",
+        "TB",
+        "XU",
+        "WN",
+        "XW",
+        "HH",
+        "QO",
+        "UU",
+        "UP",
+        "VC",
+        "HY"
+      ]
+    }
+  ],
+  "method": "Keep the original shortlist. Add up to the specified number of remaining stops in ascending order of directed travel estimate, breaking ties by stop code. Ranks start at one. Outside rank excludes the original shortlist. Examples revisit the three omission categories from the failure atlas.",
+  "caveat": "Retrospective coverage on recorded prefixes. Added counts extra candidate rows. Recovered counts newly available answers. Prediction accuracy is unmeasured here.",
+  "source": "Adapted from the 2021 Amazon Last Mile Routing Research Challenge Dataset. © Amazon.com, Inc. or its affiliates. CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/ · See DATA.md."
+}
