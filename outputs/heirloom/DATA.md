@@ -98,3 +98,7 @@ python -B tools/amazon_import.py --verify
 For offline verification, put the four original files in one directory with their original filenames and pass its path to `python -B tools/amazon_import.py --from-dir ./amazon-inputs --verify`. To regenerate and overwrite the extract, omit `--verify` from either importer command.
 
 The extract records the AWS prefix in `source` and each input's SHA-256 in `sha256`. The distributed extract, including the final LF, has SHA-256 `70f59280493d2673680357f39ddf0387eaf9d0888d2a5b7b7d5babee9c938f32`.
+
+## Wave five · Derived teaching materials
+
+[Lesson generation](LESSONS.md) uses the same attributed Amazon inputs and the same noncommercial terms. The teaching bank contains pairs of stops from 512 training routes, rounded local offsets, planned service, estimated travel, a recorded next stop and derived action-time flags. The north-up diagram shows straight-line offsets in anonymized geography. It does not plot streets or actual travel. The discovery and validation indexes encode flags, route ordinals and paired match differences. The regression replay stores scoped flags and a separate scoring key. The published report contains aggregates and a gallery of real changes. Full code-by-code predictions, raw sources and private choices remain outside the repository.

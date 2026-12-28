@@ -4,7 +4,7 @@
 *Master plan for the founding team, collaborators and future coding sessions*
 Implementation snapshot · 28 December 2026 UTC / IST · Future AGI Hacks by Geek Room × Future AGI
 
-> **Wave four is running locally with [adaptive search and expert review](heirloom/SEARCH.md), the [Dream Engine](heirloom/DREAM.md) and reversible skill transfer.** Aditya selected real Amazon records and authorized private GitHub checkpoints. Start with [the actual data and architecture](#10-technology-and-data), [implementation record](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions). Sections 03–09 retain the original research vision. The current app uses no invented employee, delivery or route. Public release, outreach and submission still need separate direction.
+> **Wave five is running locally. [Teach a successor](heirloom/LESSONS.md) connects corrections to Dream validation, an isolated recipient and reversible transfer.** Wave four remains the reference after the combined lessons regressed. Aditya selected real Amazon records and authorized private GitHub checkpoints. Start with [the actual data and architecture](#10-technology-and-data), [implementation record](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions). Sections 03–09 retain the original research vision. The current app uses no invented employee, delivery or route. Public release, outreach and submission still need separate direction.
 
 **The question that matters**
 Can a fresh successor recognize when an unwritten exception matters, obtain the missing information and handle a case the original expert never demonstrated?
@@ -28,7 +28,7 @@ This is the portable source of project context. A teammate should be able to use
 | Working identity | **Heirloom Worlds** is the current name. The **Succession Test** is the flagship experience. **InheritanceBench** is a proposed research benchmark. Neither name has been cleared for publication. |
 | Confirmed first scope | Amazon Last Mile Routing Research Challenge data only. Measure how closely a fresh successor can reproduce a recorded next-stop choice on different routes. The final event track is open. |
 | Engineering direction | GPT-6.3 Astra leads and owns hard architectural decisions, integration and acceptance. Use the approved models in [section 15](#15-engineering-delegation). **Exclude GPT-6.2 Astra from every role, including fallback and review.** |
-| Evidence today | Of 9,895 missing answers, adaptive search exposed 8,213 and correctly chose 336. It lost 189 previous matches, gaining 147 net. The default queue caught 15,894 mismatches among 21,898 questions. Future AGI verified 860,358 comparisons locally and accepted one authorized aggregate trace. No expert study or business impact is claimed. |
+| Evidence today | The three frozen corrections gained 124 matches in internal validation but lost 86 against Wave 4 in the 430,179-decision replay. One individual rule gained 33. All baseline actions returned after revocation. Future AGI checked 1,290,537 comparisons offline. No live expert study or business impact is claimed. |
 | Next authorized action | Continue the local build and push tested checkpoints to private GitHub. Aditya configured local keys. His authorization for one aggregate trace was used. Do not send another without his express direction. See [section 16](#16-delivery-plan). |
 
 ### Read by responsibility
@@ -603,6 +603,12 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 - A GPT-6.3 Astra specialist independently reconstructed the shortlist and measured fixed expansion strategies. Two GPT-6.2 Sol specialists built the workbench and the offline Future AGI verification separately.
 - The whole study ran on the local CPU. No GPU or external training service was required. Source inputs, cached route features, review index, credentials and trace receipt stay outside Git.
 
+### What actually happened in wave five
+
+- The lead designed the teaching split, 52 observations, correction-conditioned rule search, screening and examination protocol. The lead implemented the learner, replay adapter, teaching bank, review API and transfer checks, integrated the interface and owned all scoring, validation and checkpoints.
+- One GPT-6.3 Astra examiner wrote the independent offline Future AGI verifier. Two GPT-6.2 Sol specialists worked separately on the isolated interpreter and the teaching interface. The lead reviewed and completed the work after a usage interruption. The interface specialist resumed for the browser walkthrough. No alternate models were substituted.
+- The lesson changes the decision layer of a fixed planner in a local trial. The combined rules failed to improve historical agreement, so Wave 4 stays active. Example 2 demonstrates a positive individual effect within the inspected data. Preserve the failures as well as the gains.
+
 ### Proposed next work packages
 
 | Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
@@ -611,8 +617,8 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | 2 · complete locally | Merge full-data learning, evidence and replay | Astra source audit, Sol local SDK, Sol interface | Four independently rescored policies, one corrected regression and an explicit cloud boundary |
 | 3 · complete locally | Pairwise skills, approval and selective revocation | Astra failure analysis, Sol Dream UI, Sol independent audit | Frozen skills, complete row restoration, observed gains and regressions, blind review and receipt |
 | 4 · complete locally | Adaptive expansion, risk-based questions and a verified cloud boundary | Astra omission analysis, Sol interface, Sol independent verifier | Frozen replay, full local worklist, risk checks and one accepted aggregate export |
-| Future · expert learning | Define interview, consent and policy revision | Astra question selection, Sol review workflow, Luna evidence mapping | A real operator can correct an explanation or reject it. No fictional testimony. |
-| 5 · transfer | Set recipient and ablation protocol | Separate Astra examiner, Sol agent adapter, Terra end-to-end test | Same tool budgets, reversible skill removal, isolated evaluation and reported failures |
+| 5 · complete locally | Learn scoped corrections and test clean recipients | Astra examiner, Sol recipient, Sol teaching UI | Training-only gate, reversible transfer, documented negative transfer and portable rechecks |
+| Future · expert study | Define operator protocol, consent and independent examination | Astra question selection, Sol interview workflow, Luna evidence mapping | Obtain permission and genuine operator participation. No fictional testimony. |
 | 6 · release | Final review, integration and pitch | Terra presentation QA, Luna attribution check, Sol reproducibility | User approves external submission, demo rights, visibility and final artifacts. |
 
 Give each specialist the latest checkpoint, interface inputs and outputs, authorized paths, acceptance test and exclusions. Use separate file ownership. Ask for a summary of changes, evidence, unresolved risks and resource cleanup. The orchestrator verifies, stages explicit files, commits, pushes and checks remote state. Never let parallel agents overwrite each other's work or push competing checkpoints.
@@ -657,8 +663,15 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 | `7646f3c` | Restrict wave-four hosted export to 12 validated counts and no route events |
 | `76cc188` | Integrate the workbench, label-free review queue, separate reveal and portable scoring |
 | `0b541b0` | Compare predicted and observed error frequencies by band |
+| `cec3695` | Preserve the local cloud acknowledgement and adaptive-search handoff |
+| `f627874` | Establish the correction protocol, fresh recipient, input compiler and audit tests |
+| `f1e8d1a` | Freeze three rules from training-route demonstrations before regression scoring |
+| `f4425fd` | Record negative transfer, single-rule effects, full rollback and offline SDK receipt |
+| `6d70f24` | Add 10,654 teaching cases, consent, review states and portable packet validation |
+| `a9abb73` | Connect the teaching workflow to Dream, regression evidence and retraction |
+| `185cc28` | Replay downloaded JSON in clean processes and check prefix and scope boundaries |
 
-Run `git log -10 --oneline` for the current head. Wave four remains a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
+Run `git log -10 --oneline` for the current head. Wave five remains a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
 
 ### Reproduce from a checkout
 
@@ -670,7 +683,19 @@ python -B server.py --port 8731
 
 Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python application and checks need no additional packages. For frontend checks, run `npm ci --ignore-scripts` and then `node tests/browser.mjs` from the same folder in a second terminal with a supported local Chrome, Chromium or Edge executable. Set `CHROME_PATH` if needed. For a source audit use the steps in DATA.md. The direct download is optional.
 
-### Wave four · Current acceptance
+### Wave five · Current acceptance
+
+[Open Teach](http://127.0.0.1:8731/#lessons) · [Methods and reproduction](heirloom/LESSONS.md) · [Packet](heirloom/data/lesson_skill.json) · [Offline receipt](heirloom/data/lesson_receipt.json)
+
+The teaching set covers 512 routes. The learner searches 3,584 disjoint training routes for conditions consistent with a correction. The gate tests support and net agreement on 2,016 further training routes. The original planner used training data from these groups. This is an internal screen. The teaching bank offers all 10,654 eligible pairs, and a curated gallery includes both approvals and rejections. An operator may constrain a cue, confirm a choice, revise or decline. Operator choices stay in a bounded local session. No reported result relies on a user vote.
+
+Among 128 historical corrections, 10 proposals passed, producing 3 distinct rules. The union gained 124 matches in validation. On the regression set it changed 2,908 decisions, gained 1,138 matches, lost 1,224 and switched between wrong answers 546 times. Agreement went from 345,080 to 344,994 matches. Of 3,052 routes, 656 improved, 734 declined and 1,662 tied. All 430,179 original choices returned after revocation. The active reference remains Wave 4. A single rule gaining 33 in hindsight does not establish improvement on new data.
+
+For the demo, open **Teach → example 2**. DSE4 step 148 compares YO with UO. Use the recorded choice, inspect the 204 gains and 160 losses on validation, approve the trial and compare gains and harms on different routes. DAU1 step 115 changes EM to PB. Download the packet, revoke it and replay it via `python -I -S -B tools/replay_lesson.py path/to/heirloom-lesson.json`. Show the negative first example and the blocked fourth example as well. The process uses isolated action slots, the shared policy adapter and a rule packet. It cannot transfer unobserved expertise or demonstrate weight-level forgetting.
+
+Passed 113 Python tests in the full environment plus `node tests/browser.mjs`, `node tests/dream.mjs`, `node tests/search.mjs` and `node tests/lessons.mjs` at 1440×900, 1280×720 and 390×844. Downloaded examples reproduced the live action digests and restoration in separate interpreters. The offline Agent Learning Kit verified 1,290,537 comparisons for the frozen bundle twice. No new hosted trace was sent.
+
+### Wave four · Historical acceptance
 
 [Adaptive search](http://127.0.0.1:8731/#search) · [Full methods](heirloom/SEARCH.md) · [Offline receipt](heirloom/data/search_receipt.json)
 
@@ -728,7 +753,7 @@ Holdout agreement is 65.8% nearest, 73.3% fixed same-zone preference and 73.4% i
 
 1. **P0** — Preserve local reproducibility and confirm competition dates and data-use rights before release. The one-trace authorization is spent. Do not transmit a second trace or any raw records.
 2. **P1** — Study why the best outside proposal remains difficult to choose among newly visible options. Preserve all existing results and define an independent test source before tuning.
-3. **P1** — Add human input only from a genuine consenting operator. Ask one high-information question tied to a recorded disagreement. Preserve “I don't know”. Measure whether the approved lesson improves the successor. Any user-authored edits must stay distinct from Amazon's observations.
+3. **P1** — Investigate why the validation effect reversed without tuning to this regression set. Freeze a new protocol with a genuinely independent test source and an operator who consents. Keep abstention and compare learned scopes against simpler rules. Report human-authored corrections separately from recorded observations.
 4. **P2** — Extend selective revocation to dependent lessons and add source-linked world editing and a second authorized organization. Revisit digital or airport operations only if there is real evidence and enough time. The earlier airport brainstorm involved deciding whether to hold a departure for connecting passengers. Its hypothetical numbers are excluded from the product.
 
 Proposed pacing, subject to organizer updates — use 28–30 December for evidence and a real failure trace, 31 December–2 January for richer decisions and operator review, 3–5 January for stability and pitch, and 6–7 January for the release checklist. Strip new domains and advanced rendering before sacrificing reproducibility, privacy or a live test.
@@ -746,6 +771,7 @@ Proposed pacing, subject to organizer updates — use 28–30 December for evide
 7. Aditya requested the full Amazon release, richer learning and real Future AGI integration. We used all matched records and ran the official local evaluator on every prediction. He will obtain the cloud keys later. Continue local work without them. Do not request keys in chat, transmit records or initiate a hosted trace.
 8. Aditya authorized wave three to discover patterns in the original 101,964 failures and build inheritance and revocation. The atlas, local learner, verified replay, reversible controls and review exercise are complete. Continue keeping the repo private and pushing only tested checkpoints.
 9. Aditya requested adaptive expansion for previously missing stops and expert handoff when uncertain. GPU and Kaggle were options. Local computation was sufficient. He configured keys privately and authorized one aggregate Future AGI trace. The endpoint accepted it. This supersedes earlier key deferral. No further hosted export is authorized.
+10. Aditya requested Wave 5 to close the learning loop. The teaching, testing, inheritance and revocation path is implemented. Keep the frozen results and the stronger Wave 4 reference. User input is opt-in, and no real expert interview or new cloud authorization has occurred.
 
 ### Still open
 

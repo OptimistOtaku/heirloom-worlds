@@ -17,6 +17,19 @@ python -B server.py --port 8731
 
 Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local server with Ctrl+C. Use the repository's [masterplan](outputs/masterplan.md) for the research, product vision, delegation and continuation notes.
 
+## Teach a successor
+
+Go to [Dream → Teach](http://127.0.0.1:8731/#lessons). The first three examples test three distinct skills. **Example 2 · DSE4, step 148** illustrates a transferable correction. The original planner proposed YO. The recorded next stop was UO.
+
+1. Select **Use recorded choice** to demonstrate the switch. Alternatively, agree to a local review and choose a stop yourself. **I don’t know** skips the lesson. The required condition can constrain what the learner infers.
+2. Compare gains, losses and neutral switches on separate discovery and validation routes. Try **Revise** to require a different condition or **Discard lesson** to reject it.
+3. **Approve & inherit** starts fresh interpreters with identical observations and compares every evaluation decision. Inspect a gain and a loss, download the rule, then **Revoke lesson**. Example 2 changed 695 choices, adding 289 matches and losing 256. Example 1 lost 68 net. Example 4 fails validation before transfer.
+4. Open **Frozen benchmark** to see the full study. The combined rules lost 86 matches on the regression set after gaining 124 on validation. Wave 4 remains the default. All 430,179 original choices returned after revocation.
+
+**All 10,654** opens the complete teaching bank. It is separate from Wave 4's evaluation queue. Every scored correction comes from a recorded Amazon sequence. No live operator took part in the benchmark. [Method, transfer protocol and limitations](outputs/heirloom/LESSONS.md) · [Offline Future AGI receipt](outputs/heirloom/data/lesson_receipt.json)
+
+### Earlier walkthrough
+
 1. **World** — Replay a driver's recorded next stop or switch to the nearest alternative. Use the clock, zoom, playback and site labels. The diagram is schematic and travel is estimated.
 2. **Learn** — Compare the options from one of 898,415 training decisions. Inspect how the trees weighed heading, travel, proximity, zone history and workload.
 3. **Contrast** — Replay a real miss and examine the contribution of each feature to the model score. The driver’s rationale is unknown.
@@ -54,6 +67,8 @@ Use **All flagged** to browse by risk on the configured machine. An ordinary che
 | **Wave three · both skills** | **344,933** | **80.18%** |
 | After revoking both | 328,215 | 76.30% |
 | Wave four · adaptive proposals with both skills | 345,080 | 80.22% |
+| Wave five · three corrections together, trial only | 344,994 | 80.20% |
+| After revoking the corrections | 345,080 | 80.22% |
 
 The two new skills use only training examples to learn when the second-ranked stop should go first. They corrected 28,251 misses while introducing 11,533 new ones. The net gain was 16,718 matches. All 430,179 original predictions were reproduced after revocation. An independent [offline receipt](outputs/heirloom/data/dream_receipt.json) covers 1,290,537 Future AGI Equals comparisons. Revocation applies to the local recipient. An exported packet stays with whoever downloaded it.
 
@@ -86,12 +101,14 @@ npm ci --ignore-scripts
 node tests/browser.mjs
 node tests/dream.mjs
 node tests/search.mjs
+node tests/lessons.mjs
 ```
 
 These tests cover replay, explanations, approval, held-out comparisons, trace inspection, search budgets, review and revocation at three viewport sizes. `node assets.mjs` regenerates only the offline font and icon subset. The accompanying license files live in `web/assets`.
 
 ## Code map
 
+- [Teaching](outputs/heirloom/heirloom/lessons.py) manages opt-in reviews. The [rule learner](outputs/heirloom/heirloom/corrections.py) proposes a scope, the [isolated recipient](outputs/heirloom/heirloom/recipient.py) applies it, and the [examiner](outputs/heirloom/heirloom/lesson_exam.py) scores the result.
 - [Dream Engine](outputs/heirloom/heirloom/dream.py) manages local successors and evidence. [Mining](outputs/heirloom/tools/mine_failures.py), [pair training](outputs/heirloom/tools/fit_dream.py) and [three-way scoring](outputs/heirloom/tools/score_dream.py) run separately.
 - [Data compiler](outputs/heirloom/heirloom/features.py) reconstructs choice sets without exposing subsequent decisions.
 - [Training](outputs/heirloom/tools/fit_full.py) fits one gradient-boosted classifier. [Evaluation](outputs/heirloom/tools/score_full.py) ranks candidates with the frozen model.

@@ -15,6 +15,16 @@ python -I -S -B tools/evaluate_local.py --sdk ../../work/fi-local --sample
 
 This installation targets the Equals import path only. The kit's metrics module imports text similarity packages and LiteLLM even for a string comparison. The complete kit requires rouge-score 0.1.2 or later, which lacked a compatible binary on the tested Windows setup. The local run uses the 0.0.4 wheel for its import only. Other evaluators can require additional dependencies. The SDK path goes on the import path after its `imports` subdirectory. The `-I -S` flags exclude the user's Python packages. If you already installed the full kit into a dedicated virtual environment, use its interpreter with `-B` and omit `--sdk`, `-I` and `-S`.
 
+## Wave five · Correction audit
+
+After [scoring the frozen packet](LESSONS.md), run this check from the app directory with the local Agent Learning Kit installed.
+
+```powershell
+python -I -S -B tools/audit_lessons.py --sdk ../../work/fi-local --predictions ../../work/amazon-full/lessons.tsv
+```
+
+The [receipt](data/lesson_receipt.json) covers 1,290,537 case-sensitive comparisons of baseline, inherited and revoked choices against 430,179 recorded next stops. The verifier checks sequence digests, Wave 4 proposal identity, unvisited shortlist membership, unchanged expanded searches, restoration even on wrong-to-wrong switches, counts, route deltas and packet revision. The SDK checks the frozen bundle only. Live trials use the local Python examiner. No new hosted trace was sent.
+
 ## Full wave-two verification
 
 The [saved receipt](data/fi_receipt.json) records 430,179 real decisions, four policies and 1,720,716 exact-match calculations with Future AGI Agent Learning Kit 0.3.8. It contains the report and prediction digests, aggregate counts and the percentage-point change relative to nearest. This is a local run. It makes no claim of cloud ingestion.
