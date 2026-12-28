@@ -69,12 +69,20 @@ def _counts(row):
 
 def _payload(trace, project):
     branch = trace["branch"]
-    if branch not in ("baseline", "inherited"):
+    if branch not in ("baseline", "inherited", "adaptive_search"):
         raise ValueError("Invalid branch")
     metrics = trace["metrics"]
     attributes = [_attribute("fi.span.kind", "chain"), _attribute("heirloom.branch", branch)]
     attributes.extend(_counts(metrics))
-    if "trees" in metrics:
+    if branch == "adaptive_search":
+        if trace["events"]:
+            raise ValueError("Only aggregate metrics may be shared")
+        for key in ("base","expanded","missing","recovered","rescued","asked","asked_errors",
+                    "auto_matches","gains","losses"):
+            if type(metrics[key]) is not int or not 0<=metrics[key]<=metrics["decisions"]:
+                raise ValueError("Invalid aggregate")
+            attributes.append(_attribute("heirloom."+key,metrics[key]))
+    elif "trees" in metrics:
         for key in ("trees","candidates"):
             if type(metrics[key]) is not int:
                 raise ValueError("Invalid model size")

@@ -36,6 +36,21 @@ class ObserveTests(unittest.TestCase):
         self.response.status = 200
         self.response.read.return_value = b"{}"
 
+    def test_search_export_uses_only_verified_counts(self):
+        from tools.share_search import trace
+        item = trace()
+        resource = json.loads(observe._payload(item,"unit"))["resourceSpans"][0]
+        span = resource["scopeSpans"][0]["spans"][0]
+        self.assertFalse(span["events"])
+        for field in span["attributes"]:
+            if field["key"] not in ("fi.span.kind","heirloom.branch"):
+                self.assertIsInstance(field["value"]["intValue"],str)
+                self.assertTrue(field["value"]["intValue"].isdecimal())
+        self.assertEqual(item["metrics"]["matches"],345080)
+        with self.assertRaises(ValueError):
+            observe._payload(dict(item,events=self.trace["events"]),"unit")
+        self.client.assert_not_called()
+
     def test_requires_opt_in_and_each_setting(self):
         for key in self.settings:
             if key == "FI_BASE_URL":
