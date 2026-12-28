@@ -408,6 +408,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 try{
   world=await request('world')
   go(0)
+  if(location.hash==='#dream')await handle('dream')
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#dream')handle('dream')
+    else if(!$('dream').hidden)handle('step'+step)
+  })
 }catch(err){
   $('lab').textContent='Could not load the world. '+err.message
   console.error(err)

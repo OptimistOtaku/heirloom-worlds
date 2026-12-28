@@ -112,6 +112,23 @@ class Study:
         require(covered.bit_count()==n-t["base"])
         # Authenticate both plans even if the first visitor only wants the atlas.
         self.replay(SKILLS)
+        self.review = self.training_deck()
+
+    def training_deck(self):
+        deck = load("review.json")
+        require(deck["version"]==self.bundle["version"] and deck["source"]=="train")
+        known = {r["id"] for r in load("full_training.json")["routes"]}
+        clean = Successor(self.base,[])
+        both = Successor(self.base,self.bundle["skills"])
+        cards = []
+        for c in deck["cards"]:
+            require(c["route"] in known)
+            for agent,expected in ((clean,"base"),(both,"alternate")):
+                choice = agent.choose(c["observation"],c["comparison"])
+                require(c["codes"][choice]==c[expected])
+            cards.append({k:v for k,v in c.items() if k not in ("codes","observation","comparison","route")})
+        require(len(cards)==6 and sum(c["skill"]=="local" for c in cards)==3)
+        return cards
 
     def replay(self,active):
         skills = [p for p in self.bundle["skills"] if p["id"] in active]
@@ -141,7 +158,7 @@ class Study:
                     impact=impact,changed=changes.bit_count())
 
     def public(self):
-        return dict(atlas=self.atlas,version=self.bundle["version"],base_version=self.base["version"],
+        return dict(atlas=self.atlas,review=self.review,version=self.bundle["version"],base_version=self.base["version"],
             receipt=self.receipt,study={k:v for k,v in self.study.items() if k not in ("cases","masks")},
             skills=[{k:v for k,v in rule.items() if k not in ("model_text","features")}
                     for rule in self.bundle["skills"]])

@@ -11,7 +11,8 @@ try{
   for(const [width,height] of [[1440,900],[390,844],[1280,720]]){
     const page=await browser.newPage({viewport:{width,height},acceptDownloads:false})
     page.setDefaultTimeout(10000)
-    const errors=[]
+    const errors=[], outgoing=[]
+    page.on('request',r=>{if(r.method()==='POST')outgoing.push(r.url())})
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
     page.on('request',r=>{if(!r.url().startsWith(url))errors.push(r.url())})
@@ -29,11 +30,14 @@ try{
     async function matches(n){
       await page.locator('#dream-matches').filter({hasText:n}).waitFor()
     }
-    await page.goto(url)
-    await page.locator('h1').waitFor()
-    await nav('dream')
+    await page.goto(width===1440?url+'#dream':url)
+    if(width!==1440){
+      await page.locator('h1').waitFor()
+      await nav('dream')
+    }
     await control('skills').waitFor()
     await page.evaluate(()=>document.fonts.ready)
+    assert.equal(page.url(),url+'#dream')
     await shot('dream')
     assert.match(await page.locator('#dream').innerText(),/101,964/)
     assert.equal(await page.locator('.dream-row').count(),6)
@@ -41,6 +45,30 @@ try{
     assert.equal(await control('review').getAttribute('aria-pressed'),'true')
     await click('defer')
     assert.equal(await control('review').getAttribute('aria-pressed'),'false')
+    await click('blind')
+    await shot('blind')
+    for(let i=0;i<6;i++){
+      assert.equal(await page.locator('.rv-option').count(),2)
+      assert.deepEqual((await page.locator('.rv-option .eyebrow').allTextContents()).map(t=>t.trim()),['Possible order','Possible order'])
+      assert.equal(await page.locator('.rv-reveal').count(),0)
+      if(i===0)await click('pick-pass')
+      else await page.locator('.rv-option button').first().click()
+      await page.locator('.rv-reveal').waitFor()
+      if(i===0){
+        assert.match(await page.locator('.rv-reveal').innerText(),/Neither proposal matched/)
+        await shot('review')
+      }
+      await click('advance')
+    }
+    assert.equal(outgoing.length,0)
+    assert.match(await page.locator('.rv-final').innerText(),/deferred 1/)
+    await click('inherit-local-review')
+    await control('revoke-local-review').waitFor()
+    assert.match(await page.locator('.rv-final').innerText(),/342,451/)
+    await click('revoke-local-review')
+    await control('inherit-local-review').waitFor()
+    await click('again')
+    await click('atlas')
     await click('categories')
     assert.equal(await page.locator('.dream-row').count(),10)
     await click('row-1')
@@ -63,6 +91,7 @@ try{
     await shot('revoked')
     await click('atlas');await nav('step0')
     await page.locator('#stage').waitFor()
+    assert.equal(page.url(),url)
     await nav('reset');await nav('dream')
     await control('review').waitFor()
     assert.equal(await control('defer').getAttribute('aria-pressed'),'false')

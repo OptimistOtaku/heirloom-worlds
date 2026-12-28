@@ -89,6 +89,20 @@ class DreamTests(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=2) as pool:
             self.assertEqual(sorted(pool.map(attempt,dream.SKILLS)),[0,1])
 
+    def test_blind_review_uses_only_real_training_choices(self):
+        rows = dream.load("review.json")["cards"]
+        train = {r["id"] for r in dream.load("full_training.json")["routes"][:128]}
+        test = {r["id"] for r in dream.load("full_report.json")["routes"]}
+        self.assertEqual(len(rows),6)
+        self.assertFalse({c["route"] for c in rows} & test)
+        self.assertTrue({c["route"] for c in rows} <= train)
+        self.assertEqual(sum(c["actual"] not in {c["base"],c["alternate"]} for c in rows),2)
+        for c in self.data["review"]:
+            self.assertNotEqual(c["base"],c["alternate"])
+            self.assertLess(c["margin"],.5)
+            self.assertNotIn("observation",c)
+            self.assertNotIn("route",c)
+
     def test_stale_receipt_is_rejected(self):
         with patch.object(dream,"digest",return_value="wrong"):
             with self.assertRaises(ValueError):

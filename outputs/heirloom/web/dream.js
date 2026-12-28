@@ -1,3 +1,5 @@
+import {createReview} from './review.js'
+
 const percentage=rate=>(100*rate).toFixed(2)+'%'
 const selected=active=>`aria-pressed="${active}"`
 
@@ -8,10 +10,12 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
   const main=root.parentElement
   const control=(act,text,glyph='',style='',attrs='')=>
     `<button type="button" class="${style}" data-dream="${act}" ${attrs}>${glyph?icon(glyph,17):''}${text}</button>`
+  const review=createReview({control,esc,icon})
   const tab=(id,text,glyph)=>control(id,text,glyph,'',selected(page===id))
   const download=(file,text)=>`<a href="/api/dream/${file}" download="heirloom-${file}.json">${icon('download',15)}${text}</a>`
 
   function open(){
+    if(location.hash!=='#dream')history.replaceState(null,'','#dream')
     main.classList.add('dream-open')
     trigger.setAttribute('aria-current','step')
     main.querySelector('#steps [aria-current]')?.removeAttribute('aria-current')
@@ -32,6 +36,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     return pending
   }
   function close(){
+    if(location.hash==='#dream')history.replaceState(null,'',location.pathname+location.search)
     main.classList.remove('dream-open')
     trigger.removeAttribute('aria-current')
     root.hidden=true
@@ -44,6 +49,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     group='patterns'
     index=caseIndex=0
     flags.clear()
+    review.reset()
     root.replaceChildren()
   }
   function render(focus){
@@ -51,10 +57,10 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
       <div class="dream-top">
         <h2>${icon('sparkles',25)} Dream Engine</h2>
         <div class="dream-tabs" aria-label="Dream Engine views">
-          ${tab('atlas','Failure atlas','git-branch')}${tab('skills','Skill transfer','layers')}
+          ${tab('atlas','Failure atlas','git-branch')}${tab('blind','Blind review','git-fork')}${tab('skills','Skill transfer','layers')}
         </div>
       </div>
-      ${page==='atlas'?atlasView():skillsView()}
+      ${page==='atlas'?atlasView():page==='blind'?review.view(data):skillsView()}
       <div id="dream-status" role="status"></div>
     </div>`
     if(focus)root.querySelector(`[data-dream="${focus}"]`)?.focus({preventScroll:true})
@@ -187,7 +193,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
               ${control('replay-'+skill.id,'Replay','play','',selected(session.cases[caseIndex].skill===skill.id))}</div>
           </div>`
         }).join('')}
-        <div class="dream-links">${download('skill','Skill JSON')}${receipt?download('receipt','Evaluation receipt'):''}</div>
+        <div class="dream-links">${download('skill','Both skills · JSON')}${receipt?download('receipt','Evaluation receipt'):''}</div>
         ${receipt?`<small>Future AGI · ${number(receipt.comparisons)} offline comparisons across original, inherited and revoked predictions.</small>`:''}
       </div>
       <div id="dream-detail">${replay()}</div>
@@ -255,8 +261,17 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     if(!action||working)return
     if(action==='retry')return open()
     const [verb,key,target]=action.split('-')
-    if(verb==='inherit'||verb==='revoke')return change(verb,key,target?'-case':'')
-    if(action==='skills'||action==='atlas'||action==='try'){
+    if(verb==='inherit'||verb==='revoke')return change(verb,key,target?'-'+target:'')
+    if(verb==='pick'||action==='advance'||action==='again'){
+      if(verb==='pick')review.vote(key,data.review)
+      else if(action==='advance')review.next()
+      else review.reset()
+      render(verb==='pick'?'advance':'blind')
+      if(verb==='pick')root.querySelector('.rv-reveal')?.scrollIntoView({block:'nearest'})
+      else {root.scrollTop=0;if(innerWidth<=900)window.scrollTo(0,0)}
+      return
+    }
+    if(action==='blind'||action==='skills'||action==='atlas'||action==='try'){
       if(action==='try'){
         const id=data.session.impact[data.atlas[group][index].id].case_id
         caseIndex=id==null?0:Math.max(0,data.session.cases.findIndex(c=>c.id===id))
