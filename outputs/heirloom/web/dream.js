@@ -1,4 +1,5 @@
 import {createReview} from './review.js'
+import {createSearch} from './search.js'
 
 const percentage=rate=>(100*rate).toFixed(2)+'%'
 const selected=active=>`aria-pressed="${active}"`
@@ -11,18 +12,25 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
   const control=(act,text,glyph='',style='',attrs='')=>
     `<button type="button" class="${style}" data-dream="${act}" ${attrs}>${glyph?icon(glyph,17):''}${text}</button>`
   const review=createReview({control,esc,icon})
+  const search=createSearch({request,icon,esc,number,pct,signed})
   const tab=(id,text,glyph)=>control(id,text,glyph,'',selected(page===id))
   const download=(file,text)=>`<a href="/api/dream/${file}" download="heirloom-${file}.json">${icon('download',15)}${text}</a>`
 
   function open(){
-    if(location.hash!=='#dream')history.replaceState(null,'','#dream')
+    const next=location.hash==='#search'?'search':page==='search'?'atlas':page
+    if(next!=='search'&&location.hash!=='#dream')history.replaceState(null,'','#dream')
+    const changed=next!==page
+    page=next
     main.classList.add('dream-open')
     trigger.setAttribute('aria-current','step')
     main.querySelector('#steps [aria-current]')?.removeAttribute('aria-current')
     root.hidden=false
     root.focus({preventScroll:true})
     if(innerWidth<=900)window.scrollTo(0,0)
-    if(data)return
+    if(data){
+      if(changed)render()
+      return
+    }
     if(loading)return loading
     root.innerHTML='<p role="status">Checking the failure atlas and preparing a fresh planner…</p>'
     const pending=request('dream').then(result=>{
@@ -36,7 +44,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     return pending
   }
   function close(){
-    if(location.hash==='#dream')history.replaceState(null,'',location.pathname+location.search)
+    if(['#dream','#search'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
     main.classList.remove('dream-open')
     trigger.removeAttribute('aria-current')
     root.hidden=true
@@ -50,6 +58,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     index=caseIndex=0
     flags.clear()
     review.reset()
+    search.reset()
     root.replaceChildren()
   }
   function render(focus){
@@ -58,11 +67,13 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
         <h2>${icon('sparkles',25)} Dream Engine</h2>
         <div class="dream-tabs" aria-label="Dream Engine views">
           ${tab('atlas','Failure atlas','git-branch')}${tab('blind','Blind review','git-fork')}${tab('skills','Skill transfer','layers')}
+          ${tab('search','Adaptive search','scan')}
         </div>
       </div>
-      ${page==='atlas'?atlasView():page==='blind'?review.view(data):skillsView()}
+      ${page==='search'?'<div id="search-work"></div>':page==='atlas'?atlasView():page==='blind'?review.view(data):skillsView()}
       <div id="dream-status" role="status"></div>
     </div>`
+    if(page==='search')search.open(root.querySelector('#search-work'))
     if(focus)root.querySelector(`[data-dream="${focus}"]`)?.focus({preventScroll:true})
   }
 
@@ -271,12 +282,13 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
       else {root.scrollTop=0;if(innerWidth<=900)window.scrollTo(0,0)}
       return
     }
-    if(action==='blind'||action==='skills'||action==='atlas'||action==='try'){
+    if(action==='blind'||action==='skills'||action==='atlas'||action==='search'||action==='try'){
       if(action==='try'){
         const id=data.session.impact[data.atlas[group][index].id].case_id
         caseIndex=id==null?0:Math.max(0,data.session.cases.findIndex(c=>c.id===id))
       }
       page=action==='try'?'skills':action
+      history.replaceState(null,'',page==='search'?'#search':'#dream')
       render(action==='try'?(data.session.cases[caseIndex].gain?'gain':'loss'):page)
       root.scrollTop=0
       if(action==='try'&&innerWidth<=900)root.querySelector('#dream-detail').scrollIntoView({block:'start'})

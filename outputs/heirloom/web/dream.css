@@ -231,11 +231,13 @@ nav>[data-act="dream"]{color:var(--green);flex-shrink:0;background:#eef4e7}
 .rv-reveal{background:#e6f2e7;border-radius:15px;padding:22px}
 #dream .rv-reveal p{margin-bottom:0}
 #dream .rv-skip{display:flex;margin:auto}
-@media(max-width:980px){
-  #dream .dream-tabs button{padding-inline:11px}
+@media(max-width:1120px){
+  .dream-top{align-items:flex-start;flex-direction:column;gap:12px}
+  #dream .dream-tabs button{padding-inline:10px}
   .rv-diagram{gap:6px}
 }
 @media(max-width:690px){
+  .dream-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   #dream .dream-tabs button{font-size:12px;padding:5px}
   #dream .dream-tabs svg{display:none}
   .rv-pair,.rv-reveal{flex-direction:column;gap:12px;align-items:stretch}

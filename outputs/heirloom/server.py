@@ -3,9 +3,9 @@ import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 
-from heirloom import dream, observe
+from heirloom import dream, observe, search
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -38,6 +38,23 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path=="/api/search" or path.startswith("/api/search/"):
+            try:
+                lab = search.study()
+                args = parse_qs(urlsplit(self.path).query)
+                if path=="/api/search":
+                    return self.reply(lab.results())
+                if path=="/api/search/receipt":
+                    return self.reply(lab.receipt)
+                if path=="/api/search/skill":
+                    return self.reply(lab.bundle)
+                if path=="/api/search/queue":
+                    return self.reply(lab.page(int(args["budget"][0]),int(args["offset"][0])))
+                if path=="/api/search/reveal":
+                    return self.reply(lab.reveal(int(args["id"][0])))
+                return self.reply({"error":"Unknown search operation."},404)
+            except (ValueError,KeyError,TypeError,OverflowError,OSError,search.sqlite3.Error,search.zlib.error):
+                return self.reply({"error":"Check the review request, local index and evaluation receipt."},400)
         if path in ("/api/dream","/api/dream/skill","/api/dream/receipt"):
             try:
                 if path == "/api/dream":
