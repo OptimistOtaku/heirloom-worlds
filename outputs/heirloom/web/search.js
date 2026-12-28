@@ -63,6 +63,7 @@ export function createSearch({request,icon,esc,number,pct,signed}){
     const {decisions,proposal}=data.totals
     const {asked,asked_errors,auto_matches,threshold,budget}=policy
     const automatic=decisions-asked
+    const baseError=(decisions-proposal)/decisions
     const stat=(label,n)=>`<div><span>${label}</span><b>${number(n)}</b></div>`
     return `<div class="eyebrow">${icon('messages-square',16)} Expert budget</div>
       <small>Target share on training routes. Evaluation traffic can differ.</small>
@@ -80,6 +81,10 @@ export function createSearch({request,icon,esc,number,pct,signed}){
         </div>
         <div class="search-meter" aria-hidden="true"><i style="width:${100*asked_errors/(decisions-proposal)}%"></i></div>
         <small>Review covers ${pct(asked_errors,decisions-proposal)} of proposal errors. Expert outcomes are unknown.</small>
+        ${asked?`<div class="search-focus">
+          <strong>${rate(asked_errors/asked)}</strong> of flagged proposals missed the recorded stop.
+          That’s ${((asked_errors/asked)/baseError).toFixed(2)}× the overall miss rate.
+        </div>`:''}
       </div>`
   }
 
@@ -150,9 +155,35 @@ export function createSearch({request,icon,esc,number,pct,signed}){
     return `<div class="search-reveal" role="status">
       <div class="eyebrow">${vote===null?'You deferred':'You chose '+esc(vote)}</div>
       <h2>Recorded stop · ${esc(actual)}</h2>
+      ${vote?`<p>${vote===actual?'Your choice matches the record.':'Your choice differs from the record.'}</p>`:''}
       <p>${summary} The apprentice’s proposal ${c.proposal===actual?'matched':'missed'} the recorded choice.</p>
       ${data.cases.length>1?button('next','Next example '+icon('arrow-right',16),'class="dream-action"'):''}
     </div>`
+  }
+
+  function reliability(c){
+    const bins=data.reliability.error
+    const band=bins.find(r=>r.start<=c.risk&&c.risk<(Math.round(10*r.start)+1)/10)
+    if(!band)return ''
+    const label=r=>Math.round(100*r.start)+'–'+Math.round(100*r.start+10)+'%'
+    const pair=(n,name)=>`<span><b>${rate(n)}</b><small>${name}</small></span>`
+    return `<details class="search-reliability">
+      <summary>How reliable is the risk estimate?</summary>
+      <div class="search-band">
+        ${pair(band.mean,'Mean estimate')}
+        ${pair(band.observed,'Observed misses')}
+        <span><b>${number(band.decisions)}</b><small>Decisions</small></span>
+      </div>
+      <p>Across all proposals in the ${label(band)} risk range, ${number(Math.round(band.decisions*band.observed))} disagreed with the recorded next stop. ${band.decisions<100?'There are few examples in this range. ':''}The highlighted row includes this decision.</p>
+      <div class="search-legend">Estimated <i></i> &nbsp; Observed <i></i></div>
+      <div class="search-calibration" role="list" aria-label="Predicted and observed mismatch rates by risk">
+      ${bins.map(r=>`<div role="listitem" class="${r===band?'selected':''}">
+        <span>${label(r)}</span><span><i style="width:${100*r.mean}%"></i><i style="width:${100*r.observed}%"></i></span>
+        <span>${rate(r.mean)} / ${rate(r.observed)}</span>
+      </div>`).join('')}
+      </div>
+      <small>Historical evidence from the same evaluation routes. Low counts make an estimate less precise. These are model disagreements with records, independent of your answers.</small>
+    </details>`
   }
 
   function example(){
@@ -160,6 +191,7 @@ export function createSearch({request,icon,esc,number,pct,signed}){
     return `<div class="eyebrow">${icon('route',16)} ${esc(c.station)} · ${esc(c.date)} · Step ${esc(c.step)}</div>
       <h2>From ${esc(c.current)} · ${esc(c.zone||'Unknown zone')}</h2>
       ${trace(c)}
+      ${reliability(c)}
       ${votes.has(c.id)?outcome(c):prompt(c)}
       <small>Local review only. Your answers stay in this tab, separate from training and scores. The recorded sequence gives no reason for the choice.</small>`
   }
