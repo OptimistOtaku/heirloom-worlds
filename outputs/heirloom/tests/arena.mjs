@@ -55,6 +55,12 @@ try{
     await action('play').waitFor()
     await page.evaluate(()=>document.fonts.ready)
     assert.equal(page.url(),url+'#arena')
+    await arena.locator('.ar-receipt summary').click()
+    const receipt=await arena.locator('.ar-receipt').innerText()
+    assert.match(receipt,/288 episodes/)
+    assert.match(receipt,/96 \/ 96/)
+    assert.equal(receipt.match(/0 \/ 96/g)?.length,2)
+    await arena.locator('.ar-receipt summary').click()
     await check('arena')
     await action('study').click()
     for(const [index,skill] of study.rules.entries()){
@@ -100,6 +106,12 @@ try{
       assert.deepEqual(race.filter(a=>a.passed).map(a=>a.agent),['apprentice'])
       assert.equal(await arena.locator('.ar-trio article').count(),3)
       await check('race-'+level)
+      if(width===1440&&level==='hard'){
+        await page.setViewportSize({width,height:1500})
+        await arena.locator('.ar-receipt summary').click()
+        await check('race-audit')
+        await page.setViewportSize({width,height})
+      }
       const next=await post(action('next'))
       assert.equal(next.state.seed,seed+1)
       assert.equal(next.state.probes.length,0)
