@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from heirloom import dream, observe, search
+from heirloom import dream, lessons, observe, search
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -38,6 +38,11 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path=="/api/lessons":
+            try:
+                return self.reply(lessons.lab.open())
+            except (ValueError,KeyError,TypeError,OSError,lessons.zlib.error):
+                return self.reply({"error":"Check the lesson packet, teaching bank and audit receipt."},503)
         if path=="/api/search" or path.startswith("/api/search/"):
             try:
                 lab = search.study()
@@ -77,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream"):
+        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -86,6 +91,8 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/api/lessons":
+                return self.reply(lessons.lab.change(data))
             if self.path == "/api/dream":
                 return self.reply(dream.lab.change(data))
             if self.path == "/api/audit":
