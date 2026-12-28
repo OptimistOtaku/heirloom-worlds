@@ -6,6 +6,7 @@
 <title>Heirloom Worlds · Dispatch lab</title>
 <link rel="icon" href="/mark.svg">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/dream.css">
 <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -19,7 +20,12 @@
   <button class="icon" data-act="help" aria-label="How to use the lab"><span data-icon="circle-help"></span></button>
 </header>
 <main>
-  <nav aria-label="Handoff stages"><div id="steps"></div><button data-act="reset"><span data-icon="rotate-ccw"></span>Reset</button></nav>
+  <nav aria-label="Handoff stages">
+    <div id="steps"></div>
+    <button data-act="dream" aria-label="Dream Engine"><span data-icon="sparkles"></span>Dream</button>
+    <button data-act="reset"><span data-icon="rotate-ccw"></span>Reset</button>
+  </nav>
+  <section id="dream" aria-label="Dream Engine" tabindex="-1" hidden></section>
   <section id="stage" aria-label="Schematic dispatch map">
     <div id="map"></div>
     <span class="schematic">Schematic view</span>

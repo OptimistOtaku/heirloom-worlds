@@ -1,4 +1,5 @@
 import {createDiorama} from './diorama.js'
+import {createDream} from './dream.js'
 
 const $ = id => document.getElementById(id)
 const icon = (id,n=18) => `<svg class="glyph" width="${n}" height="${n}" aria-hidden="true"><use href="/assets/icons.svg#${id}"/></svg>`
@@ -21,6 +22,7 @@ let world, test, step=0, scene, mode='actual', current=0, speed=8, running=false
 let busy=false
 const map=createDiorama($('map'),inspectStop)
 const modal=$('modal')
+const dream=createDream($('dream'),{request,icon,number,pct,signed,escapeText,short})
 const training=()=>world.training
 const group=()=>step===4 ? test:training()
 const actualChoice=()=>scene.gain?'inherited':'baseline'
@@ -149,6 +151,7 @@ function panel(){
       desc(`On <b>${number(test.routes.length)} held-out routes</b>, the skill had <b>${lift(t,'wave1')}</b> than the original zone rule. Each step starts from the recorded history.`)+bars(t)+
       `<div class="twolinks">${action('results','By route')}${action('failure','Replay a miss')}</div>`+
       action('same-zone','What changed within a zone?')+
+      button('dream','Explore the Dream Engine','sparkles','secondary')+
       note(`${number(test.live_checks)} replay decisions re-scored locally. The recorded stop ranked in the top three ${pct(t.top3,t.decisions)} of the time.`,'flask-conical'),
       button('traces','Inspect evaluation traces','activity')]
   }
@@ -302,10 +305,18 @@ function help(){
     label('Explore')+desc('Select a stop to see the evidence. Drag the map to pan. Choose a path and press play or scrub the timeline. The clock shows estimated time from the current stop. Speed changes playback only.')+
     label('Read the scores')+desc('Nearest stop uses estimated travel time. The original rule adds 300 seconds to the score for switching known zones. The skill ranks a shortlist of remaining stops. A match requires the same next stop as the recorded sequence.')+
     label('Review and approve')+desc('Compare model inputs on a miss, review the trees and approve the version to see the held-out scores. Reset returns to the first decision and clears the approval.')+
+    label('Dream Engine')+desc('Explore missed stops, flag questions for review and give a new planner a reversible skill. Reset clears the planner and review flags.')+
     note('The map is schematic. These records give no driver explanation or measure of delivery quality.')+action('sources','View the data license'))
 }
 async function handle(a){
   if(!world||busy)return
+  if(a==='dream'){
+    pause()
+    await dream.open()
+    return
+  }
+  if(a==='reset')dream.reset()
+  if(a.startsWith('step')||a.startsWith('case-')||a==='reset')dream.close()
   if(a.startsWith('step'))return go(+a.slice(4))
   if(a.startsWith('case-')){
     modal.close()
