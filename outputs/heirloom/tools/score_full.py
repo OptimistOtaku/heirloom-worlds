@@ -40,7 +40,7 @@ def score_batch(booster, x, candidates, mask, target):
     metrics = dict(baseline=b, zone_first=hit[rows,zone], wave1=hit[rows,old], inherited=h,
                    top3=top, covered=hit.any(1), gains=h & ~b, losses=b & ~h,
                    changed=best!=0)
-    return best, metrics
+    return best, metrics, old, zone
 
 
 def example(meta, step, x, opts, n, choice, gain):
@@ -82,7 +82,7 @@ def evaluate(root, split, packet, follow=False):
     out = root/"predictions.tsv"
     with (out.open("w",encoding="ascii",newline="") if split=="eval" else contextlib.nullcontext()) as stream:
         if stream:
-            stream.write("actual\tbaseline\tinherited\n")
+            stream.write("actual\tbaseline\tinherited\twave1\tzone_first\n")
         for part in range(num):
             file = folder/f"part-{part:03d}.npz"
             while follow and not file.exists():
@@ -90,7 +90,7 @@ def evaluate(root, split, packet, follow=False):
             with np.load(file,allow_pickle=False) as data:
                 x, opts, mask, target = (data[k] for k in ("x","candidates","mask","target"))
                 meta = json.loads(str(data["meta"]))
-            choice, hits = score_batch(booster,x,opts,mask,target)
+            choice, hits, old, zone = score_batch(booster,x,opts,mask,target)
             start = 0
             for m in meta:
                 end = start+len(m["stops"])-1
@@ -99,7 +99,8 @@ def evaluate(root, split, packet, follow=False):
                                    decisions=end-start,**counts))
                 if stream:
                     codes = m["codes"]
-                    stream.writelines(f"{codes[target[i]]}\t{codes[opts[i,0]]}\t{codes[opts[i,choice[i]]]}\n"
+                    stream.writelines(f"{codes[target[i]]}\t{codes[opts[i,0]]}\t{codes[opts[i,choice[i]]]}\t"
+                                      f"{codes[opts[i,old[i]]]}\t{codes[opts[i,zone[i]]]}\n"
                                       for i in range(start,end))
                 # Diagnostic gallery, balanced by station and outcome. Always score every decision.
                 for key in ("gains","losses"):
@@ -129,6 +130,17 @@ def evaluate(root, split, packet, follow=False):
     if (totals["decisions"] != source["decisions"] or source["compiler"]!=packet["compiler"]
             or totals["covered"]!=source["covered"] or len(routes)!=source["routes"]):
         raise ValueError("Incomplete evaluation")
+    # TreeSHAP on diagnostic cases explains the model's score gap, never human intent.
+    # Pair the winner with the shortest-travel alternative, using identical features.
+    pairs = np.array([c["observation"][j] for c in cases for j in (0,c["winner"])],
+                     dtype=np.float32)
+    contributions = booster.predict(pairs,pred_contrib=True,num_threads=4)
+    diffs = contributions[1:,:-1][::2]-contributions[::2,:-1]
+    margins = booster.predict(pairs,raw_score=True,num_threads=4)
+    np.testing.assert_allclose(diffs.sum(axis=1),margins[1::2]-margins[::2],atol=1e-7)
+    for case,values in zip(cases,diffs,strict=True):
+        case["score_gap"] = float(values.sum())
+        case["contributions"] = values.tolist()
     result = dict(version=packet["version"],totals=totals,routes=routes,cases=cases,source=source)
     if split=="eval":
         with out.open("rb") as handle:

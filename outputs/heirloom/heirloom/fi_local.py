@@ -20,13 +20,19 @@ def local_metric():
     return matches
 
 
-def _score(rows, matches):
+def _score(rows, matches, extra=()):
     counts = dict(decisions=0, baseline=0, inherited=0, gains=0, losses=0)
-    for actual, baseline, inherited in rows:
-        if not all(isinstance(stop, str) and stop.strip() for stop in (actual, baseline, inherited)):
+    counts.update(dict.fromkeys(extra, 0))
+    for row in rows:
+        if len(row) != 3 + len(extra):
+            raise ValueError("Unexpected prediction row length")
+        actual, baseline, inherited, *references = row
+        if not all(isinstance(stop, str) and stop.strip() for stop in row):
             raise ValueError("Missing stop code in prediction row")
         before = matches(baseline, actual)
         after = matches(inherited, actual)
+        for name, reference in zip(extra, references):
+            counts[name] += matches(reference, actual)
         counts["decisions"] += 1
         counts["baseline"] += before
         counts["inherited"] += after
@@ -45,7 +51,7 @@ def evaluate(report, predictions=None):
     routes = report["routes"]
     if not routes or totals["decisions"] <= 0:
         raise ValueError("A nonempty evaluation is required")
-    for key in ("decisions", "baseline", "inherited", "zone_first", "gains", "losses", "top3"):
+    for key in ("decisions", "baseline", "inherited", "zone_first", "wave1", "gains", "losses", "top3"):
         if key in totals and sum(route[key] for route in routes) != totals[key]:
             raise ValueError(f"Route totals disagree for {key}")
 
@@ -56,9 +62,11 @@ def evaluate(report, predictions=None):
     elif isinstance(predictions, Path):
         with predictions.open(encoding="utf-8-sig", newline="") as stream:
             rows = csv.reader(stream, delimiter="\t")
-            if next(rows, None) != ["actual", "baseline", "inherited"]:
-                raise ValueError("Expected actual, baseline and inherited TSV columns")
-            counts = _score(rows, matches)
+            fields = next(rows, [])
+            if fields[:3] != ["actual", "baseline", "inherited"] or fields[3:] not in (
+                    [], ["wave1", "zone_first"]):
+                raise ValueError("Invalid prediction TSV columns")
+            counts = _score(rows, matches, fields[3:])
         scope = "full_holdout"
     else:
         counts = _score(predictions, matches)
@@ -98,7 +106,11 @@ def evaluate_sample():
 
 def evaluate_file(report_path: Path, predictions: Path | None = None):
     data = report_path.read_bytes()
-    result = evaluate(json.loads(data), predictions)
+    report = json.loads(data)
+    if predictions is not None and report.get("predictions_sha256"):
+        if sha256(predictions.read_bytes()).hexdigest() != report["predictions_sha256"]:
+            raise ValueError("Prediction digest differs from scored model output")
+    result = evaluate(report, predictions)
     result["report_sha256"] = sha256(data).hexdigest()
     if predictions is not None:
         result["predictions_sha256"] = sha256(predictions.read_bytes()).hexdigest()
