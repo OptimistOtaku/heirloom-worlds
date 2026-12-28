@@ -142,7 +142,10 @@ def features(sec, coords, z, service, loads, cur, prev, left):
     priority = np.zeros_like(times,dtype=np.int16)
     priority[row,nearest] = np.arange(times.shape[1])
     rank = priority.copy()
-    priority[row[:,0],first_inside] = -1
+    # argmin on an all-infinite row returns column zero. It is not a valid
+    # same-zone candidate and must never displace a genuinely near stop.
+    valid_inside = np.nonzero((same & left).any(axis=1))[0]
+    priority[valid_inside, first_inside[valid_inside]] = -1
     priority[row[:,0],geo.argmin(1)] = -2
     priority[~left] = 32000
     shortlist = np.argsort(priority,axis=1,kind="stable")[:,:K]

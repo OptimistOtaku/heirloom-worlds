@@ -44,6 +44,16 @@ class ObservationTests(unittest.TestCase):
             if group:
                 self.assertIn(min(group,key=lambda s:(times[current][s],s)),codes)
 
+    def test_empty_zone_does_not_reserve_an_arbitrary_stop(self):
+        x, _, mask, _, _ = self.compiled
+        for features, active in zip(x, mask):
+            if features[0,12] == 0 and features[0,22] > K:
+                # Without a zone candidate only geographic proximity may displace
+                # one of the K nearest stops by estimated travel time.
+                extras = features[active & (features[:,2]>=K)]
+                self.assertLessEqual(len(extras),1)
+                self.assertTrue(all(feat[5]==0 for feat in extras))
+
     def test_training_only_fields_are_ignored(self):
         rid,route,seq,pkgs,times = self.record
         cleaned = {k:{i:{"planned_service_time_seconds":p["planned_service_time_seconds"]}
