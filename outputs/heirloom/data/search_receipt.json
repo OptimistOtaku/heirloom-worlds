@@ -1,0 +1,25 @@
+{
+  "evaluator": "fi.alk.evals.Equals",
+  "agent_learning_kit": "0.3.8",
+  "scope": "full_holdout",
+  "comparisons": 860358,
+  "counts": {
+    "decisions": 430179,
+    "base": 344933,
+    "proposal": 345080,
+    "missing": 9895,
+    "expanded": 52233,
+    "recovered": 8213,
+    "rescued": 336,
+    "asked": 21898,
+    "auto_matches": 339076,
+    "asked_errors": 15894,
+    "asked_missing": 3980,
+    "gains": 336,
+    "losses": 189
+  },
+  "dream_sha256": "b25e1a2257930ed3569c59acbe995d552472e6285e95807d80778a8070d9d2a3",
+  "search_sha256": "087c24c31b006b63ea8c371576d57aedbcf93fa1d286409e8caaf2ff9d31c468",
+  "base_predictions_sha256": "a2e689aac81737455ae2fc4155f45d144e762dbd56171d7bb2afdaace9821fcc",
+  "predictions_sha256": "44abadb1b03280c998799b873d4ae07582b5b77ee21c748bb4d9ec335b77851e"
+}
