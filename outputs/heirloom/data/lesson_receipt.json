@@ -1,0 +1,26 @@
+{
+  "evaluator": "fi.alk.evals.Equals",
+  "agent_learning_kit": "0.3.8",
+  "scope": "full_holdout",
+  "comparisons": 1290537,
+  "counts": {
+    "decisions": 430179,
+    "base": 345080,
+    "inherited": 344994,
+    "revoked": 345080,
+    "gains": 1138,
+    "losses": 1224,
+    "changed": 2908,
+    "restored": 430179
+  },
+  "by_route": {
+    "wins": 656,
+    "ties": 1662,
+    "losses": 734
+  },
+  "search_sha256": "087c24c31b006b63ea8c371576d57aedbcf93fa1d286409e8caaf2ff9d31c468",
+  "lessons_sha256": "ac25529153d2f1cc73dada03029a9bc4e05401bd10867cadcdc0c02f68ac6a50",
+  "skill_sha256": "eb95329c0dd7252ebf6eccee9ef4b5278f651af868164b45d86d486e446acb87",
+  "predictions_sha256": "3f26a20b2fadf0bd36c281cb1d7e97e40363d624378852a61663352a29a0764a",
+  "base_predictions_sha256": "44abadb1b03280c998799b873d4ae07582b5b77ee21c748bb4d9ec335b77851e"
+}
