@@ -17,13 +17,29 @@ python -B server.py --port 8731
 
 Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local server with Ctrl+C. Use the repository's [masterplan](outputs/masterplan.md) for the research, product vision, delegation and continuation notes.
 
+## Decide what to inherit
+
+Open [Dream → Arena](http://127.0.0.1:8731/#arena). You are reviewing a planner change. Can you improve agreement without making any route group worse?
+
+1. Choose **Counterexamples**. Two real decisions match on every recorded cue the correction can see. The same rule fixes one and breaks the other. Expand **Where the losses came from** for the overlap analysis.
+2. Select **Play round → Hard**, enter seed **1** and start. Probe every bundle. Compare the highest total with the effect in each group. Lock a choice, then **Run agents**. Try seed **0** for a case where refusing is right.
+3. Open **Offline checks**. Future AGI Agent Learning Kit ran 288 episodes. The reference policy passed 96/96. The idle and reward-forging controls each passed 0/96. These are practice rounds on historical records.
+
+For a tougher test, run the judge's paired exam from `outputs/heirloom`. Identical openings have different underlying routes. Only six correct decisions earn a pass. Try `--agent refuse` or `--agent greedy` for shortcuts. Omit `--agent` to connect an outside policy over JSON Lines.
+
+```sh
+python -I -S -B tools/examine_arena.py --agent apprentice
+```
+
+[Evidence and judge protocol](outputs/heirloom/ADVERSARIAL.md) · [Track choice and demo](outputs/heirloom/TRACKS.md) · [Local SDK receipt](outputs/heirloom/data/arena_receipt.json)
+
 ## Teach a successor
 
 Go to [Dream → Teach](http://127.0.0.1:8731/#lessons). The first three examples test three distinct skills. **Example 2 · DSE4, step 148** illustrates a transferable correction. The original planner proposed YO. The recorded next stop was UO.
 
 1. Select **Use recorded choice** to demonstrate the switch. Alternatively, agree to a local review and choose a stop yourself. **I don’t know** skips the lesson. The required condition can constrain what the learner infers.
 2. Compare gains, losses and neutral switches on separate discovery and validation routes. Try **Revise** to require a different condition or **Discard lesson** to reject it.
-3. **Approve & inherit** starts fresh interpreters with identical observations and compares every evaluation decision. Inspect a gain and a loss, download the rule, then **Revoke lesson**. Example 2 changed 695 choices, adding 289 matches and losing 256. Example 1 lost 68 net. Example 4 fails validation before transfer.
+3. Choose **Run protected**. The recipient checks the validation gain against uncertainty across whole routes. It refuses example 2 even though that lesson eventually gained 33 matches. To see the cost of caution, revisit the case, teach it again and choose **Test without guard**. Inspect a gain and a loss, download the rule, then **Revoke lesson**. Example 2 changed 695 choices, adding 289 matches and losing 256. Example 1 lost 68 net. Example 4 fails validation before transfer.
 4. Open **Frozen benchmark** to see the full study. The combined rules lost 86 matches on the regression set after gaining 124 on validation. Wave 4 remains the default. All 430,179 original choices returned after revocation.
 
 **All 10,654** opens the complete teaching bank. It is separate from Wave 4's evaluation queue. Every scored correction comes from a recorded Amazon sequence. No live operator took part in the benchmark. [Method, transfer protocol and limitations](outputs/heirloom/LESSONS.md) · [Offline Future AGI receipt](outputs/heirloom/data/lesson_receipt.json)
@@ -69,6 +85,7 @@ Use **All flagged** to browse by risk on the configured machine. An ordinary che
 | Wave four · adaptive proposals with both skills | 345,080 | 80.22% |
 | Wave five · three corrections together, trial only | 344,994 | 80.20% |
 | After revoking the corrections | 345,080 | 80.22% |
+| Wave six · protected handover, all three declined | 345,080 | 80.22% |
 
 The two new skills use only training examples to learn when the second-ranked stop should go first. They corrected 28,251 misses while introducing 11,533 new ones. The net gain was 16,718 matches. All 430,179 original predictions were reproduced after revocation. An independent [offline receipt](outputs/heirloom/data/dream_receipt.json) covers 1,290,537 Future AGI Equals comparisons. Revocation applies to the local recipient. An exported packet stays with whoever downloaded it.
 
@@ -102,12 +119,14 @@ node tests/browser.mjs
 node tests/dream.mjs
 node tests/search.mjs
 node tests/lessons.mjs
+node tests/arena.mjs
 ```
 
 These tests cover replay, explanations, approval, held-out comparisons, trace inspection, search budgets, review and revocation at three viewport sizes. `node assets.mjs` regenerates only the offline font and icon subset. The accompanying license files live in `web/assets`.
 
 ## Code map
 
+- [Refusal screen](outputs/heirloom/heirloom/refusal.py) evaluates a packet using training routes. [Counterexample analysis](outputs/heirloom/tools/mine_counterexamples.py) diagnoses the frozen replay. [Arena](outputs/heirloom/heirloom/arena.py) and the [judge](outputs/heirloom/tools/examine_arena.py) test external policies separately.
 - [Teaching](outputs/heirloom/heirloom/lessons.py) manages opt-in reviews. The [rule learner](outputs/heirloom/heirloom/corrections.py) proposes a scope, the [isolated recipient](outputs/heirloom/heirloom/recipient.py) applies it, and the [examiner](outputs/heirloom/heirloom/lesson_exam.py) scores the result.
 - [Dream Engine](outputs/heirloom/heirloom/dream.py) manages local successors and evidence. [Mining](outputs/heirloom/tools/mine_failures.py), [pair training](outputs/heirloom/tools/fit_dream.py) and [three-way scoring](outputs/heirloom/tools/score_dream.py) run separately.
 - [Data compiler](outputs/heirloom/heirloom/features.py) reconstructs choice sets without exposing subsequent decisions.

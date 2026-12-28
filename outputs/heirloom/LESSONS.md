@@ -42,6 +42,8 @@ The versioned packet includes the parent revision, predicate schema and sorted n
 
 ### Demonstrate the learning loop
 
+Wave six adds a [route uncertainty screen](ADVERSARIAL.md). Choose **Run protected** to use it. The original Wave five research trial below is now labeled **Test without guard**. Neither path replaces the production candidate. A local authorized trial is the only effect.
+
 Open [Teach](http://127.0.0.1:8731/#lessons). Pick example 2. At DSE4 step 148, **Use recorded choice** changes YO to UO. The learned rule acts only on close calls with at most 20 stops left, at least 40 m between the finalists and additional constraints on entry and onward travel. Its validation changed 480 decisions on 427 routes, gaining 204 and losing 160 matches. Approve a trial, inspect a gain and a loss, then revoke. In one different route at DAU1 step 115, EM changes to PB and matches the record. Revocation returns EM. Next try example 1 to see harmful transfer and example 4 to see rejection. These are selected illustrations.
 
 **All 10,654** exposes every eligible pair from the 512 teaching routes, including cases where neither candidate matched. The 3,584 discovery routes and 2,016 validation routes remain separate. A reviewer can supply either choice, constrain one condition, confirm, decline or revise. A confirmation teaches no switch. When the archived choice is outside the pair, the app declines to infer a two-action rule. Human choices require consent and stay separate from archived outcomes. A disagreement does not overwrite the archive. The operator can require a cue but the system cannot observe an unrecorded fact or infer why a person acted.

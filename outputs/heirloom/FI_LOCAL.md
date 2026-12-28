@@ -15,6 +15,18 @@ python -I -S -B tools/evaluate_local.py --sdk ../../work/fi-local --sample
 
 This installation targets the Equals import path only. The kit's metrics module imports text similarity packages and LiteLLM even for a string comparison. The complete kit requires rouge-score 0.1.2 or later, which lacked a compatible binary on the tested Windows setup. The local run uses the 0.0.4 wheel for its import only. Other evaluators can require additional dependencies. The SDK path goes on the import path after its `imports` subdirectory. The `-I -S` flags exclude the user's Python packages. If you already installed the full kit into a dedicated virtual environment, use its interpreter with `-B` and omit `--sdk`, `-I` and `-S`.
 
+## Wave six · Agent Learning Kit environment
+
+After installing the local SDK above, run this from the app directory.
+
+```powershell
+python -I -S -B tools/audit_arena.py --sdk ../../work/fi-local
+```
+
+Compare the printed JSON with the [saved receipt](data/arena_receipt.json). The local `fi.alk.simulate.ToolMockEnvironment` routes reset and step calls to the actual [arena](heirloom/arena.py). The [audit](tools/audit_arena.py) derives the expected outcome from the revealed group counts, checks the reward and uses `fi.alk.evals.Equals` for the pass flag. It binds the receipt to the exact arena code, audit code and historical replay. The tool adapter uses no hosted endpoint. The web app loads the verified receipt and runs live rounds in Python.
+
+Across 32 seeds and three difficulties the reference policy passed 96/96, the idle control 0/96 and the reward-forging control 0/96. The additional [six-round examination](ADVERSARIAL.md) is a distinct local stress test outside this 288-episode receipt.
+
 ## Wave five · Correction audit
 
 After [scoring the frozen packet](LESSONS.md), run this check from the app directory with the local Agent Learning Kit installed.
