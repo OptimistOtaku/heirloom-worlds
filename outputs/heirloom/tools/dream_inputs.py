@@ -70,7 +70,7 @@ def route_context(m, matrix, code_pairs):
     return paired_context(seconds,current,left,*code_pairs.T,np.array(m["zones"],dtype=object))
 
 
-def batches(split, packet):
+def batches(split, packet, *, with_travel=False):
     folder = ROOT/split/"choices"
     index = json.loads((folder/"index.json").read_bytes())
     if packet["features"] != FEATURES or index["compiler"] != packet["compiler"]:
@@ -93,12 +93,16 @@ def batches(split, packet):
         a,b,c = (scores[rows,k] for k in (first,second,third))
         pair = opts[rows[:,None],order[:,:2]]
         contexts, start = [], 0
+        travel = []
         for m in meta:
             rid, matrix = next(matrices)
             if rid != m["id"]:
                 raise ValueError("Travel matrix order changed")
             end = start + len(m["stops"])-1
             contexts.append(route_context(m,matrix,pair[start:end]))
+            if with_travel:
+                codes = m["codes"]
+                travel.append(np.array([[matrix[a][b] for b in codes] for a in codes],dtype=np.float32))
             start = end
         if start != len(x):
             raise ValueError("Route length mismatch")
@@ -110,6 +114,6 @@ def batches(split, packet):
         # 0 is a forced choice, 1 stays inside the current zone, 2 compares all other pairs.
         scope = np.where(lengths<2,0,np.where((f[:,7]>0)&(s[:,7]>0),1,2))
         yield dict(features=features,scope=scope,pair=pair,target=target,meta=meta,
-                   x=x,opts=opts,lengths=lengths,order=order)
+                   x=x,opts=opts,lengths=lengths,order=order,travel=travel)
     if next(matrices,None) is not None:
         raise ValueError("Unused route matrix")
