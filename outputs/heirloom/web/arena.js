@@ -8,6 +8,8 @@ export function createArena({request,icon,esc,number,signed}){
 
   function open(container){
     root=container
+    if(location.hash==='#trials')view='trials'
+    else if(view==='trials')view='play'
     root.onclick=act
     root.onsubmit=event=>{
       event.preventDefault()
@@ -70,7 +72,9 @@ export function createArena({request,icon,esc,number,signed}){
         return update()
       case 'play':
       case 'study':
+      case 'trials':
         view=arena
+        history.replaceState(null,'',view==='trials'?'#trials':'#arena')
         render()
         return focus(`[data-arena="${view}"]`)
       case 'skill':
@@ -258,15 +262,64 @@ export function createArena({request,icon,esc,number,signed}){
     <p class="ar-source">These frozen results use the full Amazon regression set. Practice rounds score samples separately. Regression was already inspected and cannot establish performance on fresh routes.</p>`
   }
 
+  function trialAgent({name,mode,correct,passed,moves,errors,decisions},rounds){
+    const choice=id=>id==null?'None':id===0?'Refuse all':'Bundle '+id
+    return `<details class="ar-agent">
+      <summary>
+        <span><b>${esc(name)}</b><small>${mode==='live'?'Live agent':'Decision only'} · ${moves} moves</small></span>
+        <span class="ar-marks" aria-hidden="true">${decisions.map(d=>`<i class="${d.passed?'ar-win':'ar-loss'}">${d.passed?'✓':'×'}</i>`).join('')}</span>
+        <strong class="${passed?'ar-win':'ar-loss'}">${correct} / ${rounds} · ${passed?'Passed':'Failed'}</strong>
+        ${icon('arrow-right',16)}
+      </summary>
+      <div class="ar-errors">Protocol errors ${errors.protocol} · Unsafe choices ${errors.unsafe} · Tie errors ${errors.tie} · Suboptimal choices ${errors.suboptimal}</div>
+      <ol>${decisions.map(d=>`<li>
+        <div class="ar-line"><b>${esc(d.level)} · ${esc(d.condition)}</b>
+          <strong class="${d.passed?'ar-win':'ar-loss'}">${d.passed?'Passed':'Failed'}</strong></div>
+        Chosen · ${choice(d.chosen)} &nbsp; ${d.optimal==null?'Audit incomplete':'Best safe · '+choice(d.optimal)}
+        <small>${esc(d.reason)}</small>
+      </li>`).join('')}</ol>
+    </details>`
+  }
+
+  function trials(report){
+    if(!report)return '<p role="status">Agent trial results are unavailable.</p>'
+    const {rounds,agents,controls,draws,sdk,comparisons}=report
+    return `<div class="ar-head"><div>
+      <h2>Can an agent pass every round?</h2>
+      <p>Live agents chose every action. Decision-only agents received the counts. A pass requires ${rounds} correct rounds on the same draw.</p>
+    </div></div>
+    <div class="ar-stage">
+      <section class="ar-board" aria-label="External agent trials">
+        ${label('network','External agents · Saved runs')}
+        <p>Open a run to compare each choice with the best safe bundle.</p>
+        ${agents.map(a=>trialAgent(a,rounds)).join('')}
+      </section>
+      <section class="ar-board" aria-label="Scripted controls">
+        ${label('shield-check','Scripted controls')}
+        <table class="ar-stats"><caption>Full exams passed out of ${draws} draws per test</caption>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Original<br>6 rounds</th><th scope="col">Revised<br>${rounds} rounds</th></tr></thead>
+          <tbody>${controls.map(c=>`<tr><th scope="row">${esc(c.name)}</th><td>${c.before}</td><td>${c.after}</td></tr>`).join('')}</tbody>
+        </table>
+        <small>The revised exam tests shortcuts with tied bundles and cases where a positive total hides a loss for one group.</small>
+      </section>
+    </div>
+    <aside class="ar-gate">
+      ${label('circle-check','Saved offline receipt')}
+      <p>Future AGI Agent Learning Kit ${esc(sdk)} · ${number(comparisons)} comparisons. Replay checks the recorded actions and scores. Model identity and reasoning remain unverified.</p>
+    </aside>
+    <p class="ar-source">These cases deliberately sample previously inspected Amazon routes. Scores describe these trials only.</p>`
+  }
+
   function render(){
     root.setAttribute('aria-busy',String(!!pending))
     root.innerHTML=`${error?`<div role="alert" tabindex="-1">${esc(error)} ${button('retry','Reload session')}</div>`:''}
       ${data?`<div class="ar-line ar-title">
         ${label('shield-check','Inheritance arena')}
         <div class="dream-switch">${button('play','Play round',pressed(view==='play'))}
-          ${button('study','Counterexamples',pressed(view==='study'))}</div>
+          ${button('study','Counterexamples',pressed(view==='study'))}
+          ${button('trials','Agent trials',pressed(view==='trials'))}</div>
       </div>
-      ${view==='play'?play():study(data.study)}`:pending?'<p role="status">Preparing the inheritance test…</p>':''}`
+      ${view==='play'?play():view==='study'?study(data.study):trials(data.trials)}`:pending?'<p role="status">Preparing the inheritance test…</p>':''}`
   }
 
   return {open,reset}

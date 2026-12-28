@@ -23,7 +23,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
 
   function open(){
     const hash=location.hash.slice(1)
-    const next=sections.includes(hash)?hash:sections.includes(page)?'atlas':page
+    const next=hash==='trials'?'arena':sections.includes(hash)?hash:sections.includes(page)?'atlas':page
     if(!sections.includes(next)&&hash!=='dream')history.replaceState(null,'','#dream')
     const changed=next!==page
     page=next
@@ -34,7 +34,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     root.focus({preventScroll:true})
     if(innerWidth<=900)window.scrollTo(0,0)
     if(data){
-      if(changed)render()
+      if(changed||page==='arena')render()
       return
     }
     if(loading)return loading
@@ -50,7 +50,7 @@ export function createDream(root,{request,icon,number,pct,signed,escapeText:esc,
     return pending
   }
   function close(){
-    if(['dream',...sections].includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)
+    if(['dream','trials',...sections].includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)
     main.classList.remove('dream-open')
     trigger.removeAttribute('aria-current')
     root.hidden=true
