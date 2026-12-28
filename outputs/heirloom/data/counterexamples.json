@@ -1,0 +1,1291 @@
+{
+  "version": "6330b4641ab21b68",
+  "schema": "019f75106efb4949",
+  "sources_sha256": {
+    "validation": "05ce57a950ff412e1656ba49608cf85c85f6db395105870e0e0ecc84bba4f391",
+    "regression": "4f1dd31b113e0af9a0fcc887de306e8b833bff488d42d2bc01fe68db383b5516"
+  },
+  "notice": "Adapted Amazon Last Mile Challenge data (CC BY-NC 4.0). See DATA.md. Internal validation and inspected regression. Descriptive only. No policy changes.",
+  "pairing": "Different regression routes, fewest differing flags. Ties prefer same station then source order.",
+  "scope": "Mask bits follow teaching example order. Each subset retains all decisions in its partition or station and switches only on its own triggers.",
+  "names": [
+    "The pair margin is at most 0.2",
+    "The pair margin is at most 0.5",
+    "The original top two are within 0.5 points",
+    "The original runner-up leads after Dream",
+    "Both stops are in the current zone",
+    "Both stops share a known zone",
+    "Only the alternative is in the current zone",
+    "The current zone is exhausted",
+    "The alternative is in a previously visited zone",
+    "The alternative has more stops left in its zone",
+    "The alternative is quicker to reach",
+    "The alternative adds over 30 seconds",
+    "The alternative is geographically closer",
+    "The alternative is at least 50 m closer",
+    "The alternative continues the previous heading more closely",
+    "The alternative is on the right of the approach",
+    "The proposal is on the right of the approach",
+    "The alternative is clockwise from the proposal",
+    "The stops are less than 40 m apart",
+    "The stops are less than 100 m apart",
+    "The two bearings differ by under 30 degrees",
+    "The two bearings differ by over 90 degrees",
+    "The alternative lies close to the direct line to the proposal",
+    "The proposal lies close to the direct line to the alternative",
+    "The alternative was nearer to the previous stop",
+    "The alternative is nearer to the depot",
+    "The alternative has a closing window",
+    "The proposal has a closing window",
+    "The alternative closes earlier",
+    "The alternative has a tighter estimated deadline",
+    "The alternative has more packages",
+    "The alternative has longer planned service",
+    "The alternative has a quicker return leg",
+    "The alternative has a higher return premium",
+    "Taking the alternative first costs less over two legs",
+    "The alternative has a quicker onward leg",
+    "The alternative has fewer neighbors within 90 seconds",
+    "The alternative has a costlier alternative entry",
+    "The alternative is harder to insert later",
+    "More remaining stops are closer by travel to the alternative",
+    "At most 20 stops remain",
+    "The route is in its first half",
+    "The alternative is the nearest by travel",
+    "The alternative is nearest geographically",
+    "The alternative would continue a small turn",
+    "The proposal would continue a small turn",
+    "The two stops have similar travel estimates within 10 seconds",
+    "The alternative has more nearby stops within 75 m",
+    "The alternative opens the shorter three-stop path",
+    "The alternative is closer to the remaining center",
+    "The alternative is the last stop in its zone",
+    "The proposal is the last stop in its zone"
+  ],
+  "union": {
+    "validation": {
+      "decisions": 297474,
+      "eligible": 42421,
+      "routes": 2016,
+      "changed": 1968,
+      "gains": 852,
+      "losses": 728,
+      "neutral": 388,
+      "net": 124,
+      "affected_routes": 1239,
+      "by_route": {
+        "wins": 516,
+        "losses": 436,
+        "ties": 1064
+      }
+    },
+    "regression": {
+      "decisions": 430179,
+      "eligible": 61200,
+      "routes": 3052,
+      "changed": 2908,
+      "gains": 1138,
+      "losses": 1224,
+      "neutral": 546,
+      "net": -86,
+      "affected_routes": 1813,
+      "by_route": {
+        "wins": 656,
+        "losses": 734,
+        "ties": 1662
+      }
+    }
+  },
+  "rules": [
+    {
+      "example": 1,
+      "version": "a57ba6734591ae60",
+      "on": 1,
+      "off": 853221031542784,
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 1253,
+        "gains": 529,
+        "losses": 465,
+        "neutral": 259,
+        "net": 64,
+        "affected_routes": 903,
+        "by_route": {
+          "wins": 370,
+          "losses": 324,
+          "ties": 1322
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 1792,
+        "gains": 686,
+        "losses": 754,
+        "neutral": 352,
+        "net": -68,
+        "affected_routes": 1315,
+        "by_route": {
+          "wins": 473,
+          "losses": 535,
+          "ties": 2044
+        }
+      },
+      "pair": {
+        "gain": {
+          "flags": 18073793448243,
+          "station": "DLA8",
+          "step": 86,
+          "current": "KS",
+          "base": "AQ",
+          "alternative": "LF",
+          "actual": "LF"
+        },
+        "loss": {
+          "flags": 18073793448243,
+          "station": "DLA8",
+          "step": 85,
+          "current": "OV",
+          "base": "DB",
+          "alternative": "HM",
+          "actual": "DB"
+        },
+        "distance": 0,
+        "differences": [],
+        "pairs_examined": 517048,
+        "identical_pairs": 5
+      }
+    },
+    {
+      "example": 2,
+      "version": "a4901405fbdb016c",
+      "on": 1099511627777,
+      "off": 281612415926272,
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 480,
+        "gains": 204,
+        "losses": 160,
+        "neutral": 116,
+        "net": 44,
+        "affected_routes": 427,
+        "by_route": {
+          "wins": 179,
+          "losses": 140,
+          "ties": 1697
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 695,
+        "gains": 289,
+        "losses": 256,
+        "neutral": 150,
+        "net": 33,
+        "affected_routes": 614,
+        "by_route": {
+          "wins": 253,
+          "losses": 218,
+          "ties": 2581
+        }
+      },
+      "pair": {
+        "gain": {
+          "flags": 577816984409403,
+          "station": "DLA7",
+          "step": 141,
+          "current": "HY",
+          "base": "WF",
+          "alternative": "PG",
+          "actual": "PG"
+        },
+        "loss": {
+          "flags": 648185728587067,
+          "station": "DCH3",
+          "step": 186,
+          "current": "BI",
+          "base": "JI",
+          "alternative": "TB",
+          "actual": "JI"
+        },
+        "distance": 1,
+        "differences": [
+          {
+            "bit": 46,
+            "name": "The two stops have similar travel estimates within 10 seconds",
+            "gain": false,
+            "loss": true
+          }
+        ],
+        "pairs_examined": 73961,
+        "identical_pairs": 0
+      }
+    },
+    {
+      "example": 3,
+      "version": "ccef2e6d3ced9df8",
+      "on": 2148794369,
+      "off": 17179869184,
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 356,
+        "gains": 174,
+        "losses": 134,
+        "neutral": 48,
+        "net": 40,
+        "affected_routes": 308,
+        "by_route": {
+          "wins": 154,
+          "losses": 114,
+          "ties": 1748
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 622,
+        "gains": 247,
+        "losses": 284,
+        "neutral": 91,
+        "net": -37,
+        "affected_routes": 520,
+        "by_route": {
+          "wins": 197,
+          "losses": 232,
+          "ties": 2623
+        }
+      },
+      "pair": {
+        "gain": {
+          "flags": 70819189244211,
+          "station": "DSE4",
+          "step": 114,
+          "current": "EB",
+          "base": "YB",
+          "alternative": "SR",
+          "actual": "SR"
+        },
+        "loss": {
+          "flags": 70819189244211,
+          "station": "DSE4",
+          "step": 87,
+          "current": "RI",
+          "base": "EV",
+          "alternative": "JM",
+          "actual": "EV"
+        },
+        "distance": 0,
+        "differences": [],
+        "pairs_examined": 70109,
+        "identical_pairs": 11
+      }
+    }
+  ],
+  "masks": [
+    {
+      "mask": 1,
+      "examples": [
+        1
+      ],
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 1132,
+        "gains": 474,
+        "losses": 434,
+        "neutral": 224,
+        "net": 40,
+        "affected_routes": 833,
+        "by_route": {
+          "wins": 342,
+          "losses": 306,
+          "ties": 1368
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 1591,
+        "gains": 602,
+        "losses": 684,
+        "neutral": 305,
+        "net": -82,
+        "affected_routes": 1206,
+        "by_route": {
+          "wins": 428,
+          "losses": 500,
+          "ties": 2124
+        }
+      }
+    },
+    {
+      "mask": 2,
+      "examples": [
+        2
+      ],
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 392,
+        "gains": 164,
+        "losses": 140,
+        "neutral": 88,
+        "net": 24,
+        "affected_routes": 351,
+        "by_route": {
+          "wins": 143,
+          "losses": 123,
+          "ties": 1750
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 557,
+        "gains": 238,
+        "losses": 209,
+        "neutral": 110,
+        "net": 29,
+        "affected_routes": 500,
+        "by_route": {
+          "wins": 209,
+          "losses": 185,
+          "ties": 2658
+        }
+      }
+    },
+    {
+      "mask": 3,
+      "examples": [
+        1,
+        2
+      ],
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 88,
+        "gains": 40,
+        "losses": 20,
+        "neutral": 28,
+        "net": 20,
+        "affected_routes": 84,
+        "by_route": {
+          "wins": 39,
+          "losses": 19,
+          "ties": 1958
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 138,
+        "gains": 51,
+        "losses": 47,
+        "neutral": 40,
+        "net": 4,
+        "affected_routes": 132,
+        "by_route": {
+          "wins": 51,
+          "losses": 46,
+          "ties": 2955
+        }
+      }
+    },
+    {
+      "mask": 4,
+      "examples": [
+        3
+      ],
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 323,
+        "gains": 159,
+        "losses": 123,
+        "neutral": 41,
+        "net": 36,
+        "affected_routes": 285,
+        "by_route": {
+          "wins": 142,
+          "losses": 106,
+          "ties": 1768
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 559,
+        "gains": 214,
+        "losses": 261,
+        "neutral": 84,
+        "net": -47,
+        "affected_routes": 475,
+        "by_route": {
+          "wins": 173,
+          "losses": 216,
+          "ties": 2663
+        }
+      }
+    },
+    {
+      "mask": 5,
+      "examples": [
+        1,
+        3
+      ],
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 33,
+        "gains": 15,
+        "losses": 11,
+        "neutral": 7,
+        "net": 4,
+        "affected_routes": 31,
+        "by_route": {
+          "wins": 15,
+          "losses": 11,
+          "ties": 1990
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 63,
+        "gains": 33,
+        "losses": 23,
+        "neutral": 7,
+        "net": 10,
+        "affected_routes": 61,
+        "by_route": {
+          "wins": 31,
+          "losses": 22,
+          "ties": 2999
+        }
+      }
+    },
+    {
+      "mask": 6,
+      "examples": [
+        2,
+        3
+      ],
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "neutral": 0,
+        "net": 0,
+        "affected_routes": 0,
+        "by_route": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 2016
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "neutral": 0,
+        "net": 0,
+        "affected_routes": 0,
+        "by_route": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 3052
+        }
+      }
+    },
+    {
+      "mask": 7,
+      "examples": [
+        1,
+        2,
+        3
+      ],
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "neutral": 0,
+        "net": 0,
+        "affected_routes": 0,
+        "by_route": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 2016
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "neutral": 0,
+        "net": 0,
+        "affected_routes": 0,
+        "by_route": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 3052
+        }
+      }
+    }
+  ],
+  "stations": [
+    {
+      "station": "DAU1",
+      "validation": {
+        "decisions": 11670,
+        "eligible": 1540,
+        "routes": 78,
+        "changed": 84,
+        "gains": 43,
+        "losses": 26,
+        "neutral": 15,
+        "net": 17,
+        "affected_routes": 53,
+        "by_route": {
+          "wins": 25,
+          "losses": 14,
+          "ties": 39
+        }
+      },
+      "regression": {
+        "decisions": 17650,
+        "eligible": 2259,
+        "routes": 121,
+        "changed": 110,
+        "gains": 51,
+        "losses": 44,
+        "neutral": 15,
+        "net": 7,
+        "affected_routes": 70,
+        "by_route": {
+          "wins": 29,
+          "losses": 25,
+          "ties": 67
+        }
+      }
+    },
+    {
+      "station": "DBO1",
+      "validation": {
+        "decisions": 2814,
+        "eligible": 400,
+        "routes": 20,
+        "changed": 12,
+        "gains": 6,
+        "losses": 3,
+        "neutral": 3,
+        "net": 3,
+        "affected_routes": 8,
+        "by_route": {
+          "wins": 3,
+          "losses": 2,
+          "ties": 15
+        }
+      },
+      "regression": {
+        "decisions": 8213,
+        "eligible": 1179,
+        "routes": 59,
+        "changed": 43,
+        "gains": 18,
+        "losses": 19,
+        "neutral": 6,
+        "net": -1,
+        "affected_routes": 31,
+        "by_route": {
+          "wins": 12,
+          "losses": 13,
+          "ties": 34
+        }
+      }
+    },
+    {
+      "station": "DBO2",
+      "validation": {
+        "decisions": 15686,
+        "eligible": 2226,
+        "routes": 112,
+        "changed": 101,
+        "gains": 39,
+        "losses": 40,
+        "neutral": 22,
+        "net": -1,
+        "affected_routes": 66,
+        "by_route": {
+          "wins": 27,
+          "losses": 26,
+          "ties": 59
+        }
+      },
+      "regression": {
+        "decisions": 19833,
+        "eligible": 2631,
+        "routes": 152,
+        "changed": 100,
+        "gains": 34,
+        "losses": 46,
+        "neutral": 20,
+        "net": -12,
+        "affected_routes": 79,
+        "by_route": {
+          "wins": 28,
+          "losses": 37,
+          "ties": 87
+        }
+      }
+    },
+    {
+      "station": "DBO3",
+      "validation": {
+        "decisions": 28432,
+        "eligible": 3977,
+        "routes": 180,
+        "changed": 188,
+        "gains": 68,
+        "losses": 71,
+        "neutral": 49,
+        "net": -3,
+        "affected_routes": 122,
+        "by_route": {
+          "wins": 43,
+          "losses": 44,
+          "ties": 93
+        }
+      },
+      "regression": {
+        "decisions": 31518,
+        "eligible": 4388,
+        "routes": 202,
+        "changed": 220,
+        "gains": 91,
+        "losses": 95,
+        "neutral": 34,
+        "net": -4,
+        "affected_routes": 132,
+        "by_route": {
+          "wins": 46,
+          "losses": 57,
+          "ties": 99
+        }
+      }
+    },
+    {
+      "station": "DBO6",
+      "validation": {
+        "decisions": 0,
+        "eligible": 0,
+        "routes": 0,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "neutral": 0,
+        "net": 0,
+        "affected_routes": 0,
+        "by_route": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 0
+        }
+      },
+      "regression": {
+        "decisions": 147,
+        "eligible": 24,
+        "routes": 1,
+        "changed": 1,
+        "gains": 0,
+        "losses": 1,
+        "neutral": 0,
+        "net": -1,
+        "affected_routes": 1,
+        "by_route": {
+          "wins": 0,
+          "losses": 1,
+          "ties": 0
+        }
+      }
+    },
+    {
+      "station": "DCH1",
+      "validation": {
+        "decisions": 8071,
+        "eligible": 1114,
+        "routes": 65,
+        "changed": 44,
+        "gains": 18,
+        "losses": 18,
+        "neutral": 8,
+        "net": 0,
+        "affected_routes": 29,
+        "by_route": {
+          "wins": 11,
+          "losses": 11,
+          "ties": 43
+        }
+      },
+      "regression": {
+        "decisions": 15237,
+        "eligible": 1885,
+        "routes": 123,
+        "changed": 77,
+        "gains": 25,
+        "losses": 34,
+        "neutral": 18,
+        "net": -9,
+        "affected_routes": 57,
+        "by_route": {
+          "wins": 17,
+          "losses": 25,
+          "ties": 81
+        }
+      }
+    },
+    {
+      "station": "DCH2",
+      "validation": {
+        "decisions": 8762,
+        "eligible": 950,
+        "routes": 57,
+        "changed": 38,
+        "gains": 12,
+        "losses": 20,
+        "neutral": 6,
+        "net": -8,
+        "affected_routes": 29,
+        "by_route": {
+          "wins": 9,
+          "losses": 16,
+          "ties": 32
+        }
+      },
+      "regression": {
+        "decisions": 10779,
+        "eligible": 1184,
+        "routes": 71,
+        "changed": 49,
+        "gains": 15,
+        "losses": 21,
+        "neutral": 13,
+        "net": -6,
+        "affected_routes": 34,
+        "by_route": {
+          "wins": 8,
+          "losses": 15,
+          "ties": 48
+        }
+      }
+    },
+    {
+      "station": "DCH3",
+      "validation": {
+        "decisions": 19698,
+        "eligible": 2658,
+        "routes": 106,
+        "changed": 113,
+        "gains": 48,
+        "losses": 40,
+        "neutral": 25,
+        "net": 8,
+        "affected_routes": 67,
+        "by_route": {
+          "wins": 29,
+          "losses": 25,
+          "ties": 52
+        }
+      },
+      "regression": {
+        "decisions": 29625,
+        "eligible": 3971,
+        "routes": 161,
+        "changed": 184,
+        "gains": 70,
+        "losses": 87,
+        "neutral": 27,
+        "net": -17,
+        "affected_routes": 105,
+        "by_route": {
+          "wins": 38,
+          "losses": 48,
+          "ties": 75
+        }
+      }
+    },
+    {
+      "station": "DCH4",
+      "validation": {
+        "decisions": 21759,
+        "eligible": 2978,
+        "routes": 130,
+        "changed": 136,
+        "gains": 49,
+        "losses": 54,
+        "neutral": 33,
+        "net": -5,
+        "affected_routes": 80,
+        "by_route": {
+          "wins": 29,
+          "losses": 28,
+          "ties": 73
+        }
+      },
+      "regression": {
+        "decisions": 19000,
+        "eligible": 2592,
+        "routes": 113,
+        "changed": 117,
+        "gains": 54,
+        "losses": 46,
+        "neutral": 17,
+        "net": 8,
+        "affected_routes": 74,
+        "by_route": {
+          "wins": 31,
+          "losses": 24,
+          "ties": 58
+        }
+      }
+    },
+    {
+      "station": "DLA3",
+      "validation": {
+        "decisions": 9559,
+        "eligible": 1304,
+        "routes": 81,
+        "changed": 51,
+        "gains": 24,
+        "losses": 17,
+        "neutral": 10,
+        "net": 7,
+        "affected_routes": 35,
+        "by_route": {
+          "wins": 14,
+          "losses": 11,
+          "ties": 56
+        }
+      },
+      "regression": {
+        "decisions": 12597,
+        "eligible": 1779,
+        "routes": 129,
+        "changed": 96,
+        "gains": 39,
+        "losses": 29,
+        "neutral": 28,
+        "net": 10,
+        "affected_routes": 69,
+        "by_route": {
+          "wins": 25,
+          "losses": 20,
+          "ties": 84
+        }
+      }
+    },
+    {
+      "station": "DLA4",
+      "validation": {
+        "decisions": 10547,
+        "eligible": 1655,
+        "routes": 77,
+        "changed": 64,
+        "gains": 16,
+        "losses": 35,
+        "neutral": 13,
+        "net": -19,
+        "affected_routes": 40,
+        "by_route": {
+          "wins": 9,
+          "losses": 22,
+          "ties": 46
+        }
+      },
+      "regression": {
+        "decisions": 20498,
+        "eligible": 2965,
+        "routes": 157,
+        "changed": 159,
+        "gains": 58,
+        "losses": 63,
+        "neutral": 38,
+        "net": -5,
+        "affected_routes": 100,
+        "by_route": {
+          "wins": 33,
+          "losses": 42,
+          "ties": 82
+        }
+      }
+    },
+    {
+      "station": "DLA5",
+      "validation": {
+        "decisions": 7297,
+        "eligible": 1060,
+        "routes": 44,
+        "changed": 45,
+        "gains": 19,
+        "losses": 13,
+        "neutral": 13,
+        "net": 6,
+        "affected_routes": 32,
+        "by_route": {
+          "wins": 14,
+          "losses": 10,
+          "ties": 20
+        }
+      },
+      "regression": {
+        "decisions": 14909,
+        "eligible": 2226,
+        "routes": 94,
+        "changed": 100,
+        "gains": 38,
+        "losses": 46,
+        "neutral": 16,
+        "net": -8,
+        "affected_routes": 60,
+        "by_route": {
+          "wins": 22,
+          "losses": 23,
+          "ties": 49
+        }
+      }
+    },
+    {
+      "station": "DLA7",
+      "validation": {
+        "decisions": 51342,
+        "eligible": 7455,
+        "routes": 335,
+        "changed": 381,
+        "gains": 182,
+        "losses": 140,
+        "neutral": 59,
+        "net": 42,
+        "affected_routes": 226,
+        "by_route": {
+          "wins": 98,
+          "losses": 78,
+          "ties": 159
+        }
+      },
+      "regression": {
+        "decisions": 61950,
+        "eligible": 9282,
+        "routes": 397,
+        "changed": 460,
+        "gains": 193,
+        "losses": 180,
+        "neutral": 87,
+        "net": 13,
+        "affected_routes": 271,
+        "by_route": {
+          "wins": 112,
+          "losses": 100,
+          "ties": 185
+        }
+      }
+    },
+    {
+      "station": "DLA8",
+      "validation": {
+        "decisions": 17466,
+        "eligible": 2395,
+        "routes": 140,
+        "changed": 116,
+        "gains": 44,
+        "losses": 47,
+        "neutral": 25,
+        "net": -3,
+        "affected_routes": 80,
+        "by_route": {
+          "wins": 30,
+          "losses": 32,
+          "ties": 78
+        }
+      },
+      "regression": {
+        "decisions": 42985,
+        "eligible": 5688,
+        "routes": 353,
+        "changed": 269,
+        "gains": 98,
+        "losses": 116,
+        "neutral": 55,
+        "net": -18,
+        "affected_routes": 173,
+        "by_route": {
+          "wins": 52,
+          "losses": 73,
+          "ties": 228
+        }
+      }
+    },
+    {
+      "station": "DLA9",
+      "validation": {
+        "decisions": 34168,
+        "eligible": 5074,
+        "routes": 240,
+        "changed": 246,
+        "gains": 119,
+        "losses": 86,
+        "neutral": 41,
+        "net": 33,
+        "affected_routes": 157,
+        "by_route": {
+          "wins": 74,
+          "losses": 45,
+          "ties": 121
+        }
+      },
+      "regression": {
+        "decisions": 69916,
+        "eligible": 10801,
+        "routes": 496,
+        "changed": 554,
+        "gains": 221,
+        "losses": 243,
+        "neutral": 90,
+        "net": -22,
+        "affected_routes": 318,
+        "by_route": {
+          "wins": 119,
+          "losses": 132,
+          "ties": 245
+        }
+      }
+    },
+    {
+      "station": "DSE2",
+      "validation": {
+        "decisions": 3380,
+        "eligible": 532,
+        "routes": 35,
+        "changed": 18,
+        "gains": 7,
+        "losses": 8,
+        "neutral": 3,
+        "net": -1,
+        "affected_routes": 15,
+        "by_route": {
+          "wins": 6,
+          "losses": 6,
+          "ties": 23
+        }
+      },
+      "regression": {
+        "decisions": 12465,
+        "eligible": 1837,
+        "routes": 114,
+        "changed": 64,
+        "gains": 23,
+        "losses": 27,
+        "neutral": 14,
+        "net": -4,
+        "affected_routes": 48,
+        "by_route": {
+          "wins": 16,
+          "losses": 21,
+          "ties": 77
+        }
+      }
+    },
+    {
+      "station": "DSE4",
+      "validation": {
+        "decisions": 22722,
+        "eligible": 3396,
+        "routes": 158,
+        "changed": 143,
+        "gains": 58,
+        "losses": 57,
+        "neutral": 28,
+        "net": 1,
+        "affected_routes": 93,
+        "by_route": {
+          "wins": 37,
+          "losses": 39,
+          "ties": 82
+        }
+      },
+      "regression": {
+        "decisions": 22082,
+        "eligible": 3243,
+        "routes": 166,
+        "changed": 147,
+        "gains": 60,
+        "losses": 60,
+        "neutral": 27,
+        "net": 0,
+        "affected_routes": 95,
+        "by_route": {
+          "wins": 38,
+          "losses": 36,
+          "ties": 92
+        }
+      }
+    },
+    {
+      "station": "DSE5",
+      "validation": {
+        "decisions": 24101,
+        "eligible": 3707,
+        "routes": 158,
+        "changed": 188,
+        "gains": 100,
+        "losses": 53,
+        "neutral": 35,
+        "net": 47,
+        "affected_routes": 107,
+        "by_route": {
+          "wins": 58,
+          "losses": 27,
+          "ties": 73
+        }
+      },
+      "regression": {
+        "decisions": 20775,
+        "eligible": 3266,
+        "routes": 143,
+        "changed": 158,
+        "gains": 50,
+        "losses": 67,
+        "neutral": 41,
+        "net": -17,
+        "affected_routes": 96,
+        "by_route": {
+          "wins": 30,
+          "losses": 42,
+          "ties": 71
+        }
+      }
+    }
+  ],
+  "drift": {
+    "units": "Regression minus validation net matches per 100 changes",
+    "method": "Change in group share times mean rate, plus change in rate times mean share. Groups missing on either side contribute separately. Breakdowns are alternatives.",
+    "stations": {
+      "delta": -9.258172,
+      "mix": -0.573164,
+      "within": -8.65062,
+      "unmatched": -0.034388
+    },
+    "masks": {
+      "delta": -9.258172,
+      "mix": 0.121551,
+      "within": -9.379723,
+      "unmatched": 0.0
+    }
+  },
+  "cue": {
+    "bit": 4,
+    "name": "Both stops are in the current zone",
+    "present": false,
+    "yes": {
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 1722,
+        "gains": 745,
+        "losses": 662,
+        "neutral": 315,
+        "net": 83,
+        "affected_routes": 1142,
+        "by_route": {
+          "wins": 474,
+          "losses": 423,
+          "ties": 1119
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 2471,
+        "gains": 988,
+        "losses": 1056,
+        "neutral": 427,
+        "net": -68,
+        "affected_routes": 1623,
+        "by_route": {
+          "wins": 602,
+          "losses": 664,
+          "ties": 1786
+        }
+      }
+    },
+    "no": {
+      "validation": {
+        "decisions": 297474,
+        "eligible": 42421,
+        "routes": 2016,
+        "changed": 246,
+        "gains": 107,
+        "losses": 66,
+        "neutral": 73,
+        "net": 41,
+        "affected_routes": 223,
+        "by_route": {
+          "wins": 95,
+          "losses": 58,
+          "ties": 1863
+        }
+      },
+      "regression": {
+        "decisions": 430179,
+        "eligible": 61200,
+        "routes": 3052,
+        "changed": 437,
+        "gains": 150,
+        "losses": 168,
+        "neutral": 119,
+        "net": -18,
+        "affected_routes": 388,
+        "by_route": {
+          "wins": 133,
+          "losses": 150,
+          "ties": 2769
+        }
+      }
+    },
+    "minimum_changed": 200,
+    "sides_examined": 74,
+    "selection": "Largest decline in net matches per change. Both sides need support on both splits."
+  }
+}
