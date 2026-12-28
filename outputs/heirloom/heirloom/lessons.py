@@ -44,7 +44,7 @@ class Study:
                 and packet==t.packet(packet["rules"]) and report["rules"]==len(packet["rules"]))
         self.report = {k:report[k] for k in ("version","totals","by_route","rules","single_rules")}
         self.report.update(status=release_status(report["totals"]),probes=len(training["probes"]),
-                           approved=training["approved"],validation=training["validation"])
+                           approved=training["approved"],validation=training["validation"],splits=training["splits"])
         self.examples = report["examples"]
         for row in self.examples:
             label = self.exam.labels[row["row"]]

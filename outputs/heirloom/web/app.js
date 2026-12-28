@@ -408,7 +408,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 try{
   world=await request('world')
   go(0)
-  const dreamLink=()=>['#dream','#search'].includes(location.hash)
+  const dreamLink=()=>['#dream','#search','#lessons'].includes(location.hash)
   if(dreamLink())await handle('dream')
   window.addEventListener('hashchange',()=>{
     if(dreamLink())handle('dream')
