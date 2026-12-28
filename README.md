@@ -23,6 +23,14 @@ Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local serv
 4. **Inherit** — Download the versioned 144-tree skill. Approval runs a fresh Python interpreter over all 70 held-out gallery cases and reveals the full precomputed evaluation.
 5. **Test** — Open **What changed within a zone?** to see where the old and new policies diverged. Filter the full route table, replay a miss, and inspect the evaluation traces. The local recheck button appears when the isolated SDK and prediction file are present.
 
+## Dream Engine
+
+Open [Dream](http://127.0.0.1:8731/#dream) from the navigation rail. [Study protocol, methods and reproduction](outputs/heirloom/DREAM.md) · [Failure atlas](outputs/heirloom/data/failure_atlas.json) · [Future AGI audit](outputs/heirloom/data/dream_receipt.json)
+
+1. **Failure atlas** accounts for all 101,964 misses. Compare six risk patterns on two disjoint groups of routes. Inspect a real mistake, flag a question for review, or see how a skill changes that group.
+2. **Blind review** asks you to compare two possible orders in six real training decisions. Choose a stop or defer. Your votes stay in this tab. They can suggest a skill for review. Approval is separate.
+3. **Skill transfer** starts a fresh planner with the wave-two ranking model. Inherit the two add-ons individually or together. Switch between gains and losses, then revoke either one. Watch the original choice return. Each update runs the portable interpreter on 32 examples and recombines the saved results across every evaluation decision.
+
 ## Results on Amazon's evaluation files
 
 | Policy | Exact matches | Agreement on 430,179 decisions |
@@ -30,9 +38,17 @@ Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local serv
 | Nearest by estimated travel | 288,880 | 67.15% |
 | Always prefer current zone | 312,192 | 72.57% |
 | Wave one · 300-second zone penalty | 313,151 | 72.80% |
-| **Inherited skill · 24 features** | **328,215** | **76.30%** |
+| Wave two · 24-feature ranking model | 328,215 | 76.30% |
+| Wave three · inside-zone skill only | 342,451 | 79.61% |
+| Wave three · boundary skill only | 330,697 | 76.87% |
+| **Wave three · both skills** | **344,933** | **80.18%** |
+| After revoking both | 328,215 | 76.30% |
 
-The new policy matched 15,064 more choices than wave one. The actual stop ranked in the top three 93.62% of the time. The shortlist omitted 9,895 actual stops. Every omission counts as a miss.
+The two new skills use only training examples to learn when the second-ranked stop should go first. They corrected 28,251 misses while introducing 11,533 new ones. The net gain was 16,718 matches. All 430,179 original predictions were reproduced after revocation. An independent [offline receipt](outputs/heirloom/data/dream_receipt.json) covers 1,290,537 Future AGI Equals comparisons. Revocation applies to the local recipient. An exported packet stays with whoever downloaded it.
+
+### Wave-two baselines
+
+The wave-two policy matched 15,064 more choices than wave one. The actual stop ranked in the top three 93.62% of the time. The shortlist omitted 9,895 actual stops. Every omission counts as a miss.
 
 Across 20,354 cases in which the two models chose **different stops within the current zone**, the learned model alone matched 13,369. The original alone matched 3,420. Both missed 3,565. This is a diagnostic subset of decisions across 2,950 routes. [Reproducible comparison](outputs/heirloom/data/zone_check.json)
 
@@ -57,12 +73,14 @@ python -B -m unittest discover -s tests -v
 ```sh
 npm ci --ignore-scripts
 node tests/browser.mjs
+node tests/dream.mjs
 ```
 
 The test covers replay, model explanations, approval, held-out comparisons and trace inspection at three viewport sizes. `node assets.mjs` regenerates only the offline font and icon subset. The accompanying license files live in `web/assets`.
 
 ## Code map
 
+- [Dream Engine](outputs/heirloom/heirloom/dream.py) manages local successors and evidence. [Mining](outputs/heirloom/tools/mine_failures.py), [pair training](outputs/heirloom/tools/fit_dream.py) and [three-way scoring](outputs/heirloom/tools/score_dream.py) run separately.
 - [Data compiler](outputs/heirloom/heirloom/features.py) reconstructs choice sets without exposing subsequent decisions.
 - [Training](outputs/heirloom/tools/fit_full.py) fits one gradient-boosted classifier. [Evaluation](outputs/heirloom/tools/score_full.py) ranks candidates with the frozen model.
 - [Transfer](outputs/heirloom/heirloom/skill.py) reproduces numeric tree traversal with only Python. [World](outputs/heirloom/heirloom/world.py) validates model and audit integrity.
