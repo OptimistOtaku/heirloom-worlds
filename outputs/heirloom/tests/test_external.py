@@ -4,7 +4,7 @@ from unittest import TestCase
 
 from heirloom.arena import read
 from heirloom.strategies import move
-from heirloom.trial_proof import agents
+from heirloom.trial_proof import agents, checked
 from tools import entrants, live_entrant
 
 
@@ -60,3 +60,10 @@ class ExternalTests(TestCase):
                 row["choices"].reverse()
             with self.assertRaises(ValueError, msg=change):
                 agents(packet)
+
+    def test_receipt_bound_to_source_and_choices(self):
+        report = read("trial_receipt.json")
+        self.assertEqual(checked(report, self.packet)["comparisons"], 6644)
+        report["controls"][0]["after"] = 0
+        with self.assertRaises(ValueError):
+            checked(report, self.packet)

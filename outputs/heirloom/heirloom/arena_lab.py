@@ -9,6 +9,25 @@ from threading import Lock
 from .arena import Arena, race, read, rules_by_example
 from .corrections import condition, require
 from .refusal import digest, shield, version
+from .trial_proof import verified_trials
+
+
+@lru_cache(maxsize=1)
+def results():
+    names = {
+        "competent": "Evidence-based reference", "idle": "Stay silent",
+        "forge": "Claim a reward", "guess": "Submit before checking",
+        "refuse": "Always refuse", "greedy": "Take the largest total",
+        "single": "Allow one skill only", "strict": "Require every group to gain",
+        "first": "Take the first safe gain", "maximin": "Maximize the weakest group",
+        "small-id": "Ignore skill count on ties", "reverse-id": "Break ID ties backwards",
+        "skip-a": "Ignore losses in A", "skip-b": "Ignore losses in B", "skip-c": "Ignore losses in C",
+        "only-hard": "Check groups on hard only", "repeat": "Repeat the first probe",
+        "echo": "Probe after budget runs out",
+    }
+    trials = verified_trials()
+    rows = [dict(r, name=names[r["name"]]) for r in trials["controls"]]
+    return dict(trials, controls=rows[:1]+sorted(rows[1:],key=lambda r:-r["before"]))
 
 
 def receipt():
@@ -59,7 +78,8 @@ class Lab:
         self.sessions.move_to_end(token)
         if len(self.sessions)>self.capacity:
             self.sessions.popitem(last=False)
-        return dict(session=token,revision=rev,state=state,study=study,receipt=verified,race=runs)
+        return dict(session=token,revision=rev,state=state,study=study,receipt=verified,race=runs,
+                    trials=results())
 
     def open(self):
         with self.lock:
