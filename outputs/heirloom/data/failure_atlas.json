@@ -1,0 +1,516 @@
+{
+  "version": "311241343728003a",
+  "predictions_sha256": "d7011050a86a3a33f70c53809c855869603a208cde79a4262d805c123ec58598",
+  "totals": {
+    "routes": 3052,
+    "decisions": 430179,
+    "misses": 101964,
+    "missing": 9895,
+    "misranked": 92069,
+    "rate": 0.23702691205288962
+  },
+  "discovery": {
+    "routes": 1553,
+    "decisions": 219149,
+    "misses": 52045,
+    "missing": 5008,
+    "misranked": 47037,
+    "rate": 0.23748682403296387
+  },
+  "confirmation": {
+    "routes": 1499,
+    "decisions": 211030,
+    "misses": 49919,
+    "missing": 4887,
+    "misranked": 45032,
+    "rate": 0.23654930578590722
+  },
+  "categories": [
+    {
+      "id": "missing_start",
+      "title": "Station departure",
+      "question": "What should qualify a first stop for the shortlist?",
+      "kind": "missing",
+      "count": 2011,
+      "example": {
+        "route": "RouteID_00092558-dece-4fb7-8d0d-7d0df3a4864e",
+        "station": "DLA8",
+        "step": 1,
+        "total": 165,
+        "current": "UZ",
+        "predicted": "JT",
+        "actual": "YM",
+        "current_zone": null,
+        "predicted_zone": "K-20.2B",
+        "actual_zone": "K-21.3G",
+        "rank": null
+      }
+    },
+    {
+      "id": "missing_open",
+      "title": "Stops left in zone",
+      "question": "Which remaining stops should we add when the current zone still has options?",
+      "kind": "missing",
+      "count": 3793,
+      "example": {
+        "route": "RouteID_0034b931-97a7-485f-a6b3-b22798489094",
+        "station": "DLA4",
+        "step": 14,
+        "total": 142,
+        "current": "MX",
+        "predicted": "QC",
+        "actual": "YV",
+        "current_zone": "D-1.3C",
+        "predicted_zone": "D-1.3C",
+        "actual_zone": "D-1.3C",
+        "rank": null
+      }
+    },
+    {
+      "id": "missing_other",
+      "title": "No known option in zone",
+      "question": "Could we reserve a place for each nearby zone?",
+      "kind": "missing",
+      "count": 4091,
+      "example": {
+        "route": "RouteID_0085d8a2-71a3-4205-9c46-e62139eca47b",
+        "station": "DSE4",
+        "step": 25,
+        "total": 171,
+        "current": "QG",
+        "predicted": "TN",
+        "actual": "DG",
+        "current_zone": "B-11.2G",
+        "predicted_zone": "B-11.3J",
+        "actual_zone": "B-11.2H",
+        "rank": null
+      }
+    },
+    {
+      "id": "start",
+      "title": "First stop misranked",
+      "question": "How would you choose between the station departure options?",
+      "kind": "misranked",
+      "count": 663,
+      "example": {
+        "route": "RouteID_015768de-71a6-47ae-baf0-f518f8c2cf2b",
+        "station": "DLA7",
+        "step": 1,
+        "total": 159,
+        "current": "AP",
+        "predicted": "VR",
+        "actual": "QM",
+        "current_zone": null,
+        "predicted_zone": "C-18.2H",
+        "actual_zone": "C-18.1H",
+        "rank": 5
+      }
+    },
+    {
+      "id": "unknown",
+      "title": "Incomplete zone data",
+      "question": "What evidence can replace a missing zone identifier?",
+      "kind": "misranked",
+      "count": 2822,
+      "example": {
+        "route": "RouteID_00a56062-bfba-45dd-8e15-b75ffe9db1e7",
+        "station": "DLA9",
+        "step": 7,
+        "total": 133,
+        "current": "PB",
+        "predicted": "DF",
+        "actual": "AA",
+        "current_zone": null,
+        "predicted_zone": "C-8.2J",
+        "actual_zone": "C-8.1H",
+        "rank": 2
+      }
+    },
+    {
+      "id": "within",
+      "title": "Within the current zone",
+      "question": "What would change the order of two stops in the same zone?",
+      "kind": "misranked",
+      "count": 66054,
+      "example": {
+        "route": "RouteID_008bf177-673c-4647-89dd-bf8c13b7c51d",
+        "station": "DLA3",
+        "step": 2,
+        "total": 97,
+        "current": "UP",
+        "predicted": "CG",
+        "actual": "TT",
+        "current_zone": "B-9.3B",
+        "predicted_zone": "B-9.3B",
+        "actual_zone": "B-9.3B",
+        "rank": 3
+      }
+    },
+    {
+      "id": "stay",
+      "title": "Stayed instead of switching",
+      "question": "When would you switch zones with stops still available?",
+      "kind": "misranked",
+      "count": 2694,
+      "example": {
+        "route": "RouteID_00ae3f5e-a708-4c37-b9c4-ebd3964dbdac",
+        "station": "DAU1",
+        "step": 10,
+        "total": 133,
+        "current": "XI",
+        "predicted": "TK",
+        "actual": "WN",
+        "current_zone": "E-8.2H",
+        "predicted_zone": "E-8.2H",
+        "actual_zone": "E-8.3H",
+        "rank": 2
+      }
+    },
+    {
+      "id": "leave",
+      "title": "Switched instead of staying",
+      "question": "Which signals would favor finishing the current zone?",
+      "kind": "misranked",
+      "count": 125,
+      "example": {
+        "route": "RouteID_0c7da1b5-d262-44bb-9420-c8733efe68fb",
+        "station": "DBO3",
+        "step": 23,
+        "total": 186,
+        "current": "LS",
+        "predicted": "IV",
+        "actual": "FO",
+        "current_zone": "J-17.2D",
+        "predicted_zone": "J-17.3C",
+        "actual_zone": "J-17.2D",
+        "rank": 2
+      }
+    },
+    {
+      "id": "next",
+      "title": "Same next zone",
+      "question": "How would you choose the first stop when entering a different zone?",
+      "kind": "misranked",
+      "count": 11941,
+      "example": {
+        "route": "RouteID_0146967a-4770-4799-8e8b-870d00c0209f",
+        "station": "DCH4",
+        "step": 14,
+        "total": 182,
+        "current": "ZE",
+        "predicted": "NZ",
+        "actual": "DC",
+        "current_zone": "C-25.1D",
+        "predicted_zone": "C-25.1E",
+        "actual_zone": "C-25.1E",
+        "rank": 4
+      }
+    },
+    {
+      "id": "different",
+      "title": "Different next zones",
+      "question": "How would you compare two possible next zones?",
+      "kind": "misranked",
+      "count": 7770,
+      "example": {
+        "route": "RouteID_0197276c-44c1-486b-842a-a4543ee3b3ca",
+        "station": "DSE2",
+        "step": 8,
+        "total": 111,
+        "current": "MT",
+        "predicted": "FA",
+        "actual": "OG",
+        "current_zone": "C-1.1G",
+        "predicted_zone": "C-1.2G",
+        "actual_zone": "C-1.1H",
+        "rank": 5
+      }
+    }
+  ],
+  "patterns": [
+    {
+      "id": "close",
+      "title": "Close scores",
+      "condition": "The top two raw model scores differ by at most 0.5.",
+      "question": "Which detail would help break a close tie between the leading options?",
+      "totals": {
+        "routes": 3051,
+        "decisions": 36859,
+        "misses": 22680,
+        "missing": 2354,
+        "misranked": 20326,
+        "rate": 0.6153178328223772
+      },
+      "discovery": {
+        "routes": 1553,
+        "decisions": 18813,
+        "misses": 11567,
+        "missing": 1181,
+        "misranked": 10386,
+        "rate": 0.6148408015733801
+      },
+      "confirmation": {
+        "routes": 1498,
+        "decisions": 18046,
+        "misses": 11113,
+        "missing": 1173,
+        "misranked": 9940,
+        "rate": 0.6158151390889948
+      },
+      "example": {
+        "route": "RouteID_0034b931-97a7-485f-a6b3-b22798489094",
+        "station": "DLA4",
+        "step": 28,
+        "total": 142,
+        "current": "JE",
+        "predicted": "CN",
+        "actual": "DZ",
+        "current_zone": "D-1.2C",
+        "predicted_zone": "D-1.2C",
+        "actual_zone": "D-1.2C",
+        "rank": 2,
+        "evidence": "The raw score gap was 0.003."
+      }
+    },
+    {
+      "id": "tie",
+      "title": "Similar travel",
+      "condition": "The two shortest travel estimates differ by at most 10 seconds.",
+      "question": "What distinguishes two options with nearly equal travel estimates?",
+      "totals": {
+        "routes": 3051,
+        "decisions": 126856,
+        "misses": 47481,
+        "missing": 4468,
+        "misranked": 43013,
+        "rate": 0.3742905341489563
+      },
+      "discovery": {
+        "routes": 1553,
+        "decisions": 64610,
+        "misses": 24217,
+        "missing": 2291,
+        "misranked": 21926,
+        "rate": 0.374818139606872
+      },
+      "confirmation": {
+        "routes": 1498,
+        "decisions": 62246,
+        "misses": 23264,
+        "missing": 2177,
+        "misranked": 21087,
+        "rate": 0.3737428911094689
+      },
+      "example": {
+        "route": "RouteID_0085d8a2-71a3-4205-9c46-e62139eca47b",
+        "station": "DSE4",
+        "step": 16,
+        "total": 171,
+        "current": "OX",
+        "predicted": "VN",
+        "actual": "CN",
+        "current_zone": "B-11.3E",
+        "predicted_zone": "B-11.3E",
+        "actual_zone": "B-11.3E",
+        "rank": 2,
+        "evidence": "The two shortest travel estimates differed by 6.6 seconds."
+      }
+    },
+    {
+      "id": "empty",
+      "title": "Zone exhausted",
+      "condition": "The current zone is known and has no unvisited stops.",
+      "question": "How would you compare the next zones once this one is complete?",
+      "totals": {
+        "routes": 3052,
+        "decisions": 56376,
+        "misses": 24232,
+        "missing": 4012,
+        "misranked": 20220,
+        "rate": 0.42982829572867887
+      },
+      "discovery": {
+        "routes": 1553,
+        "decisions": 28701,
+        "misses": 12291,
+        "missing": 2008,
+        "misranked": 10283,
+        "rate": 0.4282429183652138
+      },
+      "confirmation": {
+        "routes": 1499,
+        "decisions": 27675,
+        "misses": 11941,
+        "missing": 2004,
+        "misranked": 9937,
+        "rate": 0.43147244805781393
+      },
+      "example": {
+        "route": "RouteID_008bf177-673c-4647-89dd-bf8c13b7c51d",
+        "station": "DLA3",
+        "step": 29,
+        "total": 97,
+        "current": "WW",
+        "predicted": "NS",
+        "actual": "BU",
+        "current_zone": "B-9.1A",
+        "predicted_zone": "B-10.1A",
+        "actual_zone": "B-10.1A",
+        "rank": 2,
+        "evidence": "No stops remained in B-9.1A."
+      }
+    },
+    {
+      "id": "departure",
+      "title": "First departure",
+      "condition": "The route starts at the station.",
+      "question": "What information would help narrow the first stop before ranking it?",
+      "totals": {
+        "routes": 3052,
+        "decisions": 3052,
+        "misses": 2674,
+        "missing": 2011,
+        "misranked": 663,
+        "rate": 0.8761467889908257
+      },
+      "discovery": {
+        "routes": 1553,
+        "decisions": 1553,
+        "misses": 1364,
+        "missing": 1019,
+        "misranked": 345,
+        "rate": 0.8783000643915003
+      },
+      "confirmation": {
+        "routes": 1499,
+        "decisions": 1499,
+        "misses": 1310,
+        "missing": 992,
+        "misranked": 318,
+        "rate": 0.8739159439626417
+      },
+      "example": {
+        "route": "RouteID_00a56062-bfba-45dd-8e15-b75ffe9db1e7",
+        "station": "DLA9",
+        "step": 1,
+        "total": 133,
+        "current": "BL",
+        "predicted": "WJ",
+        "actual": "EY",
+        "current_zone": null,
+        "predicted_zone": "C-9.1G",
+        "actual_zone": "C-8.1H",
+        "rank": null,
+        "evidence": "The station had 133 unvisited destinations."
+      }
+    },
+    {
+      "id": "long_dense",
+      "title": "Long approach + Dense cluster",
+      "condition": "The shortest travel estimate is at least 180 seconds. From the proposed stop at least five other stops are within 90 estimated seconds.",
+      "question": "Would you compare groups of stops before choosing a longer leg?",
+      "totals": {
+        "routes": 1695,
+        "decisions": 2299,
+        "misses": 1687,
+        "missing": 927,
+        "misranked": 760,
+        "rate": 0.7337973031752936
+      },
+      "discovery": {
+        "routes": 848,
+        "decisions": 1154,
+        "misses": 852,
+        "missing": 465,
+        "misranked": 387,
+        "rate": 0.7383015597920277
+      },
+      "confirmation": {
+        "routes": 847,
+        "decisions": 1145,
+        "misses": 835,
+        "missing": 462,
+        "misranked": 373,
+        "rate": 0.7292576419213974
+      },
+      "example": {
+        "route": "RouteID_00ae3f5e-a708-4c37-b9c4-ebd3964dbdac",
+        "station": "DAU1",
+        "step": 1,
+        "total": 133,
+        "current": "MN",
+        "predicted": "EZ",
+        "actual": "DS",
+        "current_zone": null,
+        "predicted_zone": "E-8.1E",
+        "actual_zone": "E-8.1J",
+        "rank": null,
+        "evidence": "The shortest estimate was 989.7 seconds. 8 stops were within 90 estimated seconds of EZ."
+      }
+    },
+    {
+      "id": "detour",
+      "title": "Farther choice",
+      "condition": "The model adds at least 60 estimated seconds over the nearest stop.",
+      "question": "What would justify passing a stop at least a minute closer by estimate?",
+      "totals": {
+        "routes": 2576,
+        "decisions": 6980,
+        "misses": 3398,
+        "missing": 1331,
+        "misranked": 2067,
+        "rate": 0.48681948424068766
+      },
+      "discovery": {
+        "routes": 1309,
+        "decisions": 3508,
+        "misses": 1699,
+        "missing": 674,
+        "misranked": 1025,
+        "rate": 0.48432155074116306
+      },
+      "confirmation": {
+        "routes": 1267,
+        "decisions": 3472,
+        "misses": 1699,
+        "missing": 657,
+        "misranked": 1042,
+        "rate": 0.48934331797235026
+      },
+      "example": {
+        "route": "RouteID_01042d97-3322-4c48-992b-06f0c8378b92",
+        "station": "DLA7",
+        "step": 1,
+        "total": 160,
+        "current": "UQ",
+        "predicted": "WK",
+        "actual": "XQ",
+        "current_zone": null,
+        "predicted_zone": "B-7.2D",
+        "actual_zone": "B-8.3H",
+        "rank": null,
+        "evidence": "The proposed leg added 168.1 estimated seconds over the nearest option."
+      }
+    }
+  ],
+  "routes_below_wave1": {
+    "routes": 148,
+    "decisions": 17637,
+    "misses": 4722,
+    "missing": 569,
+    "misranked": 4153,
+    "rate": 0.2677326075863242
+  },
+  "method": {
+    "split": "Even first byte of SHA-256 of the route ID for discovery, odd for confirmation.",
+    "rules": 16,
+    "pairs": 120,
+    "minimum_decisions": 750,
+    "minimum_routes": 150,
+    "screen": "At least 10 percentage points above the discovery miss rate. Pairs must also exceed each parent by at least 5 points.",
+    "ranking": "Descending rate difference times square root of decision count. Skip overlap above 60% of the smaller group. Keep up to six, then remeasure all on confirmation routes.",
+    "examples": "First matching miss in source order, preferring different stations within each gallery. Pattern examples use the most common missed rank on discovery routes, counting omissions as rank zero."
+  },
+  "caveat": "Patterns can overlap. Both route groups come from the previously inspected evaluation. These associations cannot establish intent or future performance.",
+  "source": "Adapted from the 2021 Amazon Last Mile Routing Research Challenge Dataset. © Amazon.com, Inc. or its affiliates. CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/ · See DATA.md."
+}
