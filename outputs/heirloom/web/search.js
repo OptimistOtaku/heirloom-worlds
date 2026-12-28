@@ -207,6 +207,12 @@ export function createSearch({request,icon,esc,number,pct,signed}){
         <td>${number(row.added)}</td><td>${number(row.recovered)}</td><td>${number(totals.missing-row.recovered)}</td>
         <td>${row.added?(1e6*row.recovered/row.added).toFixed(1):'—'}</td></tr>`).join('')}</tbody></table>
       <p>The comparison starts with both transferred skills enabled, independently of the Skill transfer tab. Of ${number(totals.decisions)} retrospective decisions, ${number(totals.gains)} switched to a match and ${number(totals.losses)} lost an earlier match. Each decision starts from recorded history. All ${data.cases.length} gallery decisions are also replayed locally with the portable policy.</p>
+      ${data.accepted_trace?`<div class="search-focus">
+        <strong>Future AGI accepted this aggregate trace</strong>
+        <p>Observe · heirloom.route_evaluation · adaptive_search</p>
+        <code style="overflow-wrap:anywhere;user-select:all">${esc(data.accepted_trace)}</code>
+        <p>Local record of receiver acceptance. The export contained 12 counts with no stop codes or reviewer choices.</p>
+      </div>`:''}
       <a href="/api/search/skill" download="heirloom-adaptive-search.json">${icon('download',15)} Adaptive search policy</a>
       <a href="/api/search/receipt" download="heirloom-search-receipt.json">${icon('download',15)} ${esc(receipt.evaluator)} · ${number(receipt.comparisons)} comparisons</a>
     </details>`

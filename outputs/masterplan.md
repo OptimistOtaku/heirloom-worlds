@@ -4,7 +4,7 @@
 *Master plan for the founding team, collaborators and future coding sessions*
 Implementation snapshot · 28 December 2026 UTC / IST · Future AGI Hacks by Geek Room × Future AGI
 
-> **Wave three is running locally with a [Dream Engine](heirloom/DREAM.md), blind review and reversible skill transfer.** Aditya selected real Amazon records and authorized private GitHub checkpoints. Start with [the actual data and architecture](#10-technology-and-data), [implementation record](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions). Sections 03–09 retain the original research vision. The current app uses no invented employee, delivery or route. Public release, outreach and submission still need separate direction.
+> **Wave four is running locally with [adaptive search and expert review](heirloom/SEARCH.md), the [Dream Engine](heirloom/DREAM.md) and reversible skill transfer.** Aditya selected real Amazon records and authorized private GitHub checkpoints. Start with [the actual data and architecture](#10-technology-and-data), [implementation record](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions). Sections 03–09 retain the original research vision. The current app uses no invented employee, delivery or route. Public release, outreach and submission still need separate direction.
 
 **The question that matters**
 Can a fresh successor recognize when an unwritten exception matters, obtain the missing information and handle a case the original expert never demonstrated?
@@ -28,8 +28,8 @@ This is the portable source of project context. A teammate should be able to use
 | Working identity | **Heirloom Worlds** is the current name. The **Succession Test** is the flagship experience. **InheritanceBench** is a proposed research benchmark. Neither name has been cleared for publication. |
 | Confirmed first scope | Amazon Last Mile Routing Research Challenge data only. Measure how closely a fresh successor can reproduce a recorded next-stop choice on different routes. The final event track is open. |
 | Engineering direction | GPT-6.3 Astra leads and owns hard architectural decisions, integration and acceptance. Use the approved models in [section 15](#15-engineering-delegation). **Exclude GPT-6.2 Astra from every role, including fallback and review.** |
-| Evidence today | The Dream Engine accounts for 101,964 misses. Two additional skills increased next-stop matches from 328,215 to 344,933 on 430,179 evaluation decisions. Revocation restored every original choice. The offline Future AGI SDK verified 1,290,537 comparisons. No hosted trace or expert study is claimed. |
-| Next authorized action | Continue the local build and push tested checkpoints to private GitHub. Aditya has deferred cloud credentials. Keep cloud export off unless he authorizes a trace. See [section 16](#16-delivery-plan). |
+| Evidence today | Of 9,895 missing answers, adaptive search exposed 8,213 and correctly chose 336. It lost 189 previous matches, gaining 147 net. The default queue caught 15,894 mismatches among 21,898 questions. Future AGI verified 860,358 comparisons locally and accepted one authorized aggregate trace. No expert study or business impact is claimed. |
+| Next authorized action | Continue the local build and push tested checkpoints to private GitHub. Aditya configured local keys. His authorization for one aggregate trace was used. Do not send another without his express direction. See [section 16](#16-delivery-plan). |
 
 ### Read by responsibility
 
@@ -440,16 +440,22 @@ The current [study protocol and reproduction steps](heirloom/DREAM.md) supersede
 - **Blind review.** Choose between two possible stop orders with directed estimates, or defer. Six distinct training-route examples were selected for disagreement and small score gaps before checking the answer. The recorded next stop can be neither proposal. A two-of-three preference can suggest an add-on. The preferences stay in the browser. An approval changes the recipient. No interview, field expertise or additional training is implied.
 - **Skill transfer.** A fresh recipient starts with the original 144 trees. Two separately fitted 110-tree models decide whether to promote the runner-up within the current zone or for all other pairs. Training uses only the training partition. Each change instantiates a clean interpreter with the enabled models, replays 32 examples and computes aggregate effects from saved decision masks. Session revisions reject stale grants. Revocation cannot erase a downloaded file.
 
+### Adaptive search and expert review
+
+Wave four starts with both wave-three skills enabled. A local LightGBM policy estimates the risk of a shortlist omission before it ever sees the recorded answer. If risk exceeds a threshold learned from training data and alternatives remain, a second model compares all excluded stops. Another classifier decides whether the best challenger should replace the incumbent. Two error models cover the narrow and expanded paths. See [the study and reproduction commands](heirloom/SEARCH.md).
+
+Set the target share of questions to 0%, 1%, 5%, 10% or 20%. The flags depend on estimated error risk. Proposals are preserved for comparison at every budget. The reviewer can accept the proposal, choose any unvisited stop or defer. Only the selected decision ID goes to the local reveal endpoint. No votes are sent or saved. A local SQLite worklist holds every example eligible at the largest budget. A fresh clone has the smaller 28-case gallery with a standard-library implementation of all five models.
+
 ### Technical choices by horizon
 
-| Area | Running third wave | Broader plan and decision trigger |
+| Area | Running fourth wave | Broader plan and decision trigger |
 |---|---|---|
 | Inputs | Eight AWS objects, streaming joins, array batches and local snapshots | Docling for PDF structure, vision model for scans, Pandas or Polars for tables, PM4Py for object-centric events. Require citations for inferred rules. |
 | World | Local Python service, compiled choices and a frozen packet | Typed WorldSpec, Pydantic and FastAPI for multiple workflows. NetworkX for relationships. PostgreSQL for durable versions. Add vector search only when sourced retrieval warrants it. |
 | Simulation | Recorded prefix, up to 12 candidates and two illustrated alternatives | Python event queue or SimPy for shared resources and queues. Evaluate Simod and Prosimos for mined processes. OR-Tools can supply a stronger planner where constraints are known. |
 | Learning | LightGBM base with 24 inputs, two 81-input comparisons, portable tree interpreter and base TreeSHAP explanations | Active preference learning, explicit hypothesis uncertainty, sanctioned expert feedback, then model-assisted question generation. An LLM must use the same observations as other entrants. |
 | UI | HTML, CSS, ES modules, custom isometric SVG projection, offline fonts and icons | Move to Three.js or React Three Fiber with instancing if a larger scene demands WebGL. Keep the event log independent. Camera motion must never decide an outcome. |
-| Evidence | Future AGI Agent Learning Kit offline, source audit, optional OTLP exporter with mock tests | Instrument each learning and correction step using traceAI, store selectable runs in TrajectDB and integrate independent task checks. See [section 09](#09-evaluation-and-future-agi). |
+| Evidence | Future AGI Agent Learning Kit offline, source audit and one accepted aggregate OTLP export | Instrument each learning and correction step using traceAI, store selectable runs in TrajectDB and integrate independent task checks. See [section 09](#09-evaluation-and-future-agi). |
 | Operation | Python 3.11+, loopback, offline computation, headless Chrome regression checks | Add worker processes, snapshots, access controls and durable approval records before shared deployment. Use one workflow orchestrator only if needed. |
 
 ### Governance before customer data
@@ -534,7 +540,7 @@ The four announced funding figures for Halluminate, Solidroad, Hypercubic and So
 | 0:45–1:10 | Try Blind review at DLA7. | Let the reviewer choose a next stop or defer. The record shows GI. Both options missed. Ask what a real operator might want to check. |
 | 1:10–1:45 | Open Skill transfer. Inherit the inside-zone skill, then both. | Matches move from 328,215 to 342,451 to 344,933. Illustrate one gain and one loss. Give the full denominator of 430,179 and explain that aggregate results were computed offline. |
 | 1:45–2:10 | Revoke all. | Watch the successor change its choice. The full replay recovered all original codes, including the wrong ones. The interactive version runs 32 examples live and combines the saved outcomes. |
-| 2:10–2:40 | Open the evaluation receipt. | Future AGI Equals ran 1,290,537 checks locally. Close on how teams could identify cases where an expert conversation is still needed. |
+| 2:10–2:40 | Switch to Adaptive search, DLA7 step 32. | From GN, widen from 12 to 128 candidates. Show YO changing to TR. The estimated error risk is 64.01%, so at the default threshold the planner asks for help. Reveal the recorded choice. Distinguish 8,213 newly visible stops from 336 actual rescues. |
 
 Use a recorded backup only with clear labeling. Avoid an untested cloud dependency on stage. Select a single story and skip a logo parade, broad roadmap or decorative tour if time is tight.
 
@@ -553,7 +559,7 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | Is driver agreement a business outcome? | It is an imitation measurement. Operational impact would require independent cost, safety, on-time delivery and service evidence. A historical action may be wrong. |
 | What makes this safe? | The prototype has no dispatch authority. Approval unlocks a local evaluation. Future deployments need identity, policy controls, permissions, revocation and a human escalation path. |
 | What if two experts disagree? | Preserve conflicting evidence. Identify which context or authority changes the decision. Permit multiple acceptable actions and escalate unresolved policy questions. |
-| Why Future AGI? | A separate offline SDK calculation checks every proposed stop against recorded order. The app can rerun the four-policy check. The three-branch Dream audit can be rerun from the command line. It cannot verify driver intent or decide which route is better. Hosted tracing is deferred. |
+| Why Future AGI? | A separate offline SDK calculation checks every proposed stop against recorded order. The app can rerun the four-policy check. The three-branch Dream audit can be rerun from the command line. It cannot verify driver intent or decide which route is better. Future AGI accepted a separate aggregate-only wave-four trace. It did not run the local scoring job. |
 | Is the data free to commercialize? | The supplied data has a noncommercial license. Separate commercial rights or appropriately authorized customer records are needed before commercial use. |
 | Can this work outside logistics? | The architecture anticipates different adapters and shared evidence contracts. Current measured evidence is confined to the available Amazon routes. A second domain requires real records and independent validation. |
 
@@ -591,6 +597,12 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 - A GPT-6.3 Astra specialist mined and rechecked the atlas, including route splitting and decision masks. One GPT-6.2 Sol specialist built the atlas and transfer interface. A second GPT-6.2 Sol specialist built the independent Future AGI audit with row-by-row restoration checks.
 - No cloud credentials were needed. The preference exercise has only been tested as software. No expert took part in this validation.
 
+### What actually happened in wave four
+
+- The lead specified the split and thresholds, fit and froze the search and review models, evaluated the full partition, built the portable runtime and private review queue, separated record reveal from prediction, and handled application integration, testing and the single authorized cloud export.
+- A GPT-6.3 Astra specialist independently reconstructed the shortlist and measured fixed expansion strategies. Two GPT-6.2 Sol specialists built the workbench and the offline Future AGI verification separately.
+- The whole study ran on the local CPU. No GPU or external training service was required. Source inputs, cached route features, review index, credentials and trace receipt stay outside Git.
+
 ### Proposed next work packages
 
 | Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
@@ -598,7 +610,8 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | 1 · complete | Integrate real replay, learning and transfer | Astra data, Sol renderer, Sol telemetry | Reproducible extract and browser walkthrough |
 | 2 · complete locally | Merge full-data learning, evidence and replay | Astra source audit, Sol local SDK, Sol interface | Four independently rescored policies, one corrected regression and an explicit cloud boundary |
 | 3 · complete locally | Pairwise skills, approval and selective revocation | Astra failure analysis, Sol Dream UI, Sol independent audit | Frozen skills, complete row restoration, observed gains and regressions, blind review and receipt |
-| 4 · expert learning | Define interview, consent and policy revision | Astra question selection, Sol review workflow, Luna evidence mapping | A real operator can correct an explanation or reject it. No fictional testimony. |
+| 4 · complete locally | Adaptive expansion, risk-based questions and a verified cloud boundary | Astra omission analysis, Sol interface, Sol independent verifier | Frozen replay, full local worklist, risk checks and one accepted aggregate export |
+| Future · expert learning | Define interview, consent and policy revision | Astra question selection, Sol review workflow, Luna evidence mapping | A real operator can correct an explanation or reject it. No fictional testimony. |
 | 5 · transfer | Set recipient and ablation protocol | Separate Astra examiner, Sol agent adapter, Terra end-to-end test | Same tool budgets, reversible skill removal, isolated evaluation and reported failures |
 | 6 · release | Final review, integration and pitch | Terra presentation QA, Luna attribution check, Sol reproducibility | User approves external submission, demo rights, visibility and final artifacts. |
 
@@ -638,8 +651,14 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 | `4b4cdad` | Evaluate three branches, verify full restoration and implement revision-checked successors |
 | `4273944` | Link atlas patterns to live skill controls and replays |
 | `433368a` | Add the six blind comparisons and consent step for each skill |
+| `f0c559b` | Reconstruct all omitted stops, measure fixed search budgets and record the protocol |
+| `f3a89c8` | Freeze the five training-only models, thresholds and verifier |
+| `c0d66f6` | Save the full search study and verified offline score |
+| `7646f3c` | Restrict wave-four hosted export to 12 validated counts and no route events |
+| `76cc188` | Integrate the workbench, label-free review queue, separate reveal and portable scoring |
+| `0b541b0` | Compare predicted and observed error frequencies by band |
 
-Run `git log -10 --oneline` for the current head. Wave three is a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
+Run `git log -10 --oneline` for the current head. Wave four remains a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
 
 ### Reproduce from a checkout
 
@@ -651,7 +670,15 @@ python -B server.py --port 8731
 
 Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python application and checks need no additional packages. For frontend checks, run `npm ci --ignore-scripts` and then `node tests/browser.mjs` from the same folder in a second terminal with a supported local Chrome, Chromium or Edge executable. Set `CHROME_PATH` if needed. For a source audit use the steps in DATA.md. The direct download is optional.
 
-### Wave three · Current acceptance
+### Wave four · Current acceptance
+
+[Adaptive search](http://127.0.0.1:8731/#search) · [Full methods](heirloom/SEARCH.md) · [Offline receipt](heirloom/data/search_receipt.json)
+
+The five-model policy `295d51ca29c7d0ce` expanded 52,233 searches, bringing 8,213 of 9,895 missing answers into consideration at a cost of 4,042,996 additional candidate rows. Fixed expansion by up to 12 everywhere added 4,521,243 rows for 5,414 newly available answers. Adaptive proposals matched 345,080 of 430,179 recorded choices (80.22%). There were 336 gains and 189 losses. The 5% target flagged 21,898 proposals including 15,894 errors. The remaining 408,281 proposals matched 83.05% of the time. These are historical comparisons, including a shadow proposal on every deferred case.
+
+Verified 78 Python tests plus `node tests/browser.mjs`, `node tests/dream.mjs` and `node tests/search.mjs` on 1440×900, 1280×720 and 390×844. The receipt records 860,358 local Future AGI Equals comparisons. The official receiver accepted exactly one separately authorized hosted trace with aggregate counts only. The report-matched receiver acknowledgement is visible locally under **Compare wider lists and inspect the evaluation**. No dashboard rendering, sponsor credits or human outcomes have been established.
+
+### Wave three · Historical acceptance
 
 [Open Dream](http://127.0.0.1:8731/#dream) · [Full protocol](heirloom/DREAM.md) · [Future AGI proof](heirloom/data/dream_receipt.json)
 
@@ -699,8 +726,8 @@ Holdout agreement is 65.8% nearest, 73.3% fixed same-zone preference and 73.4% i
 
 ### Priority and schedule
 
-1. **P0** — Keep the local demonstration reproducible without credentials. Hosted Future AGI tracing is deferred until Aditya has access and authorizes a specific export. Check that only aggregate counts would leave the machine. Verify receipt in Observe before claiming any hosted integration. Confirm competition dates and data-use rights before release.
-2. **P1** — Address shortlist exclusions, especially the 2,011 first stops missing at station departure. Define a fresh test source before tuning. Keep the full atlas and paired replay for regression.
+1. **P0** — Preserve local reproducibility and confirm competition dates and data-use rights before release. The one-trace authorization is spent. Do not transmit a second trace or any raw records.
+2. **P1** — Study why the best outside proposal remains difficult to choose among newly visible options. Preserve all existing results and define an independent test source before tuning.
 3. **P1** — Add human input only from a genuine consenting operator. Ask one high-information question tied to a recorded disagreement. Preserve “I don't know”. Measure whether the approved lesson improves the successor. Any user-authored edits must stay distinct from Amazon's observations.
 4. **P2** — Extend selective revocation to dependent lessons and add source-linked world editing and a second authorized organization. Revisit digital or airport operations only if there is real evidence and enough time. The earlier airport brainstorm involved deciding whether to hold a departure for connecting passengers. Its hypothetical numbers are excluded from the product.
 
@@ -718,12 +745,13 @@ Proposed pacing, subject to organizer updates — use 28–30 December for evide
 6. Aditya chose Amazon and real organizational records only. That decision overrides all earlier ideas about making a fictional demonstration the centerpiece. Do not mix synthetic rows, invented motives or simulated receipts into reported data.
 7. Aditya requested the full Amazon release, richer learning and real Future AGI integration. We used all matched records and ran the official local evaluator on every prediction. He will obtain the cloud keys later. Continue local work without them. Do not request keys in chat, transmit records or initiate a hosted trace.
 8. Aditya authorized wave three to discover patterns in the original 101,964 failures and build inheritance and revocation. The atlas, local learner, verified replay, reversible controls and review exercise are complete. Continue keeping the repo private and pushing only tested checkpoints.
+9. Aditya requested adaptive expansion for previously missing stops and expert handoff when uncertain. GPU and Kaggle were options. Local computation was sufficient. He configured keys privately and authorized one aggregate Future AGI trace. The endpoint accepted it. This supersedes earlier key deferral. No further hosted export is authorized.
 
 ### Still open
 
 - Confirm the submission track, teammate allocation, consent for any expert interviews and the final public name.
 - Resolve permission for any use beyond noncommercial research and confirm how a competition presentation will be handled.
-- Verify hosted access and credits when available. Show the local SDK evidence on stage only within authorized data-use terms. Keep any hosted claim separate.
+- Hosted acceptance was verified. Dashboard visibility and credits remain unconfirmed. Show the local SDK evidence on stage only within authorized data-use terms. Keep any hosted claim separate.
 - Decide the operational target with a domain expert. The current agreement metric cannot establish commercial value.
 - Select a fresh test source and an examiner independent of the model author. Keep both the original sample and the full evaluation available for regression and transparency.
 

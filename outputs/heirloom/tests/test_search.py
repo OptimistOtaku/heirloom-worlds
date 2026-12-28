@@ -57,6 +57,14 @@ class SearchTests(TestCase):
         self.assertFalse(data["full_queue"])
         self.assertEqual(data["cases"],self.result["cases"])
 
+    def test_no_automatic_claim_of_hosted_acceptance(self):
+        with patch.object(search,"ACCEPTANCE",search.DATA/"absent"):
+            self.assertIsNone(self.lab.accepted_trace())
+        with patch.object(search,"ACCEPTANCE",search.DATA/"search_receipt.json"):
+            self.assertIsNone(self.lab.accepted_trace())
+        if search.ACCEPTANCE.exists():
+            self.assertRegex(self.lab.accepted_trace(),r"^[0-9a-f]{32}$")
+
     def test_question_order_never_uses_outcome(self):
         if not search.QUEUE.exists():
             self.skipTest("Optional review index unavailable")

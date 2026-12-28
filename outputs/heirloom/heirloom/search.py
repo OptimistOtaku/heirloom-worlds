@@ -6,6 +6,7 @@ import hashlib
 import json
 from math import exp, isclose
 import sqlite3
+import re
 import struct
 import zlib
 
@@ -15,6 +16,7 @@ from .world import DATA, load
 
 QUEUE = DATA.parents[2]/"work"/"amazon-full"/"review.sqlite"
 PAGE = 10
+ACCEPTANCE = DATA.parents[2]/"work"/"future-agi"/"search-accepted.json"
 
 
 def require(value):
@@ -126,6 +128,17 @@ class Study:
             db.close()
             raise
 
+    def accepted_trace(self):
+        try:
+            record = json.loads(ACCEPTANCE.read_bytes())
+            if (record["sent"] is True and record["branch"]=="adaptive_search"
+                    and record["report_sha256"]==self.receipt["search_sha256"]
+                    and re.fullmatch("[0-9a-f]{32}",record["trace_id"])):
+                return record["trace_id"]
+        except (OSError,ValueError,TypeError,KeyError):
+            pass
+        return None
+
     def results(self):
         ready = False
         if QUEUE.is_file():
@@ -135,7 +148,7 @@ class Study:
                                 (b["threshold"],)).fetchone()[0]==b["asked"] for b in self.budgets.values())
             except (sqlite3.Error,ValueError):
                 pass
-        return {**self.report,"receipt":self.receipt,"full_queue":ready,
+        return {**self.report,"receipt":self.receipt,"full_queue":ready,"accepted_trace":self.accepted_trace(),
                 "omissions":{"all":self.omissions["all"]},
                 "cases":[public(c) for c in self.cases.values()]}
 

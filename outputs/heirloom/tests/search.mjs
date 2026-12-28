@@ -42,7 +42,7 @@ try{
     assert.equal(await page.locator('.search-calibration [role=listitem]').count(),10)
     await shot('reliability')
     await click('budget-0')
-    assert.equal(await page.locator('.search-focus').count(),0)
+    assert.equal(await page.locator('.search-side .search-focus').count(),0)
     assert.doesNotMatch(await page.locator('.search-list').innerText(),/Ask/)
     await click('budget-5')
     if(payload.full_queue){
@@ -72,6 +72,9 @@ try{
     assert.match(await page.locator('.search-reveal').innerText(),/deferred/i)
     await page.locator('#search-work > details summary').click()
     assert.equal(await page.locator('#search-work tbody tr').count(),5)
+    if(payload.accepted_trace){
+      assert.equal(await page.locator('#search-work details code').innerText(),payload.accepted_trace)
+    }
     await shot('comparison')
     await page.locator('[data-dream="atlas"]').click()
     await page.locator('[data-dream="search"]').click()

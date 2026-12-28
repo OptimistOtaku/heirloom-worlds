@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+import re
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT))
@@ -25,6 +26,17 @@ def trace():
     return dict(branch="adaptive_search",metrics=counts,events=[])
 
 
+def save_acceptance(result):
+    """Retain the actual HTTP acknowledgement locally, separately from project data."""
+    if result.get("sent") is not True or not re.fullmatch("[0-9a-f]{32}",result.get("trace_id","")):
+        raise ValueError("Missing accepted trace ID")
+    folder = PROJECT.parents[1]/"work"/"future-agi"
+    folder.mkdir(exist_ok=True,parents=True)
+    receipt = dict(trace_id=result["trace_id"],branch="adaptive_search",sent=True,
+                   report_sha256=sha256((PROJECT/"data/search.json").read_bytes()).hexdigest())
+    (folder/"search-accepted.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf8")
+
+
 if __name__=="__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--send-once",action="store_true",help="Explicitly publish one aggregate trace")
@@ -35,4 +47,9 @@ if __name__=="__main__":
     else:
         result = observe.publish(item)
         print(json.dumps(result))
+        if result["sent"]:
+            try:
+                save_acceptance(result)
+            except (OSError,ValueError):
+                print("Accepted, but could not save the local receipt. Do not resend.",file=sys.stderr)
         sys.exit(0 if result["sent"] else 1)

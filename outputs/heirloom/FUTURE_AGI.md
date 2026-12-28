@@ -1,6 +1,6 @@
 # Share an offline Amazon route evaluation with Future AGI Observe
 
-The working [Agent Learning Kit evaluation](FI_LOCAL.md) runs offline without keys. Aditya deferred hosted tracing. No cloud results have been collected. To enable the optional cloud exporter later, use the [Future AGI key dashboard](https://app.futureagi.com/dashboard/keys) and set these process environment variables or literal assignments in the Git-ignored `outputs/heirloom/.env`. Environment variables take precedence. Refresh the app after changing the file.
+The working [Agent Learning Kit evaluation](FI_LOCAL.md) runs offline without keys. The official OTLP receiver accepted one authorized wave-four aggregate trace. No dashboard view or credits were verified. To enable the optional cloud exporter, use the [Future AGI key dashboard](https://app.futureagi.com/dashboard/keys) and set these process environment variables or literal assignments in the Git-ignored `outputs/heirloom/.env`. Environment variables take precedence. Refresh the app after changing the file.
 
 | Variable | Value |
 | --- | --- |
@@ -11,8 +11,14 @@ The working [Agent Learning Kit evaluation](FI_LOCAL.md) runs offline without ke
 
 Use printable ASCII values without spaces. Keep credentials on the local server. Never send them through chat or add the file to Git. Choose the run to share and explicitly request its export. Each request sends one trace with a fresh random ID. Open the named project in Observe and look for `heirloom.route_evaluation`. Future AGI can create the project on first use. To disable sharing, set `HEIRLOOM_FUTURE_AGI=0` and refresh. [Future AGI setup and project routing](https://docs.futureagi.com/docs/integrations/opentelemetry)
 
-The span records the branch, decision and match counts, tree count and maximum shortlist size. The 24 batch events contain only decision and match counts, aggregating at most 128 routes per event. Route and sequence identifiers, addresses, coordinates and source records stay local. A match measures agreement with the recorded sequence. These offline metrics cannot establish delivery success. Span timestamps measure export preparation.
+The earlier ranking export records the branch, decision and match counts, tree count and maximum shortlist size. The 24 batch events contain only decision and match counts, aggregating at most 128 routes per event. Route and sequence identifiers, addresses, coordinates and source records stay local. A match measures agreement with the recorded sequence. These offline metrics cannot establish delivery success. Span timestamps measure export preparation.
 
 The Python standard library sends OTLP JSON over HTTPS to `https://api.futureagi.com/tracer/v1/traces`. The client refuses redirects and makes one attempt. If delivery is uncertain, check Observe before sending again to avoid duplicates. [OTLP JSON encoding](https://opentelemetry.io/docs/specs/otlp/#json-protobuf-encoding)
 
-Run `python -B -m unittest discover -s tests -p test_observe.py -v` from the app directory for offline checks. Tests use a mock HTTPS client and synthetic credentials. Live ingestion remains unverified.
+Run `python -B -m unittest discover -s tests -p test_observe.py -v` from the app directory for offline checks. Tests use a mock HTTPS client and synthetic credentials. The tests never contact Future AGI.
+
+## Adaptive search
+
+Run `python -B tools/share_search.py` to preview the allowlisted counts locally. The command checks the [offline receipt](data/search_receipt.json) against the report digest first. Its `--send-once` switch makes one real request and requires explicit authorization. The earlier one-time authorization has been used. Do not repeat the export without new permission.
+
+The `adaptive_search` branch of `heirloom.route_evaluation` includes the total decisions, original and new matches, expansions, omissions, recovered candidates, correctly chosen outsiders, review requests, flagged mismatches, automatic matches, gains and losses. It sends zero route events. Credentials travel only in authentication headers. No stop IDs, route IDs, user votes, model weights or source files enter the payload. The local receipt is kept under the ignored `work/future-agi` directory. Under **Adaptive search → Compare wider lists and inspect the evaluation**, the app displays the stored trace ID only when the branch and report digest match. The offline scoring receipt alone never implies hosted acceptance. Keep trace IDs and request receipts local.

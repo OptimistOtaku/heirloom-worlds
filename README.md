@@ -8,7 +8,7 @@ This noncommercial research prototype uses all 9,164 matching routes in the eigh
 
 ## Start here
 
-Python 3.11 or later is sufficient. The local app includes its data, fonts, icons and browser code. No API keys, database, npm installation or cloud services are required to run it.
+Python 3.11 or later is sufficient. The local app includes all models, reports, interactive examples, fonts, icons and browser code. The full ranked review queue uses an optional local index. No API keys, database, npm installation or cloud services are required to run it.
 
 ```sh
 cd outputs/heirloom
@@ -31,6 +31,16 @@ Open [Dream](http://127.0.0.1:8731/#dream) from the navigation rail. [Study prot
 2. **Blind review** asks you to compare two possible orders in six real training decisions. Choose a stop or defer. Your votes stay in this tab. They can suggest a skill for review. Approval is separate.
 3. **Skill transfer** starts a fresh planner with the wave-two ranking model. Inherit the two add-ons individually or together. Switch between gains and losses, then revoke either one. Watch the original choice return. Each update runs the portable interpreter on 32 examples and recombines the saved results across every evaluation decision.
 
+## Adaptive search and expert review
+
+Open [Adaptive search](http://127.0.0.1:8731/#search) inside Dream. This study starts with both wave-three skills active. When omission risk is high it ranks every remaining stop outside the original shortlist, compares the strongest challenger with the incumbent and decides whether to ask a person. The review target can be adjusted without changing the proposals.
+
+The policy widened 52,233 of 430,179 searches. Of the **9,895** previously missing answers, **8,213** were brought into consideration and **336** were chosen correctly. It also displaced 189 correct choices for a net gain of 147. At a 5% target, 15,894 of 21,898 flagged proposals disagreed with recorded history. No human success is assumed.
+
+Use **All flagged** to browse by risk on the configured machine. An ordinary checkout includes 28 examples. A decision or deferral reveals the recorded stop. Votes stay in browser memory and never enter the study. Open the risk comparison to see the observed mismatch frequency for each band. Under **Compare wider lists and inspect the evaluation**, a local acknowledgement appears for a matching accepted Future AGI export. A fresh clone shows only offline evidence.
+
+[Methods, workload table and full index setup](outputs/heirloom/SEARCH.md) · [Search policy](outputs/heirloom/data/search_skill.json) · [Verified Future AGI comparison](outputs/heirloom/data/search_receipt.json)
+
 ## Results on Amazon's evaluation files
 
 | Policy | Exact matches | Agreement on 430,179 decisions |
@@ -43,6 +53,7 @@ Open [Dream](http://127.0.0.1:8731/#dream) from the navigation rail. [Study prot
 | Wave three · boundary skill only | 330,697 | 76.87% |
 | **Wave three · both skills** | **344,933** | **80.18%** |
 | After revoking both | 328,215 | 76.30% |
+| Wave four · adaptive proposals with both skills | 345,080 | 80.22% |
 
 The two new skills use only training examples to learn when the second-ranked stop should go first. They corrected 28,251 misses while introducing 11,533 new ones. The net gain was 16,718 matches. All 430,179 original predictions were reproduced after revocation. An independent [offline receipt](outputs/heirloom/data/dream_receipt.json) covers 1,290,537 Future AGI Equals comparisons. Revocation applies to the local recipient. An exported packet stays with whoever downloaded it.
 
@@ -52,7 +63,7 @@ The wave-two policy matched 15,064 more choices than wave one. The actual stop r
 
 Across 20,354 cases in which the two models chose **different stops within the current zone**, the learned model alone matched 13,369. The original alone matched 3,420. Both missed 3,565. This is a diagnostic subset of decisions across 2,950 routes. [Reproducible comparison](outputs/heirloom/data/zone_check.json)
 
-Future AGI Agent Learning Kit 0.3.8 rescored all four predictions on every evaluation row offline. [Evaluation receipt](outputs/heirloom/data/fi_receipt.json) · [SDK instructions](outputs/heirloom/FI_LOCAL.md) · [Optional cloud tracing](outputs/heirloom/FUTURE_AGI.md). No hosted trace is claimed.
+Future AGI Agent Learning Kit 0.3.8 rescored all four predictions on every evaluation row offline. [Evaluation receipt](outputs/heirloom/data/fi_receipt.json) · [SDK instructions](outputs/heirloom/FI_LOCAL.md) · [Optional cloud tracing](outputs/heirloom/FUTURE_AGI.md). Future AGI accepted one authorized aggregate wave-four trace. The metrics in this table were computed locally.
 
 ### Scope
 
@@ -74,9 +85,10 @@ python -B -m unittest discover -s tests -v
 npm ci --ignore-scripts
 node tests/browser.mjs
 node tests/dream.mjs
+node tests/search.mjs
 ```
 
-The test covers replay, model explanations, approval, held-out comparisons and trace inspection at three viewport sizes. `node assets.mjs` regenerates only the offline font and icon subset. The accompanying license files live in `web/assets`.
+These tests cover replay, explanations, approval, held-out comparisons, trace inspection, search budgets, review and revocation at three viewport sizes. `node assets.mjs` regenerates only the offline font and icon subset. The accompanying license files live in `web/assets`.
 
 ## Code map
 
@@ -85,5 +97,5 @@ The test covers replay, model explanations, approval, held-out comparisons and t
 - [Training](outputs/heirloom/tools/fit_full.py) fits one gradient-boosted classifier. [Evaluation](outputs/heirloom/tools/score_full.py) ranks candidates with the frozen model.
 - [Transfer](outputs/heirloom/heirloom/skill.py) reproduces numeric tree traversal with only Python. [World](outputs/heirloom/heirloom/world.py) validates model and audit integrity.
 - [Server](outputs/heirloom/server.py) serves the [interactive workspace](outputs/heirloom/web/app.js) and [schematic city](outputs/heirloom/web/diorama.js). Approval is a local interaction.
-- [Future AGI](outputs/heirloom/heirloom/fi_local.py) independently checks the predictions. [Observe](outputs/heirloom/heirloom/observe.py) is an optional, count-only cloud exporter. Only mock transport has been tested.
+- [Future AGI](outputs/heirloom/heirloom/fi_local.py) independently checks the predictions. [Observe](outputs/heirloom/heirloom/observe.py) is an optional, count-only cloud exporter. The adaptive exporter also has a verified one-trace acceptance. Sharing requires a separate explicit action.
 - The [original sample](outputs/heirloom/heirloom/amazon.py) is preserved for regression. All 13 of its routes occur in the full training split.
