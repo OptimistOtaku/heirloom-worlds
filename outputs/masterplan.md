@@ -4,7 +4,7 @@
 *Master plan for the founding team, collaborators and future coding sessions*
 Implementation snapshot · 29 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
 
-> **Wave six is running locally. [Adversarial Dream Engine](heirloom/ADVERSARIAL.md) finds conflicting outcomes, checks inherited rules against route uncertainty and runs a judge-owned handover exam.** [Event recommendation](heirloom/TRACKS.md) · Problem 01 and Track 05. Wave four remains the reference. Use only real Amazon records. Check [implementation](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions) first. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
+> **Wave seven is running locally. [Agent trials](http://127.0.0.1:8731/#trials) shows the seven recorded runs, failure reasons and shortcut comparisons.** Read [the current exam](heirloom/TRIALS.md) and [Problem 01 plus Track 05 recommendation](heirloom/TRACKS.md). Wave four remains the reference for the planner. Use only real Amazon records. Check [implementation](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions) first. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
 
 **The question that matters**
 Can a fresh successor recognize when an unwritten exception matters, obtain the missing information and handle a case the original expert never demonstrated?
@@ -28,7 +28,7 @@ This is the portable source of project context. A teammate should be able to use
 | Working identity | **Heirloom Worlds** is the current name. The **Succession Test** is the flagship experience. **InheritanceBench** is a proposed research benchmark. Neither name has been cleared for publication. |
 | Confirmed first scope | Amazon Last Mile Routing Research Challenge data only. Measure how closely a fresh successor can reproduce a recorded next-stop choice on different routes. Recommend Real business problems and Best RL environment. No entry has been submitted. |
 | Engineering direction | GPT-6.3 Astra leads and owns hard architectural decisions, integration and acceptance. Use the approved models in [section 15](#15-engineering-delegation). **Exclude GPT-6.2 Astra from every role, including fallback and review.** |
-| Evidence today | The frozen corrections gained 124 internal validation matches and lost 86 on inspected regression routes. The new guard refused them and preserved all 430,179 original decisions. It also declined a rule that individually gained 33. Agent Learning Kit ran 288 offline episodes. No driver motives, live expert study or business impact are claimed. |
+| Evidence today | One of three live entrants passed the revised exam. Two of four decision-only entrants passed. A separate controlled stress test rejected all 17 shortcut policies across 32 draws. The local SDK rechecked 6,644 verdicts. The underlying protected recipient retained the Wave 4 baseline. These are internal tests on previously inspected routes. |
 | Next authorized action | Continue the local build and push tested checkpoints to private GitHub. Aditya configured local keys. His authorization for one aggregate trace was used. Do not send another without his express direction. See [section 16](#16-delivery-plan). |
 
 ### Read by responsibility
@@ -617,6 +617,12 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 - A GPT-6.3 Astra specialist mined counterexamples and separated overlapping rule effects. Two GPT-6.2 Sol specialists implemented the local Agent Learning Kit audit and the Arena interface respectively. The lead integrated the controls with Teach, verified the receipts, added paired cases and checked the complete browser path.
 - Preserve the distinction between the training-only screen, the retrospective diagnosis and the agent practice world. An agent solving a practice round has seen probe results. Its choice never modifies the frozen refusal rule.
 
+### What actually happened in wave seven
+
+- The lead froze the test conditions, built the stricter sampler, independent client processes and model adapters, ran local models, integrated the verifier with Future AGI, checked the UI and owned checkpoints. An Astra reviewer quantified weak strategies. Separate Sol engineers built the transition verifier and results interface.
+- Three fresh sessions served as blinded participants, separate from the implementation roles. An Astra participant played through the live terminal. Sol and Terra took the decision-only test. Llama 3.2 1B and Qwen3 VL 2B Instruct were external test subjects only. Ollama ran on a private loopback port with cloud access disabled. The dedicated service was shut down after testing.
+- Keep the recorded failing actions, the previous exam and the less strict six-round results. Future experiments should use unseen private draws and independently supplied agents. Avoid grade changes based on model name.
+
 ### Proposed next work packages
 
 | Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
@@ -627,6 +633,7 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | 4 · complete locally | Adaptive expansion, risk-based questions and a verified cloud boundary | Astra omission analysis, Sol interface, Sol independent verifier | Frozen replay, full local worklist, risk checks and one accepted aggregate export |
 | 5 · complete locally | Learn scoped corrections and test clean recipients | Astra examiner, Sol recipient, Sol teaching UI | Training-only gate, reversible transfer, documented negative transfer and portable rechecks |
 | 6 · complete locally | Refusal, adversarial examination and track decision | Astra failure study, Sol Agent Learning Kit, Sol practice interface | Frozen margin, reproducible diagnostic report, working pipe protocol, paired contrasts and correct control verdicts |
+| 7 · complete locally | Independent agent trials and stronger Track 05 scoring | Astra protocol review, Sol offline verifier and Sol results view | Same draw for all entrants, every shortcut rejected on 32 exams, offline replay and three-width UI checks |
 | Future · expert study | Define operator protocol, consent and independent examination | Astra question selection, Sol interview workflow, Luna evidence mapping | Obtain permission and genuine operator participation. No fictional testimony. |
 | Future · release | Final review, integration and pitch | Terra presentation QA, Luna attribution check, Sol reproducibility | User approves external submission, demo rights, visibility and final artifacts. |
 
@@ -688,8 +695,15 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 | `90e8471` | Filter lessons before a fresh replay and implement versioned local sessions |
 | `e5a7d95` | Connect Arena, counterexamples, protected review and control comparisons |
 | `7c1fbbe` | Add a judge-owned paired exam and test four shortcuts |
+| `d098ff7` | Preserve the Wave six evidence, track rationale and judge instructions |
+| `7e29367` | Quantify original false passes and freeze Wave seven conditions |
+| `ac3b23e` | Independently validate observations, attribution and reward |
+| `ac43b96` | Require 12 handover decisions and withhold derived scores |
+| `224229b` | Record original live and decision-only actions with the clients |
+| `25cfbde` | Bind the 6,644-verdict SDK receipt to source files and actions |
+| `612ed06` | Display independent runs, failure reasons and control results in Arena |
 
-Run `git log -10 --oneline` for the current head. Wave six remains a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
+Run `git log -10 --oneline` for the current head. Wave seven remains a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
 
 ### Reproduce from a checkout
 
@@ -701,7 +715,17 @@ python -B server.py --port 8731
 
 Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python application and checks need no additional packages. For frontend checks, run `npm ci --ignore-scripts` and then `node tests/browser.mjs` from the same folder in a second terminal with a supported local Chrome, Chromium or Edge executable. Set `CHROME_PATH` if needed. For a source audit use the steps in DATA.md. The direct download is optional.
 
-### Wave six · Current acceptance
+### Wave seven · Current acceptance
+
+[Open Agent trials](http://127.0.0.1:8731/#trials) · [Method and external protocol](heirloom/TRIALS.md) · [Actions](heirloom/data/trial_actions.json) · [SDK receipt](heirloom/data/trial_receipt.json)
+
+The earlier six-round test let two policies that ignore tie rules pass all 32 exams. The revised test uses 29 disjoint groups of 32 historical Amazon routes per draw, including purposeful cases where overlapping skills tie. Each offer requires a probe. Every group must remain nonnegative and the choice must maximize agreement under the published tie rules. All 12 rounds must pass. The scripted reference passed 32/32 draws and the other 17 controls each passed zero. A separate fresh pipe check also rejected silence, forged rewards and both tie shortcuts.
+
+On one common draw, live Astra completed 72 actions and scored 12/12. The two smaller local entrants ended all rounds with protocol errors. When a client collected the probes, Sol and Terra each scored 12/12, Llama 5/12 and Qwen 2/12. The two modes test different capabilities. Inference was independent of the offline Agent Learning Kit replay. Never imply organizer certification or an independent evaluation of unseen route data.
+
+From the app directory run `python -I -S -B tools/track05.py --agent competent` for a fresh exam, or omit the agent to accept external JSON Lines. With the local SDK installed run `python -I -S -B tools/certify.py --sdk ../../work/fi-local --check`. All 152 Python tests passed with training dependencies. The five Playwright suites passed at 1440×900, 1280×720 and 390×844. No new hosted trace was sent.
+
+### Wave six · Historical acceptance
 
 [Open Arena](http://127.0.0.1:8731/#arena) · [Protocol and results](heirloom/ADVERSARIAL.md) · [Agent Learning Kit receipt](heirloom/data/arena_receipt.json) · [Track analysis](heirloom/TRACKS.md)
 
@@ -803,6 +827,7 @@ Proposed pacing, subject to organizer updates — use 28–30 December for evide
 9. Aditya requested adaptive expansion for previously missing stops and expert handoff when uncertain. GPU and Kaggle were options. Local computation was sufficient. He configured keys privately and authorized one aggregate Future AGI trace. The endpoint accepted it. This supersedes earlier key deferral. No further hosted export is authorized.
 10. Aditya requested Wave 5 to close the learning loop. The teaching, testing, inheritance and revocation path is implemented. Keep the frozen results and the stronger Wave 4 reference. User input is opt-in, and no real expert interview or new cloud authorization has occurred.
 11. Aditya requested Wave 6 to discover counterexamples, learn refusal and assess the released tracks. The implementation and private checkpoints are complete. Recommend Problem 01 and Track 05. Track selection, public visibility and actual submission remain with Aditya.
+12. Aditya requested Wave 7 to test external AI agents and find scoring shortcuts. Keep the private checkpoints and validation evidence. The separate retrospective build archive, pitch, video, promos and slides were deferred. The next useful Track 05 test is an unfamiliar agent connecting through the organizer's interface when available.
 
 ### Still open
 

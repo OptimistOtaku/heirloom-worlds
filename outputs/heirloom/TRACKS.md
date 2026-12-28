@@ -38,7 +38,7 @@ The [published prize pool](https://spaces.geekroom.co.in/hackathons/future-agi-h
 1. **0–20 seconds** — Open [Counterexamples](http://127.0.0.1:8731/#arena) in Arena. Ask whether a rule that gained 64 validation matches should transfer. Show the two DLA8 decisions. All 52 cues agree and the switch has opposite effects.
 2. **20–45 seconds** — In [Teach](http://127.0.0.1:8731/#lessons), use example 1 and the recorded choice. Run protected. Show the threshold, the fresh recipient and zero changed actions. Return to the combined result. Refusing all three avoided a net loss of 86 but also sacrificed 1,138 possible fixes.
 3. **45–85 seconds** — Open Arena, hard, seed 1. Probe all seven combinations. Skill 2 alone gains 14 while losing two in one cohort. Skills 3 and 2 together gain 22 with no cohort loss. Lock the decision and run the three controls. Now invite the judge to choose another seed. Seed 0 is a reproducible refusal example.
-4. **85–120 seconds** — Open the 288-episode Agent Learning Kit receipt. Give the judge the [paired exam](tools/examine_arena.py). Two rounds with the same visible offer require opposite decisions. An agent that memorized the seed or always said no cannot solve both with the same action. End with the operational question, “Which change would you sign off on, and who would it hurt?”
+4. **85–120 seconds** — Open [Agent trials](http://127.0.0.1:8731/#trials). Show a tie shortcut that passed every old exam and failed every revised one. Expand a real live run. Explain the difference between choosing actions and receiving prepared evidence. Give the judge a fresh [12-round exam](tools/track05.py) and the [verification instructions](TRIALS.md). End with the operational question, “Which change would you sign off on, and who would it hurt?”
 
 ## Questions to expect
 
@@ -50,7 +50,8 @@ The [published prize pool](https://spaces.geekroom.co.in/hackathons/future-agi-h
 
 ## Before entering
 
-- [ ] Confirm the interface for external agents and rehearse an organizer-style run on an unfamiliar draw. Keep fixed demonstration seeds separate from scored tests.
+- [x] Rehearse a local independent run on an unfamiliar draw and preserve failed runs.
+- [ ] Confirm the organizer's external agent interface. Keep fixed demonstration seeds separate from scored tests.
 - [ ] Verify public redistribution and competition presentation permissions for data, derived artifacts and assets. Prepare a clean runnable public repository only after owner authorization. Preserve the current private history. Review the complete release for sensitive material.
 - [ ] Disclose pre-15 December work and any reuse from Nightshift after confirming it with the team. This repository's first commit is dated 28 December 2026. Git history alone cannot establish all pre-existing work.
 - [ ] Check the [dashboard](https://spaces.geekroom.co.in/dashboard/future-agi-hacks) for the final problem, track, submission fields and deadline. The public FAQ currently gives **7 January 2027, 11:59 PM IST**. A video cannot replace runnable code. No submission has been made.

@@ -15,6 +15,10 @@ python -I -S -B tools/evaluate_local.py --sdk ../../work/fi-local --sample
 
 This installation targets the Equals import path only. The kit's metrics module imports text similarity packages and LiteLLM even for a string comparison. The complete kit requires rouge-score 0.1.2 or later, which lacked a compatible binary on the tested Windows setup. The local run uses the 0.0.4 wheel for its import only. Other evaluators can require additional dependencies. The SDK path goes on the import path after its `imports` subdirectory. The `-I -S` flags exclude the user's Python packages. If you already installed the full kit into a dedicated virtual environment, use its interpreter with `-B` and omit `--sdk`, `-I` and `-S`.
 
+## Wave seven · External agent replay
+
+Run `python -I -S -B tools/certify.py --sdk ../../work/fi-local --check` after installation. This replays the saved choices and runs the control policies locally. The SDK handles reset and step and checks each verdict. A separate verifier reconstructs the scores from group counts. The [trial record](TRIALS.md) explains the 6,644 comparisons, failure categories and fresh agent interface. No model service or API key is needed to verify the recorded run.
+
 ## Wave six · Agent Learning Kit environment
 
 After installing the local SDK above, run this from the app directory.

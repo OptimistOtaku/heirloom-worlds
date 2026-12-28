@@ -19,16 +19,18 @@ Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local serv
 
 ## Decide what to inherit
 
+**For Track 05, start with [Agent trials](http://127.0.0.1:8731/#trials).** Open each run to inspect the decisions. One of three live entrants completed all 12 rounds. Two other models passed a separate decision-only test with the mandatory probes supplied. See the [exam and limits](outputs/heirloom/TRIALS.md), [recorded actions](outputs/heirloom/data/trial_actions.json) and [6,644 offline verdict checks](outputs/heirloom/data/trial_receipt.json).
+
 Open [Dream → Arena](http://127.0.0.1:8731/#arena). You are reviewing a planner change. Can you improve agreement without making any route group worse?
 
 1. Choose **Counterexamples**. Two real decisions match on every recorded cue the correction can see. The same rule fixes one and breaks the other. Expand **Where the losses came from** for the overlap analysis.
 2. Select **Play round → Hard**, enter seed **1** and start. Probe every bundle. Compare the highest total with the effect in each group. Lock a choice, then **Run agents**. Try seed **0** for a case where refusing is right.
 3. Open **Offline checks**. Future AGI Agent Learning Kit ran 288 episodes. The reference policy passed 96/96. The idle and reward-forging controls each passed 0/96. These are practice rounds on historical records.
 
-For a tougher test, run the judge's paired exam from `outputs/heirloom`. Identical openings have different underlying routes. Only six correct decisions earn a pass. Try `--agent refuse` or `--agent greedy` for shortcuts. Omit `--agent` to connect an outside policy over JSON Lines.
+Run the 12-round examiner from `outputs/heirloom`. Only a complete audit with every decision correct passes. Try `--agent refuse` or `--agent greedy` for shortcuts. Omit `--agent` to connect an outside policy over JSON Lines. The earlier six-round exam remains available for comparison.
 
 ```sh
-python -I -S -B tools/examine_arena.py --agent apprentice
+python -I -S -B tools/track05.py --agent competent
 ```
 
 [Evidence and judge protocol](outputs/heirloom/ADVERSARIAL.md) · [Track choice and demo](outputs/heirloom/TRACKS.md) · [Local SDK receipt](outputs/heirloom/data/arena_receipt.json)
