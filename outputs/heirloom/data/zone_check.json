@@ -1,0 +1,12 @@
+{
+  "version": "311241343728003a",
+  "counts": {
+    "decisions": 430179,
+    "same_zone_disagreements": 20354,
+    "skill_only": 13369,
+    "original_only": 3420,
+    "neither": 3565,
+    "routes_with_disagreements": 2950
+  },
+  "predictions_sha256": "d7011050a86a3a33f70c53809c855869603a208cde79a4262d805c123ec58598"
+}

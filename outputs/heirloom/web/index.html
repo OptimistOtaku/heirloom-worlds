@@ -13,7 +13,7 @@
   <div class="brand"><img src="/mark.svg" alt="">Heirloom <em>Worlds</em></div>
   <button id="company" data-act="sources" title="Inspect world sources"></button>
   <div class="spacer"></div>
-  <span class="mode"><i></i>Local simulation</span>
+  <span class="mode"><i></i>Local replay</span>
   <button aria-label="Traces" class="topbtn" data-act="traces"><span data-icon="activity"></span>Traces</button>
   <button aria-label="Sources" class="topbtn" data-act="sources"><span data-icon="database"></span>Sources</button>
   <button class="icon" data-act="help" aria-label="How to use the lab"><span data-icon="circle-help"></span></button>
@@ -42,7 +42,7 @@
       <button data-act="speed" id="speed" title="Change playback speed">8×</button>
     </div>
   </section>
-  <aside id="lab" aria-label="Decision lab"><div class="body">Preparing the dispatch world…</div></aside>
+  <aside id="lab" aria-label="Decision lab"><div class="body" role="status">Loading the route evidence…</div></aside>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <div id="toast" role="status" hidden></div>

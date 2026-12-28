@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from heirloom import observe
-from heirloom.amazon import train, transfer, trace
+from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
@@ -38,8 +38,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path == "/api/skill":
+            return self.reply(packet())
         if path == "/api/world":
-            return self.reply({**train(), "observe": observe.status()})
+            try:
+                return self.reply({**train(), "observe": observe.status()})
+            except (ValueError, OSError):
+                return self.reply({"error": "Check the model, report and local evaluation receipt."}, 503)
         target = (WEB / ("index.html" if path == "/" else path.lstrip("/"))).resolve()
         if not target.is_relative_to(WEB) or not target.is_file() or target.suffix not in TYPES:
             return self.reply({"error": "Not found."}, 404)
@@ -48,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/transfer", "/api/export"):
+        if self.path not in ("/api/transfer", "/api/export", "/api/audit"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -57,6 +62,8 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/api/audit":
+                return self.reply(rerun_audit(data.get("approval")))
             result = transfer(data.get("approval"))
             if self.path == "/api/export":
                 if data.get("confirm") is not True or data.get("branch") not in ("baseline", "inherited"):

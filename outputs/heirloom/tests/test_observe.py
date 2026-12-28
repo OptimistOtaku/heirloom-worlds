@@ -9,6 +9,9 @@ from heirloom import observe
 
 class ObserveTests(unittest.TestCase):
     def setUp(self):
+        config = patch.object(observe, "_local_config", return_value={})
+        config.start()
+        self.addCleanup(config.stop)
         self.settings = {
             "HEIRLOOM_FUTURE_AGI": "1",
             "FI_API_KEY": "fake-api",
