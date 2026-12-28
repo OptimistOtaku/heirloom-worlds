@@ -1,0 +1,2750 @@
+{
+  "base_version": "295d51ca29c7d0ce",
+  "scope": "No expansion, two distinct candidates, absolute Dream pair margin at most 1.0.",
+  "names": [
+    "The pair margin is at most 0.2",
+    "The pair margin is at most 0.5",
+    "The original top two are within 0.5 points",
+    "The original runner-up leads after Dream",
+    "Both stops are in the current zone",
+    "Both stops share a known zone",
+    "Only the alternative is in the current zone",
+    "The current zone is exhausted",
+    "The alternative is in a previously visited zone",
+    "The alternative has more stops left in its zone",
+    "The alternative is quicker to reach",
+    "The alternative adds over 30 seconds",
+    "The alternative is geographically closer",
+    "The alternative is at least 50 m closer",
+    "The alternative continues the previous heading more closely",
+    "The alternative is on the right of the approach",
+    "The proposal is on the right of the approach",
+    "The alternative is clockwise from the proposal",
+    "The stops are less than 40 m apart",
+    "The stops are less than 100 m apart",
+    "The two bearings differ by under 30 degrees",
+    "The two bearings differ by over 90 degrees",
+    "The alternative lies close to the direct line to the proposal",
+    "The proposal lies close to the direct line to the alternative",
+    "The alternative was nearer to the previous stop",
+    "The alternative is nearer to the depot",
+    "The alternative has a closing window",
+    "The proposal has a closing window",
+    "The alternative closes earlier",
+    "The alternative has a tighter estimated deadline",
+    "The alternative has more packages",
+    "The alternative has longer planned service",
+    "The alternative has a quicker return leg",
+    "The alternative has a higher return premium",
+    "Taking the alternative first costs less over two legs",
+    "The alternative has a quicker onward leg",
+    "The alternative has fewer neighbors within 90 seconds",
+    "The alternative has a costlier alternative entry",
+    "The alternative is harder to insert later",
+    "More remaining stops are closer by travel to the alternative",
+    "At most 20 stops remain",
+    "The route is in its first half",
+    "The alternative is the nearest by travel",
+    "The alternative is nearest geographically",
+    "The alternative would continue a small turn",
+    "The proposal would continue a small turn",
+    "The two stops have similar travel estimates within 10 seconds",
+    "The alternative has more nearby stops within 75 m",
+    "The alternative opens the shorter three-stop path",
+    "The alternative is closer to the remaining center",
+    "The alternative is the last stop in its zone",
+    "The proposal is the last stop in its zone"
+  ],
+  "schema": "019f75106efb4949",
+  "splits": [
+    {
+      "role": "teach",
+      "routes": 512,
+      "decisions": 74902
+    },
+    {
+      "role": "discover",
+      "routes": 3584,
+      "decisions": 526039
+    },
+    {
+      "role": "validate",
+      "routes": 2016,
+      "decisions": 297474
+    }
+  ],
+  "discover_sha256": "b8e7ec6469531214d1f6798dc0d5287e086683d8bb63afbae2f08d97e0c895d9",
+  "validate_sha256": "05ce57a950ff412e1656ba49608cf85c85f6db395105870e0e0ecc84bba4f391",
+  "version": "6330b4641ab21b68",
+  "probes": [
+    {
+      "card": 0,
+      "version": "12500861952586f0",
+      "passed": false,
+      "discovery": {
+        "support": 362,
+        "routes": 327,
+        "gains": 160,
+        "losses": 136,
+        "neutral": 66
+      },
+      "validation": {
+        "support": 239,
+        "routes": 216,
+        "gains": 99,
+        "losses": 93,
+        "neutral": 47
+      }
+    },
+    {
+      "card": 2,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 4,
+      "version": "824f6c6ed4e88402",
+      "passed": false,
+      "discovery": {
+        "support": 2271,
+        "routes": 1647,
+        "gains": 813,
+        "losses": 773,
+        "neutral": 685
+      },
+      "validation": {
+        "support": 1286,
+        "routes": 961,
+        "gains": 416,
+        "losses": 472,
+        "neutral": 398
+      }
+    },
+    {
+      "card": 6,
+      "version": "6d856cfbfb8a1599",
+      "passed": false,
+      "discovery": {
+        "support": 3207,
+        "routes": 2028,
+        "gains": 1470,
+        "losses": 1267,
+        "neutral": 470
+      },
+      "validation": {
+        "support": 1815,
+        "routes": 1158,
+        "gains": 739,
+        "losses": 781,
+        "neutral": 295
+      }
+    },
+    {
+      "card": 8,
+      "version": "8726c45de9c9e41b",
+      "passed": false,
+      "discovery": {
+        "support": 1755,
+        "routes": 1372,
+        "gains": 794,
+        "losses": 629,
+        "neutral": 332
+      },
+      "validation": {
+        "support": 1038,
+        "routes": 790,
+        "gains": 429,
+        "losses": 401,
+        "neutral": 208
+      }
+    },
+    {
+      "card": 10,
+      "version": "e6ef9ac66fc4ea58",
+      "passed": false,
+      "discovery": {
+        "support": 398,
+        "routes": 384,
+        "gains": 189,
+        "losses": 134,
+        "neutral": 75
+      },
+      "validation": {
+        "support": 238,
+        "routes": 226,
+        "gains": 92,
+        "losses": 102,
+        "neutral": 44
+      }
+    },
+    {
+      "card": 12,
+      "version": "576840cf609a00bf",
+      "passed": false,
+      "discovery": {
+        "support": 973,
+        "routes": 857,
+        "gains": 446,
+        "losses": 323,
+        "neutral": 204
+      },
+      "validation": {
+        "support": 563,
+        "routes": 491,
+        "gains": 218,
+        "losses": 214,
+        "neutral": 131
+      }
+    },
+    {
+      "card": 14,
+      "version": "a57ba6734591ae60",
+      "passed": true,
+      "discovery": {
+        "support": 2271,
+        "routes": 1634,
+        "gains": 1018,
+        "losses": 838,
+        "neutral": 415
+      },
+      "validation": {
+        "support": 1253,
+        "routes": 903,
+        "gains": 529,
+        "losses": 465,
+        "neutral": 259
+      }
+    },
+    {
+      "card": 16,
+      "version": "5d74b3ea875d8303",
+      "passed": false,
+      "discovery": {
+        "support": 254,
+        "routes": 244,
+        "gains": 111,
+        "losses": 88,
+        "neutral": 55
+      },
+      "validation": {
+        "support": 144,
+        "routes": 134,
+        "gains": 60,
+        "losses": 54,
+        "neutral": 30
+      }
+    },
+    {
+      "card": 18,
+      "version": "2ad241c373e46262",
+      "passed": false,
+      "discovery": {
+        "support": 773,
+        "routes": 687,
+        "gains": 314,
+        "losses": 233,
+        "neutral": 226
+      },
+      "validation": {
+        "support": 462,
+        "routes": 419,
+        "gains": 160,
+        "losses": 161,
+        "neutral": 141
+      }
+    },
+    {
+      "card": 20,
+      "version": "a065a3b220439618",
+      "passed": false,
+      "discovery": {
+        "support": 772,
+        "routes": 698,
+        "gains": 324,
+        "losses": 220,
+        "neutral": 228
+      },
+      "validation": {
+        "support": 407,
+        "routes": 362,
+        "gains": 141,
+        "losses": 142,
+        "neutral": 124
+      }
+    },
+    {
+      "card": 22,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 24,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 26,
+      "version": "1e26e89683389970",
+      "passed": false,
+      "discovery": {
+        "support": 1284,
+        "routes": 1024,
+        "gains": 567,
+        "losses": 466,
+        "neutral": 251
+      },
+      "validation": {
+        "support": 650,
+        "routes": 545,
+        "gains": 295,
+        "losses": 252,
+        "neutral": 103
+      }
+    },
+    {
+      "card": 28,
+      "version": "23efb6c188e102ea",
+      "passed": false,
+      "discovery": {
+        "support": 575,
+        "routes": 534,
+        "gains": 235,
+        "losses": 183,
+        "neutral": 157
+      },
+      "validation": {
+        "support": 344,
+        "routes": 314,
+        "gains": 127,
+        "losses": 119,
+        "neutral": 98
+      }
+    },
+    {
+      "card": 30,
+      "version": "4abd1fe51ba19e93",
+      "passed": false,
+      "discovery": {
+        "support": 558,
+        "routes": 512,
+        "gains": 263,
+        "losses": 202,
+        "neutral": 93
+      },
+      "validation": {
+        "support": 262,
+        "routes": 250,
+        "gains": 108,
+        "losses": 122,
+        "neutral": 32
+      }
+    },
+    {
+      "card": 32,
+      "version": "45ada3f5a810aa5d",
+      "passed": false,
+      "discovery": {
+        "support": 2016,
+        "routes": 1523,
+        "gains": 790,
+        "losses": 747,
+        "neutral": 479
+      },
+      "validation": {
+        "support": 1222,
+        "routes": 899,
+        "gains": 458,
+        "losses": 487,
+        "neutral": 277
+      }
+    },
+    {
+      "card": 34,
+      "version": "06a55b2b94c33d4a",
+      "passed": false,
+      "discovery": {
+        "support": 132,
+        "routes": 130,
+        "gains": 57,
+        "losses": 37,
+        "neutral": 38
+      },
+      "validation": {
+        "support": 77,
+        "routes": 75,
+        "gains": 28,
+        "losses": 35,
+        "neutral": 14
+      }
+    },
+    {
+      "card": 36,
+      "version": "43d2968aa77ad695",
+      "passed": false,
+      "discovery": {
+        "support": 1107,
+        "routes": 948,
+        "gains": 465,
+        "losses": 345,
+        "neutral": 297
+      },
+      "validation": {
+        "support": 591,
+        "routes": 501,
+        "gains": 224,
+        "losses": 202,
+        "neutral": 165
+      }
+    },
+    {
+      "card": 38,
+      "version": "4ae4faa502d4be40",
+      "passed": false,
+      "discovery": {
+        "support": 751,
+        "routes": 674,
+        "gains": 317,
+        "losses": 221,
+        "neutral": 213
+      },
+      "validation": {
+        "support": 399,
+        "routes": 366,
+        "gains": 145,
+        "losses": 126,
+        "neutral": 128
+      }
+    },
+    {
+      "card": 40,
+      "version": "ccef2e6d3ced9df8",
+      "passed": true,
+      "discovery": {
+        "support": 766,
+        "routes": 662,
+        "gains": 382,
+        "losses": 264,
+        "neutral": 120
+      },
+      "validation": {
+        "support": 356,
+        "routes": 308,
+        "gains": 174,
+        "losses": 134,
+        "neutral": 48
+      }
+    },
+    {
+      "card": 42,
+      "version": "e6ef9ac66fc4ea58",
+      "passed": false,
+      "discovery": {
+        "support": 398,
+        "routes": 384,
+        "gains": 189,
+        "losses": 134,
+        "neutral": 75
+      },
+      "validation": {
+        "support": 238,
+        "routes": 226,
+        "gains": 92,
+        "losses": 102,
+        "neutral": 44
+      }
+    },
+    {
+      "card": 44,
+      "version": "728ea3091a3c3ba7",
+      "passed": false,
+      "discovery": {
+        "support": 1011,
+        "routes": 834,
+        "gains": 421,
+        "losses": 312,
+        "neutral": 278
+      },
+      "validation": {
+        "support": 507,
+        "routes": 446,
+        "gains": 194,
+        "losses": 172,
+        "neutral": 141
+      }
+    },
+    {
+      "card": 46,
+      "version": "c613022b45ff62f8",
+      "passed": false,
+      "discovery": {
+        "support": 419,
+        "routes": 384,
+        "gains": 217,
+        "losses": 142,
+        "neutral": 60
+      },
+      "validation": {
+        "support": 216,
+        "routes": 199,
+        "gains": 101,
+        "losses": 93,
+        "neutral": 22
+      }
+    },
+    {
+      "card": 48,
+      "version": "c5ba07762fb55ba5",
+      "passed": false,
+      "discovery": {
+        "support": 936,
+        "routes": 828,
+        "gains": 407,
+        "losses": 348,
+        "neutral": 181
+      },
+      "validation": {
+        "support": 487,
+        "routes": 430,
+        "gains": 178,
+        "losses": 216,
+        "neutral": 93
+      }
+    },
+    {
+      "card": 50,
+      "version": "18028afa4493824e",
+      "passed": false,
+      "discovery": {
+        "support": 232,
+        "routes": 224,
+        "gains": 120,
+        "losses": 92,
+        "neutral": 20
+      },
+      "validation": {
+        "support": 142,
+        "routes": 132,
+        "gains": 59,
+        "losses": 63,
+        "neutral": 20
+      }
+    },
+    {
+      "card": 52,
+      "version": "5318398136ef3a4f",
+      "passed": false,
+      "discovery": {
+        "support": 1042,
+        "routes": 888,
+        "gains": 471,
+        "losses": 404,
+        "neutral": 167
+      },
+      "validation": {
+        "support": 565,
+        "routes": 477,
+        "gains": 253,
+        "losses": 217,
+        "neutral": 95
+      }
+    },
+    {
+      "card": 54,
+      "version": "a935c31645482eb3",
+      "passed": false,
+      "discovery": {
+        "support": 1290,
+        "routes": 1085,
+        "gains": 593,
+        "losses": 441,
+        "neutral": 256
+      },
+      "validation": {
+        "support": 721,
+        "routes": 601,
+        "gains": 292,
+        "losses": 264,
+        "neutral": 165
+      }
+    },
+    {
+      "card": 56,
+      "version": "d6eb501229a54180",
+      "passed": false,
+      "discovery": {
+        "support": 2831,
+        "routes": 1917,
+        "gains": 1228,
+        "losses": 1080,
+        "neutral": 523
+      },
+      "validation": {
+        "support": 1630,
+        "routes": 1117,
+        "gains": 648,
+        "losses": 630,
+        "neutral": 352
+      }
+    },
+    {
+      "card": 58,
+      "version": "2c43c7f5e086d6ce",
+      "passed": false,
+      "discovery": {
+        "support": 1586,
+        "routes": 1266,
+        "gains": 690,
+        "losses": 601,
+        "neutral": 295
+      },
+      "validation": {
+        "support": 904,
+        "routes": 715,
+        "gains": 390,
+        "losses": 356,
+        "neutral": 158
+      }
+    },
+    {
+      "card": 60,
+      "version": "0395cb03fb327acc",
+      "passed": false,
+      "discovery": {
+        "support": 1146,
+        "routes": 957,
+        "gains": 482,
+        "losses": 358,
+        "neutral": 306
+      },
+      "validation": {
+        "support": 618,
+        "routes": 521,
+        "gains": 230,
+        "losses": 210,
+        "neutral": 178
+      }
+    },
+    {
+      "card": 62,
+      "version": "cf5df72923079986",
+      "passed": false,
+      "discovery": {
+        "support": 468,
+        "routes": 425,
+        "gains": 238,
+        "losses": 173,
+        "neutral": 57
+      },
+      "validation": {
+        "support": 242,
+        "routes": 222,
+        "gains": 82,
+        "losses": 124,
+        "neutral": 36
+      }
+    },
+    {
+      "card": 64,
+      "version": "b09473ca74fc63fc",
+      "passed": false,
+      "discovery": {
+        "support": 1667,
+        "routes": 1307,
+        "gains": 756,
+        "losses": 598,
+        "neutral": 313
+      },
+      "validation": {
+        "support": 938,
+        "routes": 720,
+        "gains": 363,
+        "losses": 389,
+        "neutral": 186
+      }
+    },
+    {
+      "card": 67,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 69,
+      "version": "04bbe5918f65c572",
+      "passed": false,
+      "discovery": {
+        "support": 627,
+        "routes": 581,
+        "gains": 295,
+        "losses": 188,
+        "neutral": 144
+      },
+      "validation": {
+        "support": 366,
+        "routes": 337,
+        "gains": 155,
+        "losses": 134,
+        "neutral": 77
+      }
+    },
+    {
+      "card": 71,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 73,
+      "version": "93033f7d60579621",
+      "passed": false,
+      "discovery": {
+        "support": 2450,
+        "routes": 1727,
+        "gains": 1095,
+        "losses": 951,
+        "neutral": 404
+      },
+      "validation": {
+        "support": 1388,
+        "routes": 967,
+        "gains": 540,
+        "losses": 600,
+        "neutral": 248
+      }
+    },
+    {
+      "card": 75,
+      "version": "9dbca162294aea34",
+      "passed": false,
+      "discovery": {
+        "support": 3340,
+        "routes": 2144,
+        "gains": 1363,
+        "losses": 1282,
+        "neutral": 695
+      },
+      "validation": {
+        "support": 1871,
+        "routes": 1201,
+        "gains": 726,
+        "losses": 712,
+        "neutral": 433
+      }
+    },
+    {
+      "card": 77,
+      "version": "ccef2e6d3ced9df8",
+      "passed": true,
+      "discovery": {
+        "support": 766,
+        "routes": 662,
+        "gains": 382,
+        "losses": 264,
+        "neutral": 120
+      },
+      "validation": {
+        "support": 356,
+        "routes": 308,
+        "gains": 174,
+        "losses": 134,
+        "neutral": 48
+      }
+    },
+    {
+      "card": 79,
+      "version": "8b8b7d63f6a0d37d",
+      "passed": false,
+      "discovery": {
+        "support": 137,
+        "routes": 129,
+        "gains": 65,
+        "losses": 43,
+        "neutral": 29
+      },
+      "validation": {
+        "support": 70,
+        "routes": 68,
+        "gains": 23,
+        "losses": 31,
+        "neutral": 16
+      }
+    },
+    {
+      "card": 81,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 84,
+      "version": "8726c45de9c9e41b",
+      "passed": false,
+      "discovery": {
+        "support": 1755,
+        "routes": 1372,
+        "gains": 794,
+        "losses": 629,
+        "neutral": 332
+      },
+      "validation": {
+        "support": 1038,
+        "routes": 790,
+        "gains": 429,
+        "losses": 401,
+        "neutral": 208
+      }
+    },
+    {
+      "card": 86,
+      "version": "2eb13175d3782209",
+      "passed": false,
+      "discovery": {
+        "support": 499,
+        "routes": 462,
+        "gains": 248,
+        "losses": 202,
+        "neutral": 49
+      },
+      "validation": {
+        "support": 266,
+        "routes": 240,
+        "gains": 122,
+        "losses": 122,
+        "neutral": 22
+      }
+    },
+    {
+      "card": 88,
+      "version": "e3a4037b0e192791",
+      "passed": false,
+      "discovery": {
+        "support": 813,
+        "routes": 738,
+        "gains": 345,
+        "losses": 226,
+        "neutral": 242
+      },
+      "validation": {
+        "support": 429,
+        "routes": 392,
+        "gains": 156,
+        "losses": 128,
+        "neutral": 145
+      }
+    },
+    {
+      "card": 90,
+      "version": "d6eb501229a54180",
+      "passed": false,
+      "discovery": {
+        "support": 2831,
+        "routes": 1917,
+        "gains": 1228,
+        "losses": 1080,
+        "neutral": 523
+      },
+      "validation": {
+        "support": 1630,
+        "routes": 1117,
+        "gains": 648,
+        "losses": 630,
+        "neutral": 352
+      }
+    },
+    {
+      "card": 92,
+      "version": "299d05573ac04ca6",
+      "passed": false,
+      "discovery": {
+        "support": 141,
+        "routes": 136,
+        "gains": 61,
+        "losses": 46,
+        "neutral": 34
+      },
+      "validation": {
+        "support": 60,
+        "routes": 59,
+        "gains": 17,
+        "losses": 24,
+        "neutral": 19
+      }
+    },
+    {
+      "card": 94,
+      "version": "d6eb501229a54180",
+      "passed": false,
+      "discovery": {
+        "support": 2831,
+        "routes": 1917,
+        "gains": 1228,
+        "losses": 1080,
+        "neutral": 523
+      },
+      "validation": {
+        "support": 1630,
+        "routes": 1117,
+        "gains": 648,
+        "losses": 630,
+        "neutral": 352
+      }
+    },
+    {
+      "card": 96,
+      "version": "eac994d3fb70896d",
+      "passed": false,
+      "discovery": {
+        "support": 1937,
+        "routes": 1474,
+        "gains": 818,
+        "losses": 689,
+        "neutral": 430
+      },
+      "validation": {
+        "support": 1066,
+        "routes": 814,
+        "gains": 396,
+        "losses": 433,
+        "neutral": 237
+      }
+    },
+    {
+      "card": 98,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 100,
+      "version": "8cb5f836006439c3",
+      "passed": false,
+      "discovery": {
+        "support": 494,
+        "routes": 462,
+        "gains": 206,
+        "losses": 153,
+        "neutral": 135
+      },
+      "validation": {
+        "support": 273,
+        "routes": 251,
+        "gains": 111,
+        "losses": 90,
+        "neutral": 72
+      }
+    },
+    {
+      "card": 102,
+      "version": "ccef2e6d3ced9df8",
+      "passed": true,
+      "discovery": {
+        "support": 766,
+        "routes": 662,
+        "gains": 382,
+        "losses": 264,
+        "neutral": 120
+      },
+      "validation": {
+        "support": 356,
+        "routes": 308,
+        "gains": 174,
+        "losses": 134,
+        "neutral": 48
+      }
+    },
+    {
+      "card": 104,
+      "version": "a935c31645482eb3",
+      "passed": false,
+      "discovery": {
+        "support": 1290,
+        "routes": 1085,
+        "gains": 593,
+        "losses": 441,
+        "neutral": 256
+      },
+      "validation": {
+        "support": 721,
+        "routes": 601,
+        "gains": 292,
+        "losses": 264,
+        "neutral": 165
+      }
+    },
+    {
+      "card": 106,
+      "version": "a57ba6734591ae60",
+      "passed": true,
+      "discovery": {
+        "support": 2271,
+        "routes": 1634,
+        "gains": 1018,
+        "losses": 838,
+        "neutral": 415
+      },
+      "validation": {
+        "support": 1253,
+        "routes": 903,
+        "gains": 529,
+        "losses": 465,
+        "neutral": 259
+      }
+    },
+    {
+      "card": 108,
+      "version": "b07ec5e3de4abf9a",
+      "passed": false,
+      "discovery": {
+        "support": 379,
+        "routes": 352,
+        "gains": 194,
+        "losses": 133,
+        "neutral": 52
+      },
+      "validation": {
+        "support": 200,
+        "routes": 189,
+        "gains": 76,
+        "losses": 97,
+        "neutral": 27
+      }
+    },
+    {
+      "card": 110,
+      "version": "91d0ad35dfa62d08",
+      "passed": false,
+      "discovery": {
+        "support": 1895,
+        "routes": 1441,
+        "gains": 844,
+        "losses": 685,
+        "neutral": 366
+      },
+      "validation": {
+        "support": 1050,
+        "routes": 802,
+        "gains": 428,
+        "losses": 397,
+        "neutral": 225
+      }
+    },
+    {
+      "card": 112,
+      "version": "741c8261a9d83d18",
+      "passed": false,
+      "discovery": {
+        "support": 1442,
+        "routes": 1194,
+        "gains": 624,
+        "losses": 501,
+        "neutral": 317
+      },
+      "validation": {
+        "support": 794,
+        "routes": 667,
+        "gains": 284,
+        "losses": 300,
+        "neutral": 210
+      }
+    },
+    {
+      "card": 114,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 116,
+      "version": "072c3628b34b1dff",
+      "passed": false,
+      "discovery": {
+        "support": 789,
+        "routes": 700,
+        "gains": 309,
+        "losses": 244,
+        "neutral": 236
+      },
+      "validation": {
+        "support": 417,
+        "routes": 370,
+        "gains": 125,
+        "losses": 167,
+        "neutral": 125
+      }
+    },
+    {
+      "card": 118,
+      "version": "6c9e1687761a2b36",
+      "passed": false,
+      "discovery": {
+        "support": 585,
+        "routes": 525,
+        "gains": 221,
+        "losses": 176,
+        "neutral": 188
+      },
+      "validation": {
+        "support": 296,
+        "routes": 271,
+        "gains": 95,
+        "losses": 115,
+        "neutral": 86
+      }
+    },
+    {
+      "card": 120,
+      "version": "d7ba5191f2507d15",
+      "passed": false,
+      "discovery": {
+        "support": 657,
+        "routes": 583,
+        "gains": 288,
+        "losses": 227,
+        "neutral": 142
+      },
+      "validation": {
+        "support": 355,
+        "routes": 318,
+        "gains": 125,
+        "losses": 152,
+        "neutral": 78
+      }
+    },
+    {
+      "card": 122,
+      "version": "1d1f82c2736fc368",
+      "passed": false,
+      "discovery": {
+        "support": 2440,
+        "routes": 1727,
+        "gains": 1064,
+        "losses": 948,
+        "neutral": 428
+      },
+      "validation": {
+        "support": 1296,
+        "routes": 941,
+        "gains": 515,
+        "losses": 530,
+        "neutral": 251
+      }
+    },
+    {
+      "card": 124,
+      "version": "ed8f8c3202e3102d",
+      "passed": false,
+      "discovery": {
+        "support": 495,
+        "routes": 466,
+        "gains": 227,
+        "losses": 172,
+        "neutral": 96
+      },
+      "validation": {
+        "support": 279,
+        "routes": 258,
+        "gains": 101,
+        "losses": 114,
+        "neutral": 64
+      }
+    },
+    {
+      "card": 126,
+      "version": "fff0b4f6855a03d5",
+      "passed": false,
+      "discovery": {
+        "support": 211,
+        "routes": 207,
+        "gains": 109,
+        "losses": 64,
+        "neutral": 38
+      },
+      "validation": {
+        "support": 131,
+        "routes": 127,
+        "gains": 53,
+        "losses": 59,
+        "neutral": 19
+      }
+    },
+    {
+      "card": 128,
+      "version": "d4e3d64e6be4ca6b",
+      "passed": false,
+      "discovery": {
+        "support": 1243,
+        "routes": 1032,
+        "gains": 517,
+        "losses": 461,
+        "neutral": 265
+      },
+      "validation": {
+        "support": 625,
+        "routes": 523,
+        "gains": 255,
+        "losses": 252,
+        "neutral": 118
+      }
+    },
+    {
+      "card": 130,
+      "version": "04bbe5918f65c572",
+      "passed": false,
+      "discovery": {
+        "support": 627,
+        "routes": 581,
+        "gains": 295,
+        "losses": 188,
+        "neutral": 144
+      },
+      "validation": {
+        "support": 366,
+        "routes": 337,
+        "gains": 155,
+        "losses": 134,
+        "neutral": 77
+      }
+    },
+    {
+      "card": 132,
+      "version": "ad6bcdce9327b62b",
+      "passed": false,
+      "discovery": {
+        "support": 175,
+        "routes": 169,
+        "gains": 70,
+        "losses": 60,
+        "neutral": 45
+      },
+      "validation": {
+        "support": 75,
+        "routes": 75,
+        "gains": 21,
+        "losses": 38,
+        "neutral": 16
+      }
+    },
+    {
+      "card": 134,
+      "version": "07cc57b3ddfa3298",
+      "passed": false,
+      "discovery": {
+        "support": 1412,
+        "routes": 1183,
+        "gains": 600,
+        "losses": 497,
+        "neutral": 315
+      },
+      "validation": {
+        "support": 798,
+        "routes": 650,
+        "gains": 305,
+        "losses": 313,
+        "neutral": 180
+      }
+    },
+    {
+      "card": 136,
+      "version": "8d97d2d75e6d5890",
+      "passed": false,
+      "discovery": {
+        "support": 740,
+        "routes": 672,
+        "gains": 305,
+        "losses": 263,
+        "neutral": 172
+      },
+      "validation": {
+        "support": 430,
+        "routes": 381,
+        "gains": 153,
+        "losses": 160,
+        "neutral": 117
+      }
+    },
+    {
+      "card": 138,
+      "version": "04bbe5918f65c572",
+      "passed": false,
+      "discovery": {
+        "support": 627,
+        "routes": 581,
+        "gains": 295,
+        "losses": 188,
+        "neutral": 144
+      },
+      "validation": {
+        "support": 366,
+        "routes": 337,
+        "gains": 155,
+        "losses": 134,
+        "neutral": 77
+      }
+    },
+    {
+      "card": 140,
+      "version": "ab45587b87e96b6f",
+      "passed": false,
+      "discovery": {
+        "support": 1439,
+        "routes": 1167,
+        "gains": 644,
+        "losses": 533,
+        "neutral": 262
+      },
+      "validation": {
+        "support": 724,
+        "routes": 600,
+        "gains": 276,
+        "losses": 299,
+        "neutral": 149
+      }
+    },
+    {
+      "card": 142,
+      "version": "ccef2e6d3ced9df8",
+      "passed": true,
+      "discovery": {
+        "support": 766,
+        "routes": 662,
+        "gains": 382,
+        "losses": 264,
+        "neutral": 120
+      },
+      "validation": {
+        "support": 356,
+        "routes": 308,
+        "gains": 174,
+        "losses": 134,
+        "neutral": 48
+      }
+    },
+    {
+      "card": 144,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 146,
+      "version": "d167b9e5f7a925bf",
+      "passed": false,
+      "discovery": {
+        "support": 3377,
+        "routes": 2142,
+        "gains": 1466,
+        "losses": 1328,
+        "neutral": 583
+      },
+      "validation": {
+        "support": 1911,
+        "routes": 1228,
+        "gains": 763,
+        "losses": 771,
+        "neutral": 377
+      }
+    },
+    {
+      "card": 148,
+      "version": "28e8fae077834314",
+      "passed": false,
+      "discovery": {
+        "support": 2058,
+        "routes": 1563,
+        "gains": 759,
+        "losses": 695,
+        "neutral": 604
+      },
+      "validation": {
+        "support": 1219,
+        "routes": 913,
+        "gains": 421,
+        "losses": 440,
+        "neutral": 358
+      }
+    },
+    {
+      "card": 150,
+      "version": "2c43c7f5e086d6ce",
+      "passed": false,
+      "discovery": {
+        "support": 1586,
+        "routes": 1266,
+        "gains": 690,
+        "losses": 601,
+        "neutral": 295
+      },
+      "validation": {
+        "support": 904,
+        "routes": 715,
+        "gains": 390,
+        "losses": 356,
+        "neutral": 158
+      }
+    },
+    {
+      "card": 152,
+      "version": "d17d6914ec0708d7",
+      "passed": false,
+      "discovery": {
+        "support": 286,
+        "routes": 273,
+        "gains": 104,
+        "losses": 95,
+        "neutral": 87
+      },
+      "validation": {
+        "support": 165,
+        "routes": 159,
+        "gains": 53,
+        "losses": 73,
+        "neutral": 39
+      }
+    },
+    {
+      "card": 154,
+      "version": "513bbc4153487e3d",
+      "passed": false,
+      "discovery": {
+        "support": 1605,
+        "routes": 1263,
+        "gains": 723,
+        "losses": 602,
+        "neutral": 280
+      },
+      "validation": {
+        "support": 907,
+        "routes": 720,
+        "gains": 366,
+        "losses": 370,
+        "neutral": 171
+      }
+    },
+    {
+      "card": 156,
+      "version": "43d2968aa77ad695",
+      "passed": false,
+      "discovery": {
+        "support": 1107,
+        "routes": 948,
+        "gains": 465,
+        "losses": 345,
+        "neutral": 297
+      },
+      "validation": {
+        "support": 591,
+        "routes": 501,
+        "gains": 224,
+        "losses": 202,
+        "neutral": 165
+      }
+    },
+    {
+      "card": 158,
+      "version": "273a9a70cba1fa07",
+      "passed": false,
+      "discovery": {
+        "support": 104,
+        "routes": 103,
+        "gains": 64,
+        "losses": 29,
+        "neutral": 11
+      },
+      "validation": {
+        "support": 69,
+        "routes": 66,
+        "gains": 31,
+        "losses": 27,
+        "neutral": 11
+      }
+    },
+    {
+      "card": 160,
+      "version": "a935c31645482eb3",
+      "passed": false,
+      "discovery": {
+        "support": 1290,
+        "routes": 1085,
+        "gains": 593,
+        "losses": 441,
+        "neutral": 256
+      },
+      "validation": {
+        "support": 721,
+        "routes": 601,
+        "gains": 292,
+        "losses": 264,
+        "neutral": 165
+      }
+    },
+    {
+      "card": 162,
+      "version": "6d856cfbfb8a1599",
+      "passed": false,
+      "discovery": {
+        "support": 3207,
+        "routes": 2028,
+        "gains": 1470,
+        "losses": 1267,
+        "neutral": 470
+      },
+      "validation": {
+        "support": 1815,
+        "routes": 1158,
+        "gains": 739,
+        "losses": 781,
+        "neutral": 295
+      }
+    },
+    {
+      "card": 164,
+      "version": "fc9facbdd48c0170",
+      "passed": false,
+      "discovery": {
+        "support": 1154,
+        "routes": 978,
+        "gains": 532,
+        "losses": 425,
+        "neutral": 197
+      },
+      "validation": {
+        "support": 642,
+        "routes": 538,
+        "gains": 225,
+        "losses": 259,
+        "neutral": 158
+      }
+    },
+    {
+      "card": 166,
+      "version": "3c095ea10bf95ceb",
+      "passed": false,
+      "discovery": {
+        "support": 2262,
+        "routes": 1648,
+        "gains": 941,
+        "losses": 899,
+        "neutral": 422
+      },
+      "validation": {
+        "support": 1275,
+        "routes": 898,
+        "gains": 503,
+        "losses": 514,
+        "neutral": 258
+      }
+    },
+    {
+      "card": 168,
+      "version": "9187e97f1a082618",
+      "passed": false,
+      "discovery": {
+        "support": 244,
+        "routes": 224,
+        "gains": 112,
+        "losses": 78,
+        "neutral": 54
+      },
+      "validation": {
+        "support": 137,
+        "routes": 128,
+        "gains": 43,
+        "losses": 68,
+        "neutral": 26
+      }
+    },
+    {
+      "card": 170,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 172,
+      "version": "a935c31645482eb3",
+      "passed": false,
+      "discovery": {
+        "support": 1290,
+        "routes": 1085,
+        "gains": 593,
+        "losses": 441,
+        "neutral": 256
+      },
+      "validation": {
+        "support": 721,
+        "routes": 601,
+        "gains": 292,
+        "losses": 264,
+        "neutral": 165
+      }
+    },
+    {
+      "card": 174,
+      "version": "b98f6a647cd052a1",
+      "passed": false,
+      "discovery": {
+        "support": 307,
+        "routes": 286,
+        "gains": 152,
+        "losses": 96,
+        "neutral": 59
+      },
+      "validation": {
+        "support": 218,
+        "routes": 201,
+        "gains": 73,
+        "losses": 85,
+        "neutral": 60
+      }
+    },
+    {
+      "card": 176,
+      "version": "ccef2e6d3ced9df8",
+      "passed": true,
+      "discovery": {
+        "support": 766,
+        "routes": 662,
+        "gains": 382,
+        "losses": 264,
+        "neutral": 120
+      },
+      "validation": {
+        "support": 356,
+        "routes": 308,
+        "gains": 174,
+        "losses": 134,
+        "neutral": 48
+      }
+    },
+    {
+      "card": 178,
+      "version": "1560404260b3bc66",
+      "passed": false,
+      "discovery": {
+        "support": 2187,
+        "routes": 1614,
+        "gains": 951,
+        "losses": 820,
+        "neutral": 416
+      },
+      "validation": {
+        "support": 1233,
+        "routes": 912,
+        "gains": 505,
+        "losses": 484,
+        "neutral": 244
+      }
+    },
+    {
+      "card": 180,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 182,
+      "version": "91d0ad35dfa62d08",
+      "passed": false,
+      "discovery": {
+        "support": 1895,
+        "routes": 1441,
+        "gains": 844,
+        "losses": 685,
+        "neutral": 366
+      },
+      "validation": {
+        "support": 1050,
+        "routes": 802,
+        "gains": 428,
+        "losses": 397,
+        "neutral": 225
+      }
+    },
+    {
+      "card": 184,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 186,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 188,
+      "version": "7b7d4265b24bfcc7",
+      "passed": false,
+      "discovery": {
+        "support": 713,
+        "routes": 652,
+        "gains": 261,
+        "losses": 277,
+        "neutral": 175
+      },
+      "validation": {
+        "support": 426,
+        "routes": 389,
+        "gains": 151,
+        "losses": 185,
+        "neutral": 90
+      }
+    },
+    {
+      "card": 190,
+      "version": "a4901405fbdb016c",
+      "passed": true,
+      "discovery": {
+        "support": 833,
+        "routes": 755,
+        "gains": 364,
+        "losses": 273,
+        "neutral": 196
+      },
+      "validation": {
+        "support": 480,
+        "routes": 427,
+        "gains": 204,
+        "losses": 160,
+        "neutral": 116
+      }
+    },
+    {
+      "card": 192,
+      "version": "177e21432f0995e1",
+      "passed": false,
+      "discovery": {
+        "support": 495,
+        "routes": 457,
+        "gains": 213,
+        "losses": 148,
+        "neutral": 134
+      },
+      "validation": {
+        "support": 306,
+        "routes": 294,
+        "gains": 106,
+        "losses": 111,
+        "neutral": 89
+      }
+    },
+    {
+      "card": 194,
+      "version": "520e71b49845311a",
+      "passed": false,
+      "discovery": {
+        "support": 691,
+        "routes": 622,
+        "gains": 294,
+        "losses": 213,
+        "neutral": 184
+      },
+      "validation": {
+        "support": 414,
+        "routes": 370,
+        "gains": 125,
+        "losses": 164,
+        "neutral": 125
+      }
+    },
+    {
+      "card": 196,
+      "version": "df324a1a7e960f09",
+      "passed": false,
+      "discovery": {
+        "support": 1960,
+        "routes": 1471,
+        "gains": 840,
+        "losses": 692,
+        "neutral": 428
+      },
+      "validation": {
+        "support": 1049,
+        "routes": 806,
+        "gains": 399,
+        "losses": 395,
+        "neutral": 255
+      }
+    },
+    {
+      "card": 198,
+      "version": "1145bc7fb3c00f68",
+      "passed": false,
+      "discovery": {
+        "support": 235,
+        "routes": 226,
+        "gains": 97,
+        "losses": 75,
+        "neutral": 63
+      },
+      "validation": {
+        "support": 142,
+        "routes": 137,
+        "gains": 41,
+        "losses": 65,
+        "neutral": 36
+      }
+    },
+    {
+      "card": 200,
+      "version": "9d6708a43236d0d0",
+      "passed": false,
+      "discovery": {
+        "support": 586,
+        "routes": 531,
+        "gains": 246,
+        "losses": 215,
+        "neutral": 125
+      },
+      "validation": {
+        "support": 342,
+        "routes": 312,
+        "gains": 124,
+        "losses": 138,
+        "neutral": 80
+      }
+    },
+    {
+      "card": 202,
+      "version": "ba066e50d1f02cbd",
+      "passed": false,
+      "discovery": {
+        "support": 488,
+        "routes": 457,
+        "gains": 213,
+        "losses": 138,
+        "neutral": 137
+      },
+      "validation": {
+        "support": 274,
+        "routes": 259,
+        "gains": 97,
+        "losses": 92,
+        "neutral": 85
+      }
+    },
+    {
+      "card": 204,
+      "version": "790d6b9ae100ea81",
+      "passed": false,
+      "discovery": {
+        "support": 1114,
+        "routes": 946,
+        "gains": 515,
+        "losses": 427,
+        "neutral": 172
+      },
+      "validation": {
+        "support": 637,
+        "routes": 522,
+        "gains": 236,
+        "losses": 282,
+        "neutral": 119
+      }
+    },
+    {
+      "card": 206,
+      "version": "e3a4037b0e192791",
+      "passed": false,
+      "discovery": {
+        "support": 813,
+        "routes": 738,
+        "gains": 345,
+        "losses": 226,
+        "neutral": 242
+      },
+      "validation": {
+        "support": 429,
+        "routes": 392,
+        "gains": 156,
+        "losses": 128,
+        "neutral": 145
+      }
+    },
+    {
+      "card": 208,
+      "version": "9483de0a72dce9fe",
+      "passed": false,
+      "discovery": {
+        "support": 105,
+        "routes": 103,
+        "gains": 54,
+        "losses": 25,
+        "neutral": 26
+      },
+      "validation": {
+        "support": 59,
+        "routes": 54,
+        "gains": 22,
+        "losses": 24,
+        "neutral": 13
+      }
+    },
+    {
+      "card": 210,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 212,
+      "version": "81864dadc0daf1b3",
+      "passed": false,
+      "discovery": {
+        "support": 744,
+        "routes": 667,
+        "gains": 323,
+        "losses": 242,
+        "neutral": 179
+      },
+      "validation": {
+        "support": 412,
+        "routes": 365,
+        "gains": 145,
+        "losses": 150,
+        "neutral": 117
+      }
+    },
+    {
+      "card": 214,
+      "version": "9b7a50b952fb4c8a",
+      "passed": false,
+      "discovery": {
+        "support": 763,
+        "routes": 673,
+        "gains": 335,
+        "losses": 231,
+        "neutral": 197
+      },
+      "validation": {
+        "support": 437,
+        "routes": 393,
+        "gains": 142,
+        "losses": 159,
+        "neutral": 136
+      }
+    },
+    {
+      "card": 216,
+      "version": "a35f6c2d293fe3d1",
+      "passed": false,
+      "discovery": {
+        "support": 977,
+        "routes": 859,
+        "gains": 417,
+        "losses": 308,
+        "neutral": 252
+      },
+      "validation": {
+        "support": 512,
+        "routes": 446,
+        "gains": 183,
+        "losses": 195,
+        "neutral": 134
+      }
+    },
+    {
+      "card": 218,
+      "version": "05d5fe42b2542fc7",
+      "passed": false,
+      "discovery": {
+        "support": 4060,
+        "routes": 2393,
+        "gains": 1668,
+        "losses": 1643,
+        "neutral": 749
+      },
+      "validation": {
+        "support": 2313,
+        "routes": 1324,
+        "gains": 881,
+        "losses": 985,
+        "neutral": 447
+      }
+    },
+    {
+      "card": 220,
+      "version": "072ded43533f059a",
+      "passed": false,
+      "discovery": {
+        "support": 455,
+        "routes": 429,
+        "gains": 180,
+        "losses": 126,
+        "neutral": 149
+      },
+      "validation": {
+        "support": 263,
+        "routes": 247,
+        "gains": 79,
+        "losses": 66,
+        "neutral": 118
+      }
+    },
+    {
+      "card": 223,
+      "version": "9fe4bccd6f3a14d4",
+      "passed": false,
+      "discovery": {
+        "support": 371,
+        "routes": 338,
+        "gains": 177,
+        "losses": 124,
+        "neutral": 70
+      },
+      "validation": {
+        "support": 181,
+        "routes": 165,
+        "gains": 82,
+        "losses": 68,
+        "neutral": 31
+      }
+    },
+    {
+      "card": 225,
+      "version": "273a9a70cba1fa07",
+      "passed": false,
+      "discovery": {
+        "support": 104,
+        "routes": 103,
+        "gains": 64,
+        "losses": 29,
+        "neutral": 11
+      },
+      "validation": {
+        "support": 69,
+        "routes": 66,
+        "gains": 31,
+        "losses": 27,
+        "neutral": 11
+      }
+    },
+    {
+      "card": 227,
+      "version": "a935c31645482eb3",
+      "passed": false,
+      "discovery": {
+        "support": 1290,
+        "routes": 1085,
+        "gains": 593,
+        "losses": 441,
+        "neutral": 256
+      },
+      "validation": {
+        "support": 721,
+        "routes": 601,
+        "gains": 292,
+        "losses": 264,
+        "neutral": 165
+      }
+    },
+    {
+      "card": 229,
+      "version": "ccef2e6d3ced9df8",
+      "passed": true,
+      "discovery": {
+        "support": 766,
+        "routes": 662,
+        "gains": 382,
+        "losses": 264,
+        "neutral": 120
+      },
+      "validation": {
+        "support": 356,
+        "routes": 308,
+        "gains": 174,
+        "losses": 134,
+        "neutral": 48
+      }
+    },
+    {
+      "card": 231,
+      "version": "a935c31645482eb3",
+      "passed": false,
+      "discovery": {
+        "support": 1290,
+        "routes": 1085,
+        "gains": 593,
+        "losses": 441,
+        "neutral": 256
+      },
+      "validation": {
+        "support": 721,
+        "routes": 601,
+        "gains": 292,
+        "losses": 264,
+        "neutral": 165
+      }
+    },
+    {
+      "card": 233,
+      "version": "9b7a50b952fb4c8a",
+      "passed": false,
+      "discovery": {
+        "support": 763,
+        "routes": 673,
+        "gains": 335,
+        "losses": 231,
+        "neutral": 197
+      },
+      "validation": {
+        "support": 437,
+        "routes": 393,
+        "gains": 142,
+        "losses": 159,
+        "neutral": 136
+      }
+    },
+    {
+      "card": 235,
+      "version": "b0b93dc2512b1d70",
+      "passed": false,
+      "discovery": {
+        "support": 774,
+        "routes": 689,
+        "gains": 345,
+        "losses": 269,
+        "neutral": 160
+      },
+      "validation": {
+        "support": 376,
+        "routes": 345,
+        "gains": 142,
+        "losses": 149,
+        "neutral": 85
+      }
+    },
+    {
+      "card": 237,
+      "version": "57ac0d22fdd59b65",
+      "passed": false,
+      "discovery": {
+        "support": 789,
+        "routes": 669,
+        "gains": 356,
+        "losses": 328,
+        "neutral": 105
+      },
+      "validation": {
+        "support": 407,
+        "routes": 354,
+        "gains": 156,
+        "losses": 199,
+        "neutral": 52
+      }
+    },
+    {
+      "card": 239,
+      "version": "25a9895110ebf607",
+      "passed": false,
+      "discovery": {
+        "support": 1214,
+        "routes": 1016,
+        "gains": 517,
+        "losses": 395,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 655,
+        "routes": 543,
+        "gains": 255,
+        "losses": 230,
+        "neutral": 170
+      }
+    },
+    {
+      "card": 241,
+      "version": "6d856cfbfb8a1599",
+      "passed": false,
+      "discovery": {
+        "support": 3207,
+        "routes": 2028,
+        "gains": 1470,
+        "losses": 1267,
+        "neutral": 470
+      },
+      "validation": {
+        "support": 1815,
+        "routes": 1158,
+        "gains": 739,
+        "losses": 781,
+        "neutral": 295
+      }
+    },
+    {
+      "card": 243,
+      "version": "06a55b2b94c33d4a",
+      "passed": false,
+      "discovery": {
+        "support": 132,
+        "routes": 130,
+        "gains": 57,
+        "losses": 37,
+        "neutral": 38
+      },
+      "validation": {
+        "support": 77,
+        "routes": 75,
+        "gains": 28,
+        "losses": 35,
+        "neutral": 14
+      }
+    },
+    {
+      "card": 245,
+      "version": "682c40d2039e3b6b",
+      "passed": false,
+      "discovery": {
+        "support": 1520,
+        "routes": 1096,
+        "gains": 677,
+        "losses": 594,
+        "neutral": 249
+      },
+      "validation": {
+        "support": 740,
+        "routes": 552,
+        "gains": 321,
+        "losses": 302,
+        "neutral": 117
+      }
+    },
+    {
+      "card": 247,
+      "version": "6d856cfbfb8a1599",
+      "passed": false,
+      "discovery": {
+        "support": 3207,
+        "routes": 2028,
+        "gains": 1470,
+        "losses": 1267,
+        "neutral": 470
+      },
+      "validation": {
+        "support": 1815,
+        "routes": 1158,
+        "gains": 739,
+        "losses": 781,
+        "neutral": 295
+      }
+    },
+    {
+      "card": 249,
+      "version": "c8ed739649ca5a80",
+      "passed": false,
+      "discovery": {
+        "support": 381,
+        "routes": 362,
+        "gains": 186,
+        "losses": 138,
+        "neutral": 57
+      },
+      "validation": {
+        "support": 205,
+        "routes": 194,
+        "gains": 84,
+        "losses": 100,
+        "neutral": 21
+      }
+    },
+    {
+      "card": 251,
+      "version": "5c9347a0ed839da7",
+      "passed": false,
+      "discovery": {
+        "support": 197,
+        "routes": 194,
+        "gains": 80,
+        "losses": 70,
+        "neutral": 47
+      },
+      "validation": {
+        "support": 100,
+        "routes": 97,
+        "gains": 32,
+        "losses": 42,
+        "neutral": 26
+      }
+    },
+    {
+      "card": 253,
+      "version": "affa9f2b1f132ca5",
+      "passed": false,
+      "discovery": {
+        "support": 1899,
+        "routes": 1430,
+        "gains": 898,
+        "losses": 699,
+        "neutral": 302
+      },
+      "validation": {
+        "support": 1059,
+        "routes": 803,
+        "gains": 441,
+        "losses": 423,
+        "neutral": 195
+      }
+    },
+    {
+      "card": 255,
+      "version": "e3a4037b0e192791",
+      "passed": false,
+      "discovery": {
+        "support": 813,
+        "routes": 738,
+        "gains": 345,
+        "losses": 226,
+        "neutral": 242
+      },
+      "validation": {
+        "support": 429,
+        "routes": 392,
+        "gains": 156,
+        "losses": 128,
+        "neutral": 145
+      }
+    },
+    {
+      "card": 257,
+      "version": "a57ba6734591ae60",
+      "passed": true,
+      "discovery": {
+        "support": 2271,
+        "routes": 1634,
+        "gains": 1018,
+        "losses": 838,
+        "neutral": 415
+      },
+      "validation": {
+        "support": 1253,
+        "routes": 903,
+        "gains": 529,
+        "losses": 465,
+        "neutral": 259
+      }
+    }
+  ],
+  "approved": 10,
+  "cards": [
+    {
+      "id": 14,
+      "station": "DBO3",
+      "date": "2018-08-13",
+      "step": 57,
+      "current": "EE",
+      "zone": "C-23.1H",
+      "proposal": {
+        "code": "PL",
+        "zone": "C-23.1H",
+        "packages": 1,
+        "seconds": 57.8
+      },
+      "alternative": {
+        "code": "LT",
+        "zone": "C-23.1H",
+        "packages": 2,
+        "seconds": 66.2
+      },
+      "actual": "LT",
+      "flags": 125833416655155
+    },
+    {
+      "id": 190,
+      "station": "DSE4",
+      "date": "2018-08-15",
+      "step": 148,
+      "current": "CB",
+      "zone": "D-16.3D",
+      "proposal": {
+        "code": "YO",
+        "zone": "D-16.3D",
+        "packages": 1,
+        "seconds": 14.3
+      },
+      "alternative": {
+        "code": "UO",
+        "zone": "D-16.3D",
+        "packages": 2,
+        "seconds": 4.5
+      },
+      "actual": "UO",
+      "flags": 806001115321659
+    },
+    {
+      "id": 40,
+      "station": "DBO2",
+      "date": "2018-08-10",
+      "step": 36,
+      "current": "DT",
+      "zone": "A-33.3L",
+      "proposal": {
+        "code": "QT",
+        "zone": "A-33.3L",
+        "packages": 1,
+        "seconds": 7.3
+      },
+      "alternative": {
+        "code": "IF",
+        "zone": "A-33.3L",
+        "packages": 3,
+        "seconds": 7.4
+      },
+      "actual": "IF",
+      "flags": 688847803187507
+    },
+    {
+      "id": 26,
+      "station": "DCH1",
+      "date": "2018-08-03",
+      "step": 55,
+      "current": "PR",
+      "zone": "H-25.3D",
+      "proposal": {
+        "code": "ER",
+        "zone": "H-25.3D",
+        "packages": 1,
+        "seconds": 49.7
+      },
+      "alternative": {
+        "code": "MH",
+        "zone": "H-25.3D",
+        "packages": 1,
+        "seconds": 58.8
+      },
+      "actual": "MH",
+      "flags": 917691200323891
+    },
+    {
+      "id": 52,
+      "station": "DLA7",
+      "date": "2018-07-26",
+      "step": 76,
+      "current": "XA",
+      "zone": "B-5.3D",
+      "proposal": {
+        "code": "DQ",
+        "zone": "B-5.3D",
+        "packages": 1,
+        "seconds": 76.3
+      },
+      "alternative": {
+        "code": "YZ",
+        "zone": "B-5.3D",
+        "packages": 1,
+        "seconds": 68.9
+      },
+      "actual": "YZ",
+      "flags": 86341746398523
+    },
+    {
+      "id": 58,
+      "station": "DLA7",
+      "date": "2018-08-08",
+      "step": 36,
+      "current": "TF",
+      "zone": "D-18.2E",
+      "proposal": {
+        "code": "HM",
+        "zone": "D-18.2E",
+        "packages": 1,
+        "seconds": 102.3
+      },
+      "alternative": {
+        "code": "AY",
+        "zone": "D-18.2E",
+        "packages": 1,
+        "seconds": 71.0
+      },
+      "actual": "AY",
+      "flags": 851765064369467
+    },
+    {
+      "id": 110,
+      "station": "DLA7",
+      "date": "2018-08-13",
+      "step": 57,
+      "current": "TN",
+      "zone": "E-1.2D",
+      "proposal": {
+        "code": "CL",
+        "zone": "E-1.2D",
+        "packages": 1,
+        "seconds": 46.4
+      },
+      "alternative": {
+        "code": "XK",
+        "zone": "E-1.2D",
+        "packages": 1,
+        "seconds": 71.1
+      },
+      "actual": "XK",
+      "flags": 565632697483571
+    },
+    {
+      "id": 1,
+      "station": "DLA3",
+      "date": "2018-07-27",
+      "step": 103,
+      "current": "YJ",
+      "zone": "P-12.3C",
+      "proposal": {
+        "code": "TY",
+        "zone": "P-12.3C",
+        "packages": 5,
+        "seconds": 30.6
+      },
+      "alternative": {
+        "code": "UN",
+        "zone": "P-12.3C",
+        "packages": 4,
+        "seconds": 18.6
+      },
+      "actual": "TY",
+      "flags": 428289877509438
+    },
+    {
+      "id": 3,
+      "station": "DSE4",
+      "date": "2018-07-28",
+      "step": 17,
+      "current": "UW",
+      "zone": "D-2.1A",
+      "proposal": {
+        "code": "GR",
+        "zone": "D-2.1A",
+        "packages": 1,
+        "seconds": 56.0
+      },
+      "alternative": {
+        "code": "IB",
+        "zone": "D-2.1A",
+        "packages": 4,
+        "seconds": 49.7
+      },
+      "actual": "GR",
+      "flags": 359152732046650
+    },
+    {
+      "id": 5,
+      "station": "DSE5",
+      "date": "2018-08-18",
+      "step": 23,
+      "current": "IM",
+      "zone": "A-2.1E",
+      "proposal": {
+        "code": "OC",
+        "zone": "A-2.1E",
+        "packages": 1,
+        "seconds": 64.4
+      },
+      "alternative": {
+        "code": "ST",
+        "zone": "A-2.1E",
+        "packages": 2,
+        "seconds": 90.1
+      },
+      "actual": "OC",
+      "flags": 609476847669558
+    }
+  ],
+  "discovery": {
+    "support": 3648,
+    "routes": 2244,
+    "gains": 1659,
+    "losses": 1317,
+    "neutral": 672
+  },
+  "validation": {
+    "support": 1968,
+    "routes": 1239,
+    "gains": 852,
+    "losses": 728,
+    "neutral": 388
+  }
+}
