@@ -15,18 +15,32 @@ python -I -S -B tools/evaluate_local.py --sdk ../../work/fi-local --sample
 
 This installation targets the Equals import path only. The kit's metrics module imports text similarity packages and LiteLLM even for a string comparison. The complete kit requires rouge-score 0.1.2 or later, which lacked a compatible binary on the tested Windows setup. The local run uses the 0.0.4 wheel for its import only. Other evaluators can require additional dependencies. The SDK path goes on the import path after its `imports` subdirectory. The `-I -S` flags exclude the user's Python packages. If you already installed the full kit into a dedicated virtual environment, use its interpreter with `-B` and omit `--sdk`, `-I` and `-S`.
 
+## Full wave-two verification
+
+The [saved receipt](data/fi_receipt.json) records 430,179 real decisions, four policies and 1,720,716 exact-match calculations with Future AGI Agent Learning Kit 0.3.8. It contains the report and prediction digests, aggregate counts and the percentage-point change relative to nearest. This is a local run. It makes no claim of cloud ingestion.
+
+After completing [the model pipeline](DATA.md), use the following command in `outputs/heirloom`. The receipt is created only after the CLI succeeds. Restart the preview when replacing evidence files.
+
+```powershell
+$result = python -I -S -B tools/evaluate_local.py --sdk ../../work/fi-local --predictions ../../work/amazon-full/predictions.tsv
+if ($LASTEXITCODE -ne 0) { throw "Local evaluation failed" }
+$result | Set-Content -Encoding utf8 data/fi_receipt.json
+```
+
+On the configured project machine, **Inherit → Approve & reveal results → Inspect evaluation traces → Recheck with Future AGI** reruns the same offline check. A clean clone shows the verified receipt. The rerun control requires the local SDK installation and prediction TSV. A short browser timeout or missing SDK cannot change the published score. Heirloom compares the result against the saved receipt and fails closed on discrepancies.
+
 ## Choose the population
 
 `--sample` fits the policy on the first nine bundled routes, then rescores every next-stop decision in the other four. Both predictions come from the local policy. Only predicted and actual stop codes enter the SDK. Expect a slow first import on Windows because the SDK imports numerous optional metrics.
 
 On Windows with Python 3.13.1 and Agent Learning Kit 0.3.8, the sample produced **386 baseline matches and 431 inherited matches in 587 decisions**. That is an increase of 7.67 percentage points, with 46 gains and one loss. The SHA-256 of the bundled Amazon sample was `70f59280493d2673680357f39ddf0387eaf9d0888d2a5b7b7d5babee9c938f32`. See [the Amazon data notes](DATA.md) for attribution and limitations.
 
-The default command reads the examples in `data/full_report.json`. Each case contains the driver's actual next stop and both predictions. The gallery deliberately selects decisions where one policy matched and the other missed. Treat the resulting `selected_cases` scores as an audit of the gallery. Use the full prediction file to measure overall agreement.
+The default command reads the examples in `data/full_report.json`. Each case contains the driver’s recorded next stop and the predictions of the nearest and inherited policies. The gallery deliberately selects decisions where one policy matched and the other missed. Treat the resulting `selected_cases` scores as an audit of the gallery. Use the full prediction file to measure overall agreement.
 
 ```powershell
 python -I -S -B tools/evaluate_local.py --sdk ../../work/fi-local --predictions path/to/predictions.tsv
 ```
 
-The UTF-8 tab-separated file must start with the header `actual`, `baseline`, `inherited` and contain every held-out decision once, including decisions where both policies miss. The evaluator runs the case-sensitive Future AGI Equals metric twice per row. It compares each proposed stop code with the historical next stop. The CLI rejects discrepancies in decision, match, gain and loss counts against the report. Aggregate agreement alone cannot detect swapped rows or duplicated decisions that preserve the same counts.
+The UTF-8 tab-separated file uses the columns `actual`, `baseline`, `inherited`, `wave1`, `zone_first` and contains every held-out decision once, including decisions where both policies miss. The evaluator runs the case-sensitive Future AGI Equals metric four times per full row. It compares each proposed stop code with the historical next stop. The CLI rejects discrepancies in decision, match, gain and loss counts against the report. The input digest must match the scored file. The separate `zone_check.py` pass also validates each recorded label against the input sequence, every policy proposal against the remaining set and all route subtotals. The older three-column format remains readable for prior reports.
 
 The output gives the evaluation scope, exact-match rates, percentage-point difference, SDK version and SHA-256 fingerprints of the inputs. This measures agreement with historical decisions. It cannot establish faster deliveries. The CLI disables Python socket connections and strips credential environment variables before loading the SDK. No API keys, model calls or cloud export are needed. [Future AGI local evaluation](https://docs.futureagi.com/docs/sdk/evals/local/)

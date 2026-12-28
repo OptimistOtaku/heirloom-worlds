@@ -1,6 +1,6 @@
 # Amazon delivery routes
 
-Heirloom Worlds uses 13 historical routes from the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/), accessed 27 December 2026 (UTC). The sample contains **2,038 recorded next stops** and **3,129 packages**. The full release covers 9,184 routes driven in 2018.
+Heirloom Worlds uses the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/), accessed 27–28 December 2026 UTC. Wave two uses all 9,164 routes present in the full inputs. A separate 13-route fixture remains for historical regression tests.
 
 ## Attribution and permitted use
 
@@ -8,7 +8,48 @@ Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. Amazon provid
 
 Daniel Merchán, Jatin Arora, Julian Pachon, Karthik Konduri, Matthias Winkenbach, Steven Parks and Joseph Noszek (2022). [2021 Amazon Last Mile Routing Research Challenge: Data Set](https://doi.org/10.1287/trsc.2022.1173). *Transportation Science* 58(1), 8–11.
 
-## Source files and local split
+## Wave two · Complete AWS inputs
+
+The [source manifest](data/inputs.json) contains the public URLs, byte lengths and SHA-256 digests of all eight objects (3,332,930,336 bytes). The full inputs are in the ignored research workspace. We read stop attributes, directed travel estimates, planned package service and recorded sequence. The published challenge uses a different leaderboard objective. We evaluate next-stop agreement on recorded history.
+
+| Partition | Published routes | Matched IDs | Decisions | Packages | Candidate rows |
+|---|---:|---:|---:|---:|---:|
+| Training | 6,112 | 6,112 | 898,415 | 1,457,175 | 10,377,588 |
+| Evaluation | 3,072 | 3,052 | 430,179 | 724,913 | 4,960,716 |
+
+The [metadata audit](data/partition_audit.json) checked routes, visit order, station origins, duplicates, missing zones and ID overlap. The [compiler](heirloom/features.py) then required matching route and stop sets across all sources and complete travel matrices. The evaluation objects have 20 fewer routes than the registry advertises. Their absence remains unexplained. No extra observations were generated. The two partitions share 17 stations and one calendar date, with zero shared route IDs. They cannot establish unseen-driver, unseen-station or strictly future performance.
+
+### Observation and model
+
+At each recorded departure, expose the current and previous stop, past visits and unvisited set. Sort anonymized codes for deterministic ties. Keep the nearest unvisited stop geographically and the nearest by travel in the current known zone where available. Fill to at most 12 by estimated travel time. The order target, later stop ordering, scan outcomes, route quality scores, driver identifiers and actual completion outcomes are excluded from prediction features. The original prefix is restored for every decision. The candidate generator cannot infer new routes from an alternative history.
+
+The 24 inputs include forward and reverse travel, travel rank, straight-line distance from anonymized positions, heading alignment, zone availability and history, onward options, local density, parcel count, service plan and progress. Candidate proximity can be inaccurate due to obfuscation. The estimated times and service plans are distinct from measured times. The learner fits a binary classifier for each candidate and ranks the candidates by raw score. Training proceeds in 12 disjoint batches of up to 512 routes, continuing a single LightGBM model by 12 trees per batch. Every shortlist miss supplies all-negative candidates. The resulting [skill](data/skill.json) contains the feature contract and trees, with no stored histories.
+
+The old zone penalty is held fixed at 300 seconds. Its nearest-in-zone and nearest-overall choices remain available. Scores count all 430,179 decisions, even those that no shortlisted option can match. Top-three and coverage are computed on the same denominator. The [diagnostic gallery](data/full_report.json) deliberately selects examples of corrections and regressions against nearest, limiting each to two per station and outcome. Selection also requires a full shortlist, known zones, a positive travel difference and limited leg duration. It is illustrative. Feature contributions are differences of LightGBM TreeSHAP values between the learned choice and the nearest alternative. Their sum must match the gap in raw scores. They explain the model under its training distribution.
+
+### Reproduce a full run
+
+Use an isolated Python environment in a fresh checkout. Commands below run in `outputs/heirloom`. The download needs network access and several GB of storage. Training and replay share no credentials. An existing checkout can skip download when the raw files and hashes are intact.
+
+```sh
+python -m pip install -r requirements-train.txt
+python -B tools/fetch_full.py
+python -B tools/audit_full.py
+python -B tools/compile_full.py
+python -B tools/fit_full.py
+python -B tools/score_full.py
+python -B tools/zone_check.py
+```
+
+Compare `../../work/amazon-full/download.json` with [the committed manifest](data/inputs.json) before training. The fetcher resumes partial downloads. Completed local files are hashed and size-checked. Require a separate review before changing the trusted manifest. Use sequential commands on reruns because `--follow` is for a fresh streaming run only. The reusable choice shards and full prediction TSV stay in `work/amazon-full`. All reported counts can be recomputed. Retraining or rescoring overwrites the corresponding model and reports. If the version changes, regenerate the [Future AGI receipt](FI_LOCAL.md) and restart the server before using it. A stale receipt blocks the app. The trained packet and checked-in results suffice for viewing and case-level replay without native training packages.
+
+**Correction history** — The first full-data version treated the first code as a reserved candidate if every same-zone travel cost was infinite. A regression test exposed this on the first DLA3 training decision. [The initial run](https://github.com/OptimistOtaku/heirloom-worlds/commit/1c7cb48) had 420,122 available answers and 328,201 matches. [The fix](https://github.com/OptimistOtaku/heirloom-worlds/commit/9203a43) reserves a slot only when an eligible stop exists. We refitted with the same hyperparameters and rescored the full partition, reaching 420,284 available answers and 328,215 matches. Report this as a repeated evaluation. Reserve a new test source before further tuning.
+
+## Wave one · Archived regression fixture
+
+This section describes the original sample only. Its 13 routes all occur in the official training inputs. Keep the old four-route score out of the current test metrics.
+
+### Source files and local split
 
 The importer uses all 13 matching route IDs across these four files in the AWS **training** directory. The [challenge schema](https://github.com/MIT-CAVE/rc-cli/blob/main/templates/data_structures.md) defines their fields.
 
@@ -38,16 +79,16 @@ At each step, the importer follows the recorded route up to the current stop. It
 
 Each option and the observed next stop use `[stop_id, zone_id, travel_time]`. A missing zone becomes `null`. Travel and service values use **tenths of a second**, rounded to the nearest integer after scaling. Service is the sum of planned service times for packages at the observed destination. Package count also refers to that destination. Use these destination fields and the observed stop only as outcomes when predicting a choice.
 
-## Interpretation limits
+### Interpretation limits
 
 - **Observed choices.** No driver explanations appear in the extract. A fitted zone preference is a hypothesis. The data cannot establish why a driver chose a stop or whether that choice saved time.
 - **One step at a time.** Each decision begins from the recorded history. The extract omits the complete travel matrix, so it cannot reconstruct an arbitrary alternative route. On 561 transitions the observed stop was neither retained minimum, including 152 of 587 holdout transitions. A policy restricted to those options can match at most 435 of 587 holdout next stops (74.1%).
 - **Time and location.** Amazon provides historical average travel estimates and planned service durations. Actual trip durations are unavailable here. Three observed legs have a zero travel estimate, and 16 destinations lack a zone. Amazon regenerated identifiers and obfuscated locations for anonymity. The extract omits coordinates. Any displayed layout is schematic and unsuitable for navigation.
 - **Scope.** Four held-out routes give limited evidence. Results do not establish performance across the full dataset, unseen stations or other delivery operations.
 
-## Reproduce and check
+### Reproduce and check
 
-Run from the project root with Python 3.11 or newer. The first command runs offline. The second downloads the four public inputs, rebuilds in memory and compares the result byte for byte with the saved file.
+Run from `outputs/heirloom` with Python 3.11 or newer. The first command runs offline. The second downloads the four public inputs, rebuilds in memory and compares the result byte for byte with the saved file.
 
 ```sh
 python -B -m unittest discover -s tests -p test_data.py -v

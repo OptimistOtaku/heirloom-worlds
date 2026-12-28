@@ -2,9 +2,9 @@
 
 **Experience, made inheritable.**
 *Master plan for the founding team, collaborators and future coding sessions*
-Planning snapshot · 27 December 2026 UTC / 28 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
+Implementation snapshot · 28 December 2026 UTC / IST · Future AGI Hacks by Geek Room × Future AGI
 
-> **Wave one is running locally.** Aditya selected real Amazon records and authorized private GitHub checkpoints. Start with [the actual data and architecture](#10-technology-and-data), [implementation record](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions). Sections 03–09 retain the original research vision. The current app uses no invented employee, delivery or route. Public release, outreach and submission still need separate direction.
+> **Wave two is running locally with verified offline Future AGI scoring.** Aditya selected real Amazon records and authorized private GitHub checkpoints. Start with [the actual data and architecture](#10-technology-and-data), [implementation record](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions). Sections 03–09 retain the original research vision. The current app uses no invented employee, delivery or route. Public release, outreach and submission still need separate direction.
 
 **The question that matters**
 Can a fresh successor recognize when an unwritten exception matters, obtain the missing information and handle a case the original expert never demonstrated?
@@ -28,8 +28,8 @@ This is the portable source of project context. A teammate should be able to use
 | Working identity | **Heirloom Worlds** is the current name. The **Succession Test** is the flagship experience. **InheritanceBench** is a proposed research benchmark. Neither name has been cleared for publication. |
 | Confirmed first scope | Amazon Last Mile Routing Research Challenge data only. Measure how closely a fresh successor can reproduce a recorded next-stop choice on different routes. The final event track is open. |
 | Engineering direction | GPT-6.3 Astra leads and owns hard architectural decisions, integration and acceptance. Use the approved models in [section 15](#15-engineering-delegation). **Exclude GPT-6.2 Astra from every role, including fallback and review.** |
-| Evidence today | The learned policy matched 431 of 587 held-out decisions. The same-zone baseline matched 430. No customer result, expert study, verified credits or live sponsor trace is claimed. |
-| Next authorized action | Develop and validate the local prototype. Keep unresolved product choices explicit. See [section 16](#16-delivery-plan). |
+| Evidence today | The inherited model matched 328,215 of 430,179 evaluation choices. The original zone penalty matched 313,151. Future AGI Agent Learning Kit checked all four policies locally. Hosted traces, customer outcomes and expert studies remain unverified. |
+| Next authorized action | Continue the local build and push tested checkpoints to private GitHub. Aditya has deferred cloud credentials. Keep cloud export off unless he authorizes a trace. See [section 16](#16-delivery-plan). |
 
 ### Read by responsibility
 
@@ -421,27 +421,27 @@ All earlier example accuracy, delivery and cost tables were illustrative. Do not
 
 Aditya's instruction to use real organizational data supersedes the earlier Meridian demo. No invented stops, expert quotes, driver names or delivery outcomes belong in the experiment. The [AWS registry](https://registry.opendata.aws/amazon-last-mile-challenges/) describes 9,184 obfuscated historical routes driven in 2018. The [dataset paper](https://doi.org/10.1287/trsc.2022.1173) and [Amazon Science PDF](https://cdn.amazon.science/1f/02/349d1f594f8d8f97b21ebc02c7b2/2021-amazon-last-mile-routing-research-challenge-data-set.pdf) distinguish the original 6,112 training and 3,072 evaluation routes. The [challenge briefing](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/e/2104/files/2021/03/20210308-AMZN-LMRRC-Info-Webinar-to-share.pdf) and [work on learning from route histories](https://arxiv.org/abs/2205.04001) motivate learning from experienced drivers.
 
-Our sample is **13 matching routes** from four small AWS files inside the training directory. We split by full route, in lexicographic route ID order, nine for fitting and four for evaluation. This is an internal retrospective sample. The official evaluation partition remains unused. No claim of independent drivers is possible. Stops repeat within the same task history and transitions are correlated. The current four-route split has been examined and must remain a regression set. Keep another independent split for future claims.
+The [eight AWS objects](heirloom/data/inputs.json) we accessed contain **9,164 matching routes** across the complete training (6,112) and evaluation (3,052) partitions. We cannot explain the 20-route discrepancy with the registry. Our [audit](heirloom/data/partition_audit.json) found zero shared route IDs, 17 shared stations and one shared date. The experiment cannot establish generalization to new drivers, new stations or a future time period. All 13 routes of the original local regression fixture occur in the training inputs.
 
-1. Run `tools/amazon_import.py` to join route records, estimated directed travel times, planned service and actual sequence by anonymized identifiers. Check completeness, remove coordinates and package identifiers, retain the ordered sequence, and save original file digests. See [data lineage and attribution](heirloom/DATA.md).
-2. Reconstruct the unvisited set before each decision. Keep the nearest candidate in the current known zone and the nearest remaining candidate outside that group. An unknown destination can enter the second group. Compare by rounded tenths of a second, then stop code. Store the recorded answer separately. Service and package counts provide inspection context only.
-3. The learner tries 11 zone-change penalties on the nine routes. For each retained candidate its score is estimated travel seconds plus the weight if origin and destination zones are both known and different. Minimize score. Pick the training weight with the most exact matches, then the smaller weight on ties. The learned 300 seconds is a ranking parameter. It does not represent actual incurred time.
-4. Serialize one small skill containing the feature definition, weight, scope, support, tie rule and version. Review, then initialize a successor from that packet. A version digest detects unintended changes. No customer authorization or cryptographic signature is implied. Each prediction sees the two candidates and current zone. The skill contains no stop list.
-5. Restore the real prefix at each step and compare the chosen anonymized code with the next recorded one. This isolates next-action agreement. It does not evaluate a self-driven full route. Report a nearest-stop baseline and a stronger same-zone-first baseline, including the cases where both fail.
-6. The replay gallery shows a diagnostic subset in which exactly one of the two primary policies matches. The headline scores use every transition. Map positions, buildings and streets illustrate the choice. The elapsed clock animates the published travel estimate. No historical GPS reconstruction or delivery success is claimed.
+1. **Compile the world.** Join obfuscated route records, directed travel estimates, planned package service and recorded visit order. Require consistent stops and complete travel matrices. Reconstruct each departure using only the actual history through that point. Restore that history before the next decision, even if a policy chose a different stop. This tests one-step imitation. See [source lineage and commands](heirloom/DATA.md).
+2. **Build the choice set.** Keep the nearest remaining location by approximate geography and the closest by estimated travel in the current known zone when available. Fill up to 12 slots by travel time. Keep answers, future ordering, scan outcomes and route quality out of the feature vector. Count all omitted answers as misses.
+3. **Learn from demonstrations.** Score candidate rows using 24 features including heading, forward and reverse travel, zone visits, workload, service plans, progress, density and onward options. Train a LightGBM binary classifier in 12 successive batches of up to 512 training routes, adding 12 trees each time. Rank by raw score. TreeSHAP contributions explain the model's score difference between the proposed and nearest stops. A driver's reasoning is unknown.
+4. **Transfer the skill.** Review the [144-tree packet](heirloom/data/skill.json) and feature contract. A separate standard-library Python scorer traverses the trees without training histories or LightGBM. Approval reproduces the 70 gallery predictions locally and reveals the precomputed report for the entire evaluation partition. Gallery examples are selected disagreements with nearest. Their frequency has no population interpretation.
+5. **Challenge the result.** Compare nearest, always prefer the current zone, the original 300-second zone-change penalty and the new model over the same recorded histories. The original penalty is a ranking parameter. The [within-zone audit](heirloom/data/zone_check.json) verifies labels, eligibility and route subtotals from source. The [Future AGI receipt](heirloom/data/fi_receipt.json) binds its four-policy check to the report and prediction file. A digest detects accidental substitution. It does not grant approval.
+6. **Replay the decision.** The isometric street view and moving vehicle illustrate alternatives. The clock uses travel estimates. Buildings and roads are schematic. No historical GPS reconstruction, actual leg duration or delivery success is implied.
 
 **Data rights** — Copyright Amazon.com, Inc. or its affiliates. The [CC BY-NC 4.0 terms](https://creativecommons.org/licenses/by-nc/4.0/) cover this adaptation. Preserve attribution, the source, modifications and the license. Use the material for noncommercial research. Resolve the intended use of a prize demo or commercial pitch before distribution. Obtain permission or use appropriately licensed operating data for commercial deployment. Never imply endorsement or identify drivers.
 
 ### Technical choices by horizon
 
-| Area | Running first wave | Broader plan and decision trigger |
+| Area | Running second wave | Broader plan and decision trigger |
 |---|---|---|
-| Inputs | Python standard library, reproducible AWS join, offline JSON snapshot | Docling for PDF structure, vision model for scans, Pandas or Polars for tables, PM4Py for object-centric events. Require citations for inferred rules. |
-| World | Compact decision records plus a read-only Python service | Typed WorldSpec, Pydantic and FastAPI for multiple workflows. NetworkX for relationships. PostgreSQL for durable versions. Add vector search only when sourced retrieval warrants it. |
-| Simulation | Recorded prefix and a choice between two timed next-stop paths | Python event queue or SimPy for shared resources and queues. Evaluate Simod and Prosimos for mined processes. OR-Tools can supply a stronger planner where constraints are known. |
-| Learning | Supervised discrete parameter search, decision-level scoring, serialized feature contract | Active preference learning, explicit hypothesis uncertainty, sanctioned expert feedback, then model-assisted question generation. An LLM must use the same observations as other entrants. |
+| Inputs | Eight AWS objects, streaming joins, array batches and local snapshots | Docling for PDF structure, vision model for scans, Pandas or Polars for tables, PM4Py for object-centric events. Require citations for inferred rules. |
+| World | Local Python service, compiled choices and a frozen packet | Typed WorldSpec, Pydantic and FastAPI for multiple workflows. NetworkX for relationships. PostgreSQL for durable versions. Add vector search only when sourced retrieval warrants it. |
+| Simulation | Recorded prefix, up to 12 candidates and two illustrated alternatives | Python event queue or SimPy for shared resources and queues. Evaluate Simod and Prosimos for mined processes. OR-Tools can supply a stronger planner where constraints are known. |
+| Learning | LightGBM, 24 features, portable tree interpreter and TreeSHAP explanations | Active preference learning, explicit hypothesis uncertainty, sanctioned expert feedback, then model-assisted question generation. An LLM must use the same observations as other entrants. |
 | UI | HTML, CSS, ES modules, custom isometric SVG projection, offline fonts and icons | Move to Three.js or React Three Fiber with instancing if a larger scene demands WebGL. Keep the event log independent. Camera motion must never decide an outcome. |
-| Evidence | Local paired evaluation, exportable counts and optional OTLP JSON to Future AGI | Instrument each learning and correction step using traceAI, store selectable runs in TrajectDB and integrate independent task checks. See [section 09](#09-evaluation-and-future-agi). |
+| Evidence | Future AGI Agent Learning Kit offline, source audit, optional OTLP exporter with mock tests | Instrument each learning and correction step using traceAI, store selectable runs in TrajectDB and integrate independent task checks. See [section 09](#09-evaluation-and-future-agi). |
 | Operation | Python 3.11+, loopback, offline computation, headless Chrome regression checks | Add worker processes, snapshots, access controls and durable approval records before shared deployment. Use one workflow orchestrator only if needed. |
 
 ### Governance before customer data
@@ -515,19 +515,19 @@ The four announced funding figures for Halluminate, Solidroad, Hypercubic and So
 
 ### Working pitch
 
-> At this stop, the nearest destination was about a minute away. The driver went somewhere else. Most handovers lose those exceptions. Heirloom Worlds lets a team replay decisions, teach a successor what to look for, and test the handover on records the successor never saw. We started with real Amazon delivery sequences. A small routing skill matched 45 more next stops than the nearest-stop baseline on four other routes. A simple zone rule came within one match. Now we can point to the decisions that still need a conversation with an expert.
+> Two destinations are in the same zone. One looks quicker to reach. The driver chose the other one. What would your replacement do? Heirloom Worlds lets a team replay a decision, pass on a skill and test the handover before an expert leaves. We trained an apprentice on 6,112 Amazon routes. On 3,052 other routes, it matched 15,064 more next stops than our original zone rule. Future AGI checked every prediction locally. Now let me show you a choice the apprentice still gets wrong. That's where I'd start the handover conversation.
 
 ### Two minutes and forty seconds
 
 | Time | What to do | What to say or verify |
 |---|---|---|
-| 0:00–0:20 | Open World at DCH4, 11 August 2018, step 8. | From UF the matrix estimates 60.4 seconds to VH and 92.9 to GB. The recorded next stop was GB, in the current zone. No documented motive. |
-| 0:20–0:40 | Switch routes, play, scrub and inspect GB. Open Sources. | Show the order, estimates, scope of the sample and data license. State the map is schematic. |
-| 0:40–1:00 | Use Learn and inspect the weight slider. | Show 1,451 training choices on nine routes. A zone-switch weight improves imitation. Explain the weight is part of a score. |
-| 1:00–1:20 | Open Contrast at DSE5. | The driver went from HW to WZ, while the skill favored WK. The records leave the reason unresolved. Ask what evidence a dispatcher would seek. |
-| 1:20–1:40 | Review Inherit and download the skill. | Show that the successor receives the feature contract and fitted weight without a library of prior routes. |
-| 1:40–2:10 | Approve and run the test. Open the route breakdown and replay a miss. | Compare 386, 430 and 431 exact matches out of 587. Show the candidate ceiling and keep the business claim modest. |
-| 2:10–2:40 | Open Traces. | Show local evidence. If an authorized Future AGI trace exists, open it and identify the recorded measurements. Finish with the commercial question of which decisions still depend on one person. |
+| 0:00–0:20 | Open World at DLA9, 15 August 2018, step 4. | From YR the matrix estimates 46 seconds to BB and 48.7 to LZ. All three are in B-11.1G. The recorded next stop was LZ. Label this a training example. |
+| 0:20–0:40 | Play the two legs and open Sources. | Identify the recorded order, illustrated city, travel estimates and the 20-route discrepancy. |
+| 0:40–1:00 | Open Learn and inspect the model contributions. | Show how the apprentice weighs the options after learning from 898,415 decisions. These numbers explain its prediction. |
+| 1:00–1:20 | Open Contrast at DSE4, 28 July 2018, step 67. | From DI the model preferred ZF. The driver went to QC. What evidence could resolve this disagreement? |
+| 1:20–1:40 | Open Inherit and download the skill. | Hand over the tree packet. Explain what a fresh scorer needs and what stays behind. |
+| 1:40–2:10 | Approve, reveal results and open the within-zone breakdown. | A fresh scorer checks 70 cases live. The full run matched 76.30% against 72.80% for our first skill. Show both wins and losses when the policies pick different stops inside the same zone. |
+| 2:10–2:40 | Inspect evaluation traces. Use the local recheck if the SDK and predictions are installed. | Future AGI Equals compared 1,720,716 predictions. Point to the saved receipt and distinguish the offline evaluator from the pending cloud export. Close on the question of which decisions still need an expert. |
 
 Use a recorded backup only with clear labeling. Avoid an untested cloud dependency on stage. Select a single story and skip a logo parade, broad roadmap or decorative tour if time is tight.
 
@@ -538,17 +538,17 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | Why would a company pay? | A succession assessment can reveal where an expert's departure could interrupt operations. Interview a dispatch lead and quantify a specific dependency before promising return on investment. |
 | Why can't retrieval solve it? | Retrieval can expose relevant records. A handover still needs a decision, a test on unfamiliar cases and an audit of failures. A retrieval-enhanced agent belongs in a later comparison. |
 | Is the city the actual route? | The city is an illustrated decision view. The stop identities, observed order, travel estimates and package counts are data-backed. Locations were obfuscated. |
-| Is the agent an LLM? | Today it is a transparent imitation learner selecting one ranking weight, with a separate successor instance. No foundation model is trained. Future language agents can ask questions and call the same constrained tools. |
+| Is the agent an LLM? | The apprentice is a gradient-boosted classifier. The successor is a separate tree interpreter. The experiment demonstrates portable policy transfer. Language agents and human instruction remain future work. |
 | Did you capture a driver's inner reasoning? | We identified a useful correlation. A driver or operator would need to confirm the cue, rationale, exceptions and feasibility. |
-| Is this hand-coded? | Humans supplied the feature, search space, scoring metric and candidate generator. The weight is selected from training observations. The held-out sequence is withheld from the prediction function. |
-| Why not simply prefer the same zone? | That heuristic reached 430 matches against 431. It is competitive. The immediate value is the ability to transfer and challenge a rule with evidence. Test richer features and independent routes before making a superiority claim. |
-| Is the comparison fair? | All three policies see the same historical prefix and candidate set. Report strong and weak baselines and all decisions. Four held-out routes, overlapping stations and constrained candidates limit generalization. |
+| Is this hand-coded? | We chose the shortlist, features and scoring rule. The training records determined tree splits and leaf values. We exclude future ordering from predictions and restore actual history between choices. |
+| Why not simply prefer the same zone? | That rule scored 72.57%. Our first penalty scored 72.80%. When the first and new skills chose different stops in the current zone, the new skill matched 13,369, the first matched 3,420 and both missed 3,565. This subset diagnoses behavior. It is selected on disagreement. |
+| Is the comparison fair? | The four policies share observations and all 430,179 decisions count. No route ID crosses the split. Stops within routes are correlated. We repeated the evaluation after a candidate bug fix and now treat it as a regression benchmark. |
 | Is driver agreement a business outcome? | It is an imitation measurement. Operational impact would require independent cost, safety, on-time delivery and service evidence. A historical action may be wrong. |
 | What makes this safe? | The prototype has no dispatch authority. Approval unlocks a local evaluation. Future deployments need identity, policy controls, permissions, revocation and a human escalation path. |
 | What if two experts disagree? | Preserve conflicting evidence. Identify which context or authority changes the decision. Permit multiple acceptable actions and escalate unresolved policy questions. |
-| Why Future AGI? | The exporter can compare branch-level counts and route events without sending source records. Live trace acceptance, task-level evaluations and a real correction trace remain demonstration gates. |
+| Why Future AGI? | A separate offline SDK calculation checks every proposed stop against recorded order. It catches disagreement with our own score totals and can be rerun from the app. It cannot verify driver intent or decide which route is better. Hosted tracing is deferred. |
 | Is the data free to commercialize? | The supplied data has a noncommercial license. Separate commercial rights or appropriately authorized customer records are needed before commercial use. |
-| Can this work outside logistics? | The architecture anticipates different adapters and shared evidence contracts. Current measured evidence is confined to this Amazon subset. A second domain requires real records and independent validation. |
+| Can this work outside logistics? | The architecture anticipates different adapters and shared evidence contracts. Current measured evidence is confined to the available Amazon routes. A second domain requires real records and independent validation. |
 
 ## 15. Engineering delegation
 
@@ -572,13 +572,19 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 - One GPT-6.2 Sol specialist built the projected town, vehicles, pan and zoom. A second GPT-6.2 Sol specialist built the opt-in Future AGI exporter and mock tests, then adapted it to real route metrics.
 - After Aditya selected real Amazon records, the active application dropped the fictional dataset and example dispatcher. The early checkpoints preserve the exploratory work. No fictional observations contribute to the current metrics.
 
+### What actually happened in wave two
+
+- The lead designed the full-data compiler, model and successor contracts, froze and scored the model, fixed an empty-zone error, refitted it, integrated the product and reconciled the independent checks before pushing checkpoints.
+- The GPT-6.3 Astra specialist examined the Amazon partitions and reported source coverage and separation. Two GPT-6.2 Sol specialists worked separately on Future AGI local scoring and the interface.
+- We kept the original local split for regression. The full evaluation has now been inspected. Future model selection needs a new evaluation design.
+
 ### Proposed next work packages
 
 | Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
 |---|---|---|---|
 | 1 · complete | Integrate real replay, learning and transfer | Astra data, Sol renderer, Sol telemetry | Reproducible extract and browser walkthrough |
-| 2 · evidence | Define decision-level evaluation and freeze a new split | Astra independent examiner, Sol Future AGI tracing, Luna source audit | One genuinely observed mistake, correction and independently tested regression. Verify hosted results with authorized access. |
-| 3 · richer world | Decide information boundaries and action schema | Astra next-stop candidate expansion, Sol real timeline, Terra visual QA | More than two candidates, honest unknowns and no future leakage. Compare new model with simple baselines. |
+| 2 · complete locally | Merge full-data learning, evidence and replay | Astra source audit, Sol local SDK, Sol interface | Four independently rescored policies, one corrected regression and an explicit cloud boundary |
+| 3 · proposed | Decide where a human review can improve a decision and how to isolate future tests | Astra coverage study, Sol synchronized alternatives, Terra visual QA | Honest unknowns, confidence by route, no future leakage and an agreed source of fresh tests |
 | 4 · expert learning | Define interview, consent and policy revision | Astra question selection, Sol review workflow, Luna evidence mapping | A real operator can correct an explanation or reject it. No fictional testimony. |
 | 5 · transfer | Set recipient and ablation protocol | Separate Astra examiner, Sol agent adapter, Terra end-to-end test | Same tool budgets, reversible skill removal, isolated evaluation and reported failures |
 | 6 · release | Final review, integration and pitch | Terra presentation QA, Luna attribution check, Sol reproducibility | User approves external submission, demo rights, visibility and final artifacts. |
@@ -597,7 +603,7 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 
 ### Implementation record · 28 December 2026 IST
 
-[Private repository](https://github.com/OptimistOtaku/heirloom-worlds) · `main` · [run instructions](../README.md) · [data](heirloom/DATA.md) · [export guide](heirloom/FUTURE_AGI.md)
+[Private repository](https://github.com/OptimistOtaku/heirloom-worlds) · `main` · [run instructions](../README.md) · [data](heirloom/DATA.md) · [offline evaluator](heirloom/FI_LOCAL.md) · [optional cloud export](heirloom/FUTURE_AGI.md)
 
 | Checkpoint | What changed |
 |---|---|
@@ -605,8 +611,16 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 | `3b348f9` | Early fictional experiment with timed lookups and active questions, since superseded |
 | `d9f0ed8` | Real Amazon extract, offline importer, learned next-stop ranking, paired tests, revised exporter and removal of the fictional demo |
 | `59f4946` | Interactive replay, training sensitivity, counterexample, skill download, approval, evaluation results, trace controls and browser test |
+| `2826461` | Fetch the eight full AWS objects and audit their partitions |
+| `6459fe9` | Compile shortlists and test isolation of the recorded prefix |
+| `96ec102` | Freeze the first 144-tree model and verify portable scoring |
+| `b8811db` | Add the real Future AGI Agent Learning Kit evaluator for offline runs |
+| `1c7cb48` | Preserve the initial scores and receipt before the shortlist correction |
+| `9203a43` | Fix an empty-zone shortlist error with a training-route regression test |
+| `dccc0a5` | Refit, compute explanations, audit within-zone decisions and rescore all four policies |
+| `0da06a3` | Integrate live replay checks, feature explanations, route results and local SDK recheck |
 
-The repository also contains this handoff and subsequent maintenance commits. Run `git log -5 --oneline` for the current head. The first wave is a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
+Run `git log -10 --oneline` for the current head. Wave two is a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
 
 ### Reproduce from a checkout
 
@@ -617,6 +631,29 @@ python -B server.py --port 8731
 ```
 
 Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python application and checks need no additional packages. For frontend checks, run `npm ci --ignore-scripts` and then `node tests/browser.mjs` from the same folder in a second terminal with a supported local Chrome, Chromium or Edge executable. Set `CHROME_PATH` if needed. For a source audit use the steps in DATA.md. The direct download is optional.
+
+### Wave two · Reproduction targets
+
+Follow [the full pipeline](heirloom/DATA.md) to retrain or [the local SDK instructions](heirloom/FI_LOCAL.md) to recheck the full prediction file. Keep the original inputs and generated shards outside Git. A clean checkout can replay the committed evidence with the standard library.
+
+| Measure | Training | Evaluation |
+|---|---:|---:|
+| Routes | 6,112 | 3,052 |
+| Next-stop decisions | 898,415 | 430,179 |
+| Nearest matches | 595,572 | 288,880 |
+| Always prefer current zone | 640,537 | 312,192 |
+| Original 300-second penalty | 642,451 | 313,151 |
+| Inherited skill `311241343728003a` | 676,393 | 328,215 |
+| Actual among first three | 838,074 | 402,736 |
+| Actual in shortlist | 876,581 | 420,284 |
+
+**Evaluation** — The new model improved on the original penalty by 15,064 matches, from 72.80% to 76.30%. It won on 2,768 routes, tied on 136 and lost on 148. Against nearest, 46,117 decisions became correct and 6,782 became incorrect. All 9,895 missing answers count as misses. [Training report](heirloom/data/full_training.json) · [Evaluation report](heirloom/data/full_report.json)
+
+**Why we reran it** — On a training departure with no current-zone option, a reserved slot could go to the first stop alphabetically. The first full evaluation had 328,201 matches. The corrected shortlist covered 162 more recorded choices. We trained again with the same settings and gained 14 matches. Treat both runs as retrospective. Preserve this split for regression and reserve different records before claiming new generalization.
+
+**Verification** — All 35 Python tests passed. The browser walkthrough passed at 1440×900, 1280×720 and 390×844. A live local recheck matched the saved Future AGI Agent Learning Kit 0.3.8 receipt for 1,720,716 Equals comparisons. Ten integrity checks tie it to the evaluation. On this machine, use **Inherit → Approve & reveal results → Inspect evaluation traces → Recheck with Future AGI**. Cloud transport has only mock coverage. Keep credentials and full prediction files out of commits.
+
+### Wave one · Historical regression fixture
 
 | Regression measure | Training | Local holdout |
 |---|---:|---:|
@@ -631,12 +668,12 @@ Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python a
 
 Holdout agreement is 65.8% nearest, 73.3% fixed same-zone preference and 73.4% inherited. The strongest simple baseline is within one decision. The two-option ceiling is 435/587. There were 25 changed predictions on which both agents were wrong. These numbers are retrospective agreement, with each decision reset to actual history. Do not claim a 45-delivery improvement, savings, general intelligence or established enterprise demand.
 
-**Verified locally** — Fifteen Python tests cover provenance, real data invariants, holdout separation, skill transmission, scoring and mock telemetry. The browser flow passed at 1440×900, 1280×720 and 390×844. The importer reproduced the snapshot byte for byte from the four downloaded AWS files. No cloud acceptance or sponsor bonus has been verified.
+**Original checks** — Fifteen Python tests cover provenance, real data invariants, holdout separation, skill transmission, scoring and mock telemetry. The browser flow passed at 1440×900, 1280×720 and 390×844. The importer reproduced the snapshot byte for byte from the four downloaded AWS files. No cloud acceptance or sponsor bonus has been verified.
 
 ### Priority and schedule
 
-1. **P0, next checkpoint** — Demonstrate sponsor value on actual data. Prepare decision-level observability with redaction, test it against mocks, then verify authorized real traces and a correction. Report branch comparison, exact evidence and uncertainty. Confirm the current dashboard deadlines and data-use context before any external release.
-2. **P1** — Investigate the 152 excluded choices. Expand the candidate generator, measure coverage and isolate future labels. Use an independent real split for the revised experiment. Compare a strong zone rule, a statistical ranker and the inherited package. Keep an explicit record when the learned choice loses.
+1. **P0** — Keep the local demonstration reproducible without credentials. Hosted Future AGI tracing is deferred until Aditya has access and authorizes a specific export. Check that only aggregate counts would leave the machine. Verify receipt in Observe before claiming any hosted integration. Confirm competition dates and data-use rights before release.
+2. **P1** — Examine the 9,895 excluded choices and 148 routes where the new skill lost to the original. Define a new test source and prespecify comparisons before further tuning. Preserve the earlier split and every correction in the record.
 3. **P1** — Add human input only from a genuine consenting operator. Ask one high-information question tied to a recorded disagreement. Preserve “I don't know”. Measure whether the approved lesson improves the successor. Any user-authored edits must stay distinct from Amazon's observations.
 4. **P2** — Add synchronized alternative views, selective ablation, revocation, source-linked world editing and a second authorized organization. Revisit digital or airport operations only if there is real evidence and enough time. The earlier airport brainstorm involved deciding whether to hold a departure for connecting passengers. Its hypothetical numbers are excluded from the product.
 
@@ -652,14 +689,15 @@ Proposed pacing, subject to organizer updates — use 28–30 December for evide
 4. Aditya requested a durable masterplan and role-specific handoff, with Astra orchestrating. A short root `AGENTS.md` directs future sessions here.
 5. Aditya authorized GitHub creation and checkpoint pushes. Keep the repository private by default until he changes visibility. Push tested checkpoints. No force push, public release, external messaging or hackathon submission is implied.
 6. Aditya chose Amazon and real organizational records only. That decision overrides all earlier ideas about making a fictional demonstration the centerpiece. Do not mix synthetic rows, invented motives or simulated receipts into reported data.
+7. Aditya requested the full Amazon release, richer learning and real Future AGI integration. We used all matched records and ran the official local evaluator on every prediction. He will obtain the cloud keys later. Continue local work without them. Do not request keys in chat, transmit records or initiate a hosted trace.
 
 ### Still open
 
 - Confirm the submission track, teammate allocation, consent for any expert interviews and the final public name.
 - Resolve permission for any use beyond noncommercial research and confirm how a competition presentation will be handled.
-- Verify access and credits for Future AGI. The exporter works against a mock. Confirm a real hosted trace and independent evaluation before claiming sponsor integration on stage.
+- Verify hosted access and credits when available. Show the local SDK evidence on stage only within authorized data-use terms. Keep any hosted claim separate.
 - Decide the operational target with a domain expert. The current agreement metric cannot establish commercial value.
-- Select a fresh route partition and an examiner independent of the model author. Keep the present sample available for regression and transparency.
+- Select a fresh test source and an examiner independent of the model author. Keep both the original sample and the full evaluation available for regression and transparency.
 
 ### Restart prompt
 

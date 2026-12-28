@@ -1,6 +1,6 @@
 # Share an offline Amazon route evaluation with Future AGI Observe
 
-Heirloom Worlds runs locally by default. To share a run, set these environment variables in the process that starts the app, then restart it.
+The working [Agent Learning Kit evaluation](FI_LOCAL.md) runs offline without keys. Aditya deferred hosted tracing. No cloud results have been collected. To enable the optional cloud exporter later, use the [Future AGI key dashboard](https://app.futureagi.com/dashboard/keys) and set these process environment variables or literal assignments in the Git-ignored `outputs/heirloom/.env`. Environment variables take precedence. Refresh the app after changing the file.
 
 | Variable | Value |
 | --- | --- |
@@ -9,9 +9,9 @@ Heirloom Worlds runs locally by default. To share a run, set these environment v
 | `FI_SECRET_KEY` | Matching secret from the same workspace |
 | `FI_PROJECT_NAME` | A non-sensitive project name such as `heirloom-demo` |
 
-Use printable ASCII values without spaces. Keep the keys in the server environment. Choose the run to share and explicitly request its export. Each request sends one trace with a fresh random ID. Open the named project in Observe and look for `heirloom.route_evaluation`. Future AGI can create the project on first use. To disable sharing, unset `HEIRLOOM_FUTURE_AGI` and restart. [Future AGI setup and project routing](https://docs.futureagi.com/docs/integrations/opentelemetry)
+Use printable ASCII values without spaces. Keep credentials on the local server. Never send them through chat or add the file to Git. Choose the run to share and explicitly request its export. Each request sends one trace with a fresh random ID. Open the named project in Observe and look for `heirloom.route_evaluation`. Future AGI can create the project on first use. To disable sharing, set `HEIRLOOM_FUTURE_AGI=0` and refresh. [Future AGI setup and project routing](https://docs.futureagi.com/docs/integrations/opentelemetry)
 
-The span records the branch, decision count, match count and zone penalty in seconds. Each route event contains only decision and match counts. Route and sequence identifiers, addresses, coordinates and source records stay local. A match measures agreement with the recorded sequence. These offline metrics cannot establish delivery success. Span timestamps measure export preparation.
+The span records the branch, decision and match counts, tree count and maximum shortlist size. The 24 batch events contain only decision and match counts, aggregating at most 128 routes per event. Route and sequence identifiers, addresses, coordinates and source records stay local. A match measures agreement with the recorded sequence. These offline metrics cannot establish delivery success. Span timestamps measure export preparation.
 
 The Python standard library sends OTLP JSON over HTTPS to `https://api.futureagi.com/tracer/v1/traces`. The client refuses redirects and makes one attempt. If delivery is uncertain, check Observe before sending again to avoid duplicates. [OTLP JSON encoding](https://opentelemetry.io/docs/specs/otlp/#json-protobuf-encoding)
 
