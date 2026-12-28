@@ -10,6 +10,7 @@ import zlib
 
 from .corrections import Teacher, condition, require, screen
 from .lesson_exam import Exam
+from .refusal import shield
 from .skill import version
 from .world import DATA, load
 
@@ -125,6 +126,9 @@ class Study:
         if choice!=alt:
             return dict(state,phase="outside")
         lesson = self.teacher.propose(card["flags"],cue)
+        if lesson["passed"]:
+            check = shield().filter(self.teacher.packet([lesson["rule"]]))
+            lesson["screen"] = check["checks"][0]
         state.update(phase="validated" if lesson["passed"] else "blocked",lesson=lesson)
         return state
 
@@ -138,6 +142,16 @@ class Study:
         trial.update(examples=[examples[k] for k in ("gain","loss","other") if k in examples],
                      status=release_status(trial["totals"]),packet=packet)
         return trial
+
+    def protected(self,packet):
+        """Select a packet on training evidence only, then run the protected branch."""
+        self.gate(packet)
+        check = shield().filter(packet)
+        trial,changes = self.exam.compare(check["packet"])
+        if not check["retained"]:
+            require(not any(changes) and trial["totals"]["base"]==trial["totals"]["inherited"])
+        return dict(outcome=check["outcome"],reason=check["reason"],retained=check["retained"],
+                    totals=trial["totals"],version=check["packet"]["version"])
 
     def revoke(self,trial):
         result,_ = self.exam.revoke(trial)
@@ -177,7 +191,8 @@ class Lab:
     def change(self,req):
         token,rev,action = req.get("session"),req.get("revision"),req.get("action")
         require(type(token) is str and type(rev) is int and type(action) is str)
-        allowed = {"teach":{"choice","id","cue","consent"},"inherit":{"approval"},"page":{"page"}}
+        allowed = {"teach":{"choice","id","cue","consent"},"inherit":{"approval"},
+                   "protect":{"approval"},"page":{"page"}}
         require(req.keys()<=({"session","revision","action"}|allowed.get(action,set())))
         with self.lock:
             self.expire()
@@ -194,11 +209,14 @@ class Lab:
                 active = s.teach(req,page)
             elif action=="discard" and phase in ("validated","blocked"):
                 active = dict(active,phase="discarded",lesson=None)
-            elif action=="inherit" and phase=="validated":
+            elif action in ("inherit","protect") and phase=="validated":
                 packet = s.teacher.packet([active["lesson"]["rule"]])
                 require(packet["version"]==req.get("approval")==active["lesson"]["version"],
                         "Approve this exact lesson first.")
-                active = dict(active,phase="inherited",trial=s.inherit(packet))
+                if action=="protect":
+                    active = dict(active,phase="protected",protection=s.protected(packet))
+                else:
+                    active = dict(active,phase="inherited",trial=s.inherit(packet))
             elif action=="revoke" and phase=="inherited":
                 active = dict(active,phase="revoked",trial=s.revoke(active["trial"]))
             else:
