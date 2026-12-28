@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from heirloom import observe
+from heirloom import dream, observe
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -38,6 +38,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path in ("/api/dream","/api/dream/skill","/api/dream/receipt"):
+            try:
+                if path == "/api/dream":
+                    return self.reply(dream.lab.open())
+                return self.reply(dream.study().bundle if path.endswith("/skill") else dream.study().receipt)
+            except (ValueError, KeyError, TypeError, OSError, dream.zlib.error):
+                return self.reply({"error":"Check the Dream Engine evidence and receipt."},503)
         if path == "/api/skill":
             return self.reply(packet())
         if path == "/api/world":
@@ -53,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/transfer", "/api/export", "/api/audit"):
+        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -62,6 +69,8 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/api/dream":
+                return self.reply(dream.lab.change(data))
             if self.path == "/api/audit":
                 return self.reply(rerun_audit(data.get("approval")))
             result = transfer(data.get("approval"))
