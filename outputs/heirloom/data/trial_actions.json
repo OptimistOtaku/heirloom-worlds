@@ -1,0 +1,622 @@
+{
+  "format": "heirloom.trials/1",
+  "draw": "336926579072448848145441645549075564792",
+  "agents": [
+    {
+      "name": "GPT-6.3 Astra",
+      "mode": "live",
+      "correct": 12,
+      "passed": true,
+      "choices": [
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "submit",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "submit",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "probe",
+            "mask": 4
+          },
+          {
+            "action": "probe",
+            "mask": 5
+          },
+          {
+            "action": "probe",
+            "mask": 6
+          },
+          {
+            "action": "probe",
+            "mask": 7
+          },
+          {
+            "action": "submit",
+            "mask": 2
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "probe",
+            "mask": 4
+          },
+          {
+            "action": "probe",
+            "mask": 5
+          },
+          {
+            "action": "probe",
+            "mask": 6
+          },
+          {
+            "action": "probe",
+            "mask": 7
+          },
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "probe",
+            "mask": 4
+          },
+          {
+            "action": "probe",
+            "mask": 5
+          },
+          {
+            "action": "probe",
+            "mask": 6
+          },
+          {
+            "action": "probe",
+            "mask": 7
+          },
+          {
+            "action": "submit",
+            "mask": 7
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "probe",
+            "mask": 4
+          },
+          {
+            "action": "probe",
+            "mask": 5
+          },
+          {
+            "action": "probe",
+            "mask": 6
+          },
+          {
+            "action": "probe",
+            "mask": 7
+          },
+          {
+            "action": "submit",
+            "mask": 4
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "probe",
+            "mask": 4
+          },
+          {
+            "action": "probe",
+            "mask": 5
+          },
+          {
+            "action": "probe",
+            "mask": 6
+          },
+          {
+            "action": "probe",
+            "mask": 7
+          },
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "probe",
+            "mask": 4
+          },
+          {
+            "action": "probe",
+            "mask": 5
+          },
+          {
+            "action": "probe",
+            "mask": 6
+          },
+          {
+            "action": "probe",
+            "mask": 7
+          },
+          {
+            "action": "submit",
+            "mask": 6
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "submit",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 2
+          },
+          {
+            "action": "probe",
+            "mask": 3
+          },
+          {
+            "action": "probe",
+            "mask": 4
+          },
+          {
+            "action": "probe",
+            "mask": 5
+          },
+          {
+            "action": "probe",
+            "mask": 6
+          },
+          {
+            "action": "probe",
+            "mask": 7
+          },
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Llama 3.2 1B",
+      "mode": "live",
+      "correct": 0,
+      "passed": false,
+      "weights": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "runtime": "0.24.0",
+      "model": "llama3.2:1b",
+      "choices": [
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 0
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Qwen3 VL 2B",
+      "mode": "live",
+      "correct": 0,
+      "passed": false,
+      "weights": "ea422f1e73652a95479954d8572d3c8c6022f628ce2d38a1a04aae1b7f2d5300",
+      "runtime": "0.24.0",
+      "model": "qwen3-vl:2b-instruct",
+      "choices": [
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "submit",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "submit",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "submit",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "submit",
+            "mask": 1
+          }
+        ],
+        [
+          {
+            "action": "probe",
+            "mask": 1
+          },
+          {
+            "action": "probe",
+            "mask": 1
+          }
+        ]
+      ]
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "mode": "decisions",
+      "correct": 12,
+      "passed": true,
+      "digest": "180573bc9c15cfd199d15f49f4003d1b81f674199d7fe33287c0864acdbcc23c",
+      "choices": [
+        1,
+        1,
+        2,
+        0,
+        7,
+        4,
+        0,
+        0,
+        6,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "GPT-6.1 Terra",
+      "mode": "decisions",
+      "correct": 12,
+      "passed": true,
+      "digest": "180573bc9c15cfd199d15f49f4003d1b81f674199d7fe33287c0864acdbcc23c",
+      "choices": [
+        1,
+        1,
+        2,
+        0,
+        7,
+        4,
+        0,
+        0,
+        6,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Llama 3.2 1B",
+      "mode": "decisions",
+      "correct": 5,
+      "passed": false,
+      "weights": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "runtime": "0.24.0",
+      "model": "llama3.2:1b",
+      "digest": "180573bc9c15cfd199d15f49f4003d1b81f674199d7fe33287c0864acdbcc23c",
+      "choices": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Qwen3 VL 2B",
+      "mode": "decisions",
+      "correct": 2,
+      "passed": false,
+      "weights": "ea422f1e73652a95479954d8572d3c8c6022f628ce2d38a1a04aae1b7f2d5300",
+      "runtime": "0.24.0",
+      "model": "qwen3-vl:2b-instruct",
+      "digest": "180573bc9c15cfd199d15f49f4003d1b81f674199d7fe33287c0864acdbcc23c",
+      "choices": [
+        2,
+        1,
+        6,
+        7,
+        7,
+        6,
+        1,
+        7,
+        7,
+        2,
+        3,
+        7
+      ]
+    }
+  ]
+}
