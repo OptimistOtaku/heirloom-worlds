@@ -17,6 +17,16 @@ python -B server.py --port 8731
 
 Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local server with Ctrl+C. Use the repository's [masterplan](outputs/masterplan.md) for the research, product vision, delegation and continuation notes.
 
+## Teach a fresh planner in 3D
+
+**[Take the Succession Test](http://127.0.0.1:8731/interview.html)** · [Protocol and CPU options](outputs/heirloom/SUCCESSION.md) · [Future AGI audit](outputs/heirloom/data/succession_receipt.json)
+
+1. Tap a stop on the map. The apprentice chooses its next question to separate possible rules. You can skip a pair or select **I need more information**. A missing fact can block the handover. A note never becomes a policy.
+2. For a reproducible software demonstration, choose the shorter **Est. drive** every time. After three teaching choices the apprentice freezes a rule. It tests the rule against your next three choices on different routes. Change one of those answers to see a refusal. To run a genuine interview, leave the choices to the participant.
+3. If all three agree, inspect the six shift comparisons. The shorter-drive rule adds 313 seconds of estimated travel on 0262 and removes 319.4 seconds on 1383. Select 1383 and **Approve trial**. Two agents start fresh from the depot. **Run AI** advances them. **Revoke rule** affects the successor’s future choices. **Finish shift** compares the full plans.
+
+This tests selection among twelve possible preferences on real manifests. No operator study has been completed. The dispatch planner and interview run on CPU. The 3D map uses browser graphics. The optional local Llama follow-up is off by default. A standard question is always available. The separate 8B training experiment requires a hosted GPU.
+
 ## Run the AI in 3D
 
 **[Start a live shift](http://127.0.0.1:8731/live.html?route=1415)** · [Start with two agents](http://127.0.0.1:8731/live.html?route=1415&pair=1) · [Try an 18-stop shift](http://127.0.0.1:8731/live.html?route=1383)

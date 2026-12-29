@@ -156,3 +156,9 @@ node tests/live.mjs
 python -B tools/compile_dispatch.py ../../work/amazon-full --check
 python -I -S -B tools/audit_dispatch.py --sdk ../../work/fi-local --check
 ```
+
+## Wave twelve · Succession Test
+
+The [interview](SUCCESSION.md) uses the same sixteen attributed Amazon manifests under CC BY-NC 4.0. It derives decision pairs from the planner’s own paths and exposes eight rounded observations. No new records, recorded choices or operator responses enter the [rehearsal receipt](data/succession_receipt.json). The adaptation stores rule identifiers, model and manifest bindings, route ordinals, switch counts and estimated travel changes from six independent depot starts per preference. All maps, alternative paths and costs are illustrative simulations. The station split separates activities in this exercise only. The underlying routes were previously inspected.
+
+The optional local question selector receives text only after an explicit local request. Follow-up answers are never used to fit a policy. Interviews are held in process memory for up to 30 minutes of inactivity, with expired records discarded on subsequent access. Restart and handover remove the old interview. The session handoff uses a one-time approval in the browser tab. Reloading a live shift begins a new simulation.
