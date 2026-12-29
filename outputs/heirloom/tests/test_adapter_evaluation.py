@@ -10,6 +10,7 @@ from heirloom.trial_proof import describe
 from tools.adapter_artifacts import ADAPTERS, check_weights, load_adapters, validate
 from tools.evaluate_adapters import DEV, check_dev, digest, episode, freeze, summarize
 from tools.paired_guest import public, assess
+from tools.learning_diagnosis import difference
 
 
 class EvaluationTests(unittest.TestCase):
@@ -55,6 +56,17 @@ class EvaluationTests(unittest.TestCase):
         for raw in (b"", b"not a tensor", bytes(100001)):
             with self.assertRaises(ValueError):
                 check_weights(raw,"llama")
+
+    def test_first_failure_alignment_preserves_shared_prefix(self):
+        case = self.cases[0]
+        bad = episode(case, [0.0]*8, self.replay)["actions"]
+        good = episode(case, self.control, self.replay)["actions"]
+        self.assertEqual(bad[0], good[0])
+        contrast = difference(case, bad, good)
+        self.assertEqual(contrast[1], -1)
+        self.assertTrue(any(contrast))
+        with self.assertRaises(ValueError):
+            difference(case, good, good)
 
     def test_no_draw_on_stale_development(self):
         with patch("tools.evaluate_adapters.secrets.randbits") as draw:

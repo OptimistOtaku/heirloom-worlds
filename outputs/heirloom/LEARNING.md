@@ -26,3 +26,25 @@ This architecture deliberately makes the reasoning boundary small. Full row rank
 1. Run 16 development draws (82000–82015) for all five systems. Validation previously helped choose the three skills, so this remains an internal check. Freeze both adapters, the readouts, development report and implementation on private main.
 2. Reserve 32 new draws once, using 128 bits of randomness per draw. Persist the reservation before executing any policy. Reuse it on interruption. Require 12/12 on each exam. Record every action, failure type, repeat of a complete public count table across partitions and independent SDK grade. Across draws the same historical routes may recur.
 3. For a small side-by-side demonstration, reserve the **first** of those draws for a fresh GPT-6.3 Astra participant. Give it the public instructions and the opening states only. It must specify its own inspections. After those actions, show the counts it obtained and accept a single submission per open round. Report it separately as a batched, single-draw test. Do not extrapolate that result to 32 draws or combine it with Wave seven.
+
+## Reproduction
+
+From `outputs/heirloom`, install [the isolated SDK](FI_LOCAL.md) and create a new empty working directory at `../../work/learning-check`. Recreate the preference file and a self-contained notebook. The packager reads the frozen preferences and checks their SHA-256. The newly generated file must match the frozen one byte for byte.
+
+```sh
+python -I -S -B tools/collect_preferences.py --sdk ../../work/fi-local --out ../../work/learning-check/preferences.json
+python -I -S -B tools/pack_training.py ../../work/learning-check/heirloom.ipynb
+```
+
+For a fresh fit, keep the Kaggle notebook private. It needs internet to fetch the two pinned 4-bit checkpoints and Python dependencies. No Future AGI or Kaggle credentials belong inside the notebook. Run the two cells on a GPU and retain both JSON reports and both safetensors files. Never copy base-model files into the repository. The verifier binds the training inputs, model revision, layer, tensor shapes, weight hash and scores for every training contrast. The reports describe a particular machine and library stack. Different devices can yield different floating-point scores. The direct control can be refitted with SciPy 1.16.2 using `python -B tools/linear_control.py` in a fresh directory tree without an existing `data/adapters/linear.json`.
+
+To reproduce existing results, run the following commands **after the corresponding artifacts exist**. A replay never samples replacement draws. The first command measures how often the exact first differing move of a successful correction was represented by a training contrast. This is retrospective coverage of the 8B models' own failures, separate from the smaller models' earlier action traces. These discovery results measure in-sample behavior.
+
+```sh
+python -I -S -B tools/learning_diagnosis.py --sdk ../../work/fi-local --check
+python -I -S -B tools/evaluate_adapters.py --sdk ../../work/fi-local --phase dev --check
+python -I -S -B tools/evaluate_adapters.py --sdk ../../work/fi-local --phase test --check
+python -I -S -B tools/paired_guest.py check --sdk ../../work/fi-local
+```
+
+During the original experiment only, the lead creates discovery and development reports by omitting `--check`. The lead commits those files, pushes the checkpoint and then invokes the test phase once without `--check`. The first draw can be presented to a new participant through `tools/paired_guest.py open`, then `inspect --response <orders.json>` with one list of requested probe IDs per round, then `submit --response <choices.json> --sdk ../../work/fi-local`. Keep the draw IDs, examiner, scripts, results and all training materials away from the guest. Batched actions differ from a live stream of calls. The verifier can certify the recorded behavior only.
