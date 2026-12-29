@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from heirloom import arena_lab, city, dream, lessons, observe, parallel, search
+from heirloom import arena_lab, city, dispatch, dream, lessons, observe, parallel, search
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -38,6 +38,17 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path == "/api/dispatch":
+            args = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+            try:
+                route = args.get("route", ["1415"])
+                pair = args.get("pair", ["0"])
+                if (set(args) - {"route", "pair"} or pair not in (["0"], ["1"])
+                        or len(route) != 1 or not route[0].isdigit() or len(route[0]) > 4):
+                    raise ValueError()
+                return self.reply(dispatch.lab.open(int(route[0]), pair == ["1"]))
+            except (ValueError, KeyError, TypeError, OSError, lessons.zlib.error):
+                return self.reply({"error":"Check the route number and local dispatch data."},400)
         if path == "/api/parallel":
             args = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
             number = args.get("skill", ["1"])
@@ -106,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel"):
+        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel", "/api/dispatch"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -115,6 +126,8 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/api/dispatch":
+                return self.reply(dispatch.lab.change(data))
             if self.path == "/api/parallel":
                 return self.reply(parallel.lab.change(data))
             if self.path == "/api/arena":
