@@ -51,7 +51,7 @@ try{
     }
     const [response]=await Promise.all([page.waitForResponse(r=>r.url()===endpoint),page.goto(url+'#arena')])
     assert.equal(response.status(),200)
-    const {study,trials}=await response.json()
+    const {study,trials,learning}=await response.json()
     await action('play').waitFor()
     await page.evaluate(()=>document.fonts.ready)
     assert.equal(page.url(),url+'#arena')
@@ -92,6 +92,24 @@ try{
     }
     const audit=await arena.locator('.ar-gate').innerText()
     assert.ok(audit.includes(trials.sdk)&&audit.includes(trials.comparisons.toLocaleString('en-US')))
+    const experiment=arena.locator('.ar-learning')
+    for(const count of [learning.grades,learning.contrasts,learning.cases]){
+      assert.ok((await experiment.innerText()).includes(count.toLocaleString('en-US')))
+    }
+    const table=experiment.locator('tbody tr')
+    assert.equal(await table.count(),learning.test?2:0)
+    if(learning.test){
+      for(const [i,key] of ['llama','qwen'].entries()){
+        const values=['before','after'].map(stage=>learning.test.totals[key+'_'+stage])
+        assert.deepEqual(await table.nth(i).locator('td strong').allTextContents(),values.map(v=>v.passed+'/'+v.exams))
+        assert.deepEqual(await table.nth(i).locator('td small').allTextContents(),values.map(v=>v.correct+'/'+v.rounds))
+      }
+      if(learning.guest)assert.ok((await experiment.locator('.ar-errors').innerText()).includes(learning.guest.correct+'/12'))
+    }else assert.match(await experiment.innerText(),/evaluation pending/)
+    for(const summary of await experiment.locator('summary').all())await summary.click()
+    await check('learning')
+    if(process.env.SHOTS)await experiment.screenshot({path:process.env.SHOTS+'/learning-detail-'+width+'.png'})
+    for(const summary of await experiment.locator('summary').all())await summary.click()
     await check('arena-trials')
     if(width===1440){
       await page.setViewportSize({width,height:1510})

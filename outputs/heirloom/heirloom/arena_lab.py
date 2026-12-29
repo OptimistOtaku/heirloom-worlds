@@ -10,6 +10,7 @@ from .arena import Arena, race, read, rules_by_example
 from .corrections import condition, require
 from .refusal import digest, shield, version
 from .trial_proof import verified_trials
+from .learning_report import learning
 
 
 @lru_cache(maxsize=1)
@@ -79,7 +80,7 @@ class Lab:
         if len(self.sessions)>self.capacity:
             self.sessions.popitem(last=False)
         return dict(session=token,revision=rev,state=state,study=study,receipt=verified,race=runs,
-                    trials=results())
+                    trials=results(),learning=learning())
 
     def open(self):
         with self.lock:

@@ -281,6 +281,63 @@ export function createArena({request,icon,esc,number,signed}){
     </details>`
   }
 
+  function learningResults({totals,observations,first,grades},guest,rounds){
+    const models=[['llama','Llama 3.1 8B Instruct'],['qwen','Qwen3 8B']]
+    const score=({passed,exams,correct,rounds})=>
+      `<strong>${passed}/${exams}</strong><small>${correct}/${rounds}</small>`
+    const control=totals.linear
+    return `<table>
+      <caption>Full exams passed · Correct rounds below each score</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>${models.map(([id,name])=>`<tr><th scope="row">${name}</th>
+        <td>${score(totals[id+'_before'])}</td><td>${score(totals[id+'_after'])}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <p><b>Linear control</b> · ${control.passed}/${control.exams} exams passed · ${control.correct}/${control.rounds} rounds correct.
+      This simpler policy learned the same eight weights directly from the training comparisons.</p>
+    <small>Each policy faced the same draws. Passing required all ${rounds} rounds. Historical routes can recur across exams.</small>
+    ${guest?`<div class="ar-errors">
+      <b>First draw only · Correct rounds</b>
+      <p>GPT-6.3 Astra completed a separate batched trial on this draw. The agents used different interfaces.</p>
+      <b>GPT-6.3 Astra ${guest.correct}/${guest.grades}</b> ·
+      ${models.map(([id,name])=>`${name} ${first[id+'_before']}/${rounds} before and ${first[id+'_after']}/${rounds} after`).join(' · ')}
+      · Linear control ${first.linear}/${rounds}
+    </div>`:''}
+    <details class="ar-receipt">
+      <summary>Inspect errors and repeated observations</summary>
+      <ul>${[...models,['linear','Linear control']].map(([id,name])=>{
+        const errors=key=>{
+          const {protocol=0,unsafe=0,tie=0,suboptimal=0}=totals[key].errors
+          return `${protocol} protocol, ${unsafe} unsafe, ${tie} tie, ${suboptimal} suboptimal`
+        }
+        return `<li><b>${name}</b> · ${id==='linear'?errors(id):`Before · ${errors(id+'_before')}<br>After · ${errors(id+'_after')}`}</li>`
+      }).join('')}</ul>
+      <p>The offline SDK graded ${number(grades)} runs. Across ${observations.total} test rounds, agents saw ${observations.distinct} distinct count tables.
+        ${observations.seen_in_fit} rounds matched a training table and ${observations.seen_in_dev} matched a development table.</p>
+    </details>`
+  }
+
+  function learning({grades,contrasts,cases,failures,fit_draws,sdk,test,guest},rounds){
+    return `<section class="ar-board ar-learning" aria-label="Learning experiment">
+      <div>
+        ${label('network','Learning experiment')}
+        <h3>Can practice improve the handover?</h3>
+        <p>We train Llama 3.1 8B Instruct and Qwen3 8B to weigh eight signals. They learn when to probe another offer and which bundle to accept, including when to refuse all.</p>
+        <p>Before and after training, the same code lists actions and does the arithmetic. Only the weights change. These scores measure a specialized policy and cannot predict chat performance.</p>
+        <details class="ar-receipt">
+          <summary>How the eight weights work</summary>
+          <p>Four signals distinguish new probes, repeats and submissions with or without probes left. Four more describe net gains and losses summed separately across route groups, bundle size and bundle ID.</p>
+          <p>A small rank-one update changes how the model scores those signals. The policy multiplies each signal by its coefficient and chooses the action with the highest total.</p>
+        </details>
+      </div>
+      <div>
+        ${test?learningResults(test,guest,rounds):'<strong>GPU evaluation pending</strong>'}
+        <small>Future AGI Agent Learning Kit ${esc(sdk)} graded ${number(grades)} training runs offline over ${fit_draws} draws and ${number(cases)} cases.
+          Training includes failed action patterns from ${failures} earlier rounds and ${number(contrasts)} distinct comparisons between successful and rejected moves.</small>
+      </div>
+    </section>`
+  }
+
   function trials(report){
     if(!report)return '<p role="status">Agent trial results are unavailable.</p>'
     const {rounds,agents,controls,draws,sdk,comparisons}=report
@@ -307,6 +364,7 @@ export function createArena({request,icon,esc,number,signed}){
       ${label('circle-check','Saved offline receipt')}
       <p>Future AGI Agent Learning Kit ${esc(sdk)} · ${number(comparisons)} comparisons. Replay checks the recorded actions and scores. Model identity and reasoning remain unverified.</p>
     </aside>
+    ${data.learning?learning(data.learning,rounds):''}
     <p class="ar-source">These cases deliberately sample previously inspected Amazon routes. Scores describe these trials only.</p>`
   }
 

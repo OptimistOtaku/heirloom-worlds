@@ -1,14 +1,15 @@
 """Protect draw reservation, exact scoring and the checkpoint boundary."""
 from copy import deepcopy
-import json
 import unittest
 from unittest.mock import patch
 
 from heirloom.arena import read
 from heirloom.learning_cases import sample_split
+from heirloom.learning_report import learning
 from heirloom.trial_proof import describe
 from tools.adapter_artifacts import ADAPTERS, check_weights, load_adapters, validate
 from tools.evaluate_adapters import DEV, check_dev, digest, episode, freeze, summarize
+from tools.paired_guest import public, assess
 
 
 class EvaluationTests(unittest.TestCase):
@@ -60,6 +61,23 @@ class EvaluationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Dev evidence"):
                 freeze(dict(version="stale"), {})
             draw.assert_not_called()
+
+    def test_guest_has_only_counts_and_owns_probes(self):
+        openings = public(self.cases)
+        self.assertTrue(all(set(frame) == {"round","offers","budget"} for frame in openings))
+        orders = [[1,1] for _ in self.cases]
+        frames = public(self.cases, orders)
+        self.assertTrue(all(f["closed"] and len(f["counts"]) == 1 for f in frames))
+        records = assess(self.cases, orders, [0]*12, self.replay)
+        self.assertTrue(all(len(r["actions"]) == 2 and r["error"] == "protocol" for r in records))
+
+    def test_learning_summary_excludes_hidden_data(self):
+        view = learning()
+        self.assertEqual((view["grades"], view["contrasts"], view["cases"]), (17280,2437,1152))
+        for key in ("'draw':", "'draws':", "'orders':", "'probes':", "'tables':", "'logits':"):
+            self.assertNotIn(key, repr(view))
+        self.assertEqual(view["test"] is not None, (ADAPTERS/"test.json").exists())
+        self.assertEqual(view["guest"] is not None, (ADAPTERS/"guest.json").exists())
 
     @unittest.skipUnless((ADAPTERS/"dev.json").is_file(), "Requires recorded Kaggle development outputs")
     def test_recompute_checkpoint_scores_and_dev_binding(self):
