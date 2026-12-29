@@ -3,7 +3,7 @@
 const clamp = (x,a,b) => Math.max(a, Math.min(b,x))
 const length = (a,b) => Math.hypot(b.x-a.x,b.z-a.z)
 const mix = (a,b,t) => ({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t})
-const smooth = t => t*t*(3-2*t)
+export const smooth = t => t*t*(3-2*t)
 const street = v => 12*Math.round(v/12)
 
 // The review index counts departures globally, starting at zero. Each route
@@ -41,7 +41,7 @@ function place(x,z,used) {
   return {x:best.x,z:best.z}
 }
 
-function connect(a,b){
+export function streetLeg(a,b){
   const vertical=a.x%12===0
   const road=vertical?'x':'z', axis=vertical?'z':'x'
   const corners=[]
@@ -61,7 +61,9 @@ function connect(a,b){
     }
   }
   path.push(b)
-  return path
+  const distances=[0]
+  for(let j=1;j<path.length;j++)distances.push(distances.at(-1)+length(path[j-1],path[j]))
+  return {path,distances}
 }
 
 export function compileCity({number,rows}){
@@ -70,20 +72,23 @@ export function compileCity({number,rows}){
     ({code,zone,...place(x,z,used),proposal,ask,expanded}))
   const legs=[], times=[0], distances=[]
   for(let i=1;i<stops.length;i++){
-    const path=connect(stops[i-1],stops[i]), d=[0]
-    for(let j=1;j<path.length;j++)d.push(d.at(-1)+length(path[j-1],path[j]))
+    const {path,distances:d}=streetLeg(stops[i-1],stops[i])
     legs.push(path);distances.push(d)
     times.push(times.at(-1)+.7+Math.sqrt(d.at(-1))*.43)
   }
   return {seed:number+1,stops,legs,distances,times,duration:times.at(-1)}
 }
 
-function pose(city,i,progress){
-  const path=city.legs[i], d=city.distances[i], target=progress*d.at(-1)
+export function pathPose(path,d,progress){
+  const target=progress*d.at(-1)
   let j=1
   while(j<d.length-1 && target>d[j])j++
   const a=path[j-1], b=path[j]
   return {...mix(a,b,(target-d[j-1])/(d[j]-d[j-1])), heading:Math.atan2(b.x-a.x,b.z-a.z)}
+}
+
+function pose(city,i,progress){
+  return pathPose(city.legs[i],city.distances[i],progress)
 }
 
 export function atTime(city,seconds){
