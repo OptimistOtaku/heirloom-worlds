@@ -21,6 +21,8 @@ Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local serv
 
 **For Track 05, start with [Agent trials](http://127.0.0.1:8731/#trials).** Open each run to inspect the decisions. One of three live entrants completed all 12 rounds. Two other models passed a separate decision-only test with the mandatory probes supplied. See the [exam and limits](outputs/heirloom/TRIALS.md), [recorded actions](outputs/heirloom/data/trial_actions.json) and [6,644 offline verdict checks](outputs/heirloom/data/trial_receipt.json).
 
+The [Wave eight learning experiment](outputs/heirloom/LEARNING.md) uses 17,280 offline Future AGI grades from real Amazon practice cases. We test Llama 3.1 8B Instruct and Qwen3 8B as structured policies. Each is paired with its own frozen baseline. A direct linear control measures whether the language models add value beyond eight learned coefficients. The earlier live chat trials use a different interface.
+
 Open [Dream → Arena](http://127.0.0.1:8731/#arena). You are reviewing a planner change. Can you improve agreement without making any route group worse?
 
 1. Choose **Counterexamples**. Two real decisions match on every recorded cue the correction can see. The same rule fixes one and breaks the other. Expand **Where the losses came from** for the overlap analysis.

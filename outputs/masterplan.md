@@ -4,7 +4,7 @@
 *Master plan for the founding team, collaborators and future coding sessions*
 Implementation snapshot · 29 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
 
-> **Wave seven is running locally. [Agent trials](http://127.0.0.1:8731/#trials) shows the seven recorded runs, failure reasons and shortcut comparisons.** Read [the current exam](heirloom/TRIALS.md) and [Problem 01 plus Track 05 recommendation](heirloom/TRACKS.md). Wave four remains the reference for the planner. Use only real Amazon records. Check [implementation](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions) first. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
+> **Wave eight tests whether a successor can learn the Arena from its failures.** Read [the adapter experiment](heirloom/LEARNING.md), [the original agent trials](heirloom/TRIALS.md) and [Problem 01 plus Track 05 recommendation](heirloom/TRACKS.md). Start the server to open [Agent trials](http://127.0.0.1:8731/#trials). Wave four remains the reference for the planner. Use only real Amazon records. Check [implementation](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions) first. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
 
 **The question that matters**
 Can a fresh successor recognize when an unwritten exception matters, obtain the missing information and handle a case the original expert never demonstrated?
@@ -29,7 +29,8 @@ This is the portable source of project context. A teammate should be able to use
 | Confirmed first scope | Amazon Last Mile Routing Research Challenge data only. Measure how closely a fresh successor can reproduce a recorded next-stop choice on different routes. Recommend Real business problems and Best RL environment. No entry has been submitted. |
 | Engineering direction | GPT-6.3 Astra leads and owns hard architectural decisions, integration and acceptance. Use the approved models in [section 15](#15-engineering-delegation). **Exclude GPT-6.2 Astra from every role, including fallback and review.** |
 | Evidence today | One of three live entrants passed the revised exam. Two of four decision-only entrants passed. A separate controlled stress test rejected all 17 shortcut policies across 32 draws. The local SDK rechecked 6,644 verdicts. The underlying protected recipient retained the Wave 4 baseline. These are internal tests on previously inspected routes. |
-| Next authorized action | Continue the local build and push tested checkpoints to private GitHub. Aditya configured local keys. His authorization for one aggregate trace was used. Do not send another without his express direction. See [section 16](#16-delivery-plan). |
+| Wave eight | Aditya requested larger Llama and Qwen models on private Kaggle GPUs. Keep the local GPU out of training and model inference. The offline Agent Learning Kit graded 17,280 practice trajectories on the discovery partition. Compare each 8B model with its own frozen readout and a direct linear control. |
+| Next authorized action | Continue the build and push tested checkpoints to private GitHub. Aditya configured local keys. His authorization for one aggregate Future AGI trace was used. Do not send another without his express direction. See [section 16](#16-delivery-plan). |
 
 ### Read by responsibility
 
@@ -623,6 +624,11 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 - Three fresh sessions served as blinded participants, separate from the implementation roles. An Astra participant played through the live terminal. Sol and Terra took the decision-only test. Llama 3.2 1B and Qwen3 VL 2B Instruct were external test subjects only. Ollama ran on a private loopback port with cloud access disabled. The dedicated service was shut down after testing.
 - Keep the recorded failing actions, the previous exam and the less strict six-round results. Future experiments should use unseen private draws and independently supplied agents. Avoid grade changes based on model name.
 
+### What actually happened in wave eight
+
+- Astra led the training protocol, action representation, preference collection, GPU worker, private notebook delivery, artifact integrity checks, evaluation and integration. An Astra specialist implemented separate route partitions. Sol implemented the offline reward interface. A second Sol review identified the eight independent coefficients and the need for a linear control. A Sol interface specialist gave the learning experiment a separate section under Agent trials.
+- Llama and Qwen are evaluated participants. Their outputs are a specialized action policy with eight learned coefficients. A fresh GPT participant can receive only public observations for the preselected first draw. Use a separate context. Keep test sampling, replay and SDK grades with the lead.
+
 ### Proposed next work packages
 
 | Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
@@ -702,8 +708,15 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 | `224229b` | Record original live and decision-only actions with the clients |
 | `25cfbde` | Bind the 6,644-verdict SDK receipt to source files and actions |
 | `612ed06` | Display independent runs, failure reasons and control results in Arena |
+| `dd6fb63` | Preserve the seven external trial results and evaluation limits |
+| `3c81478` | Record the initial Wave eight protocol before training |
+| `8b3adbd` | Separate practice routes and add the local Future AGI reward adapter |
+| `7604cc3` | Amend the plan for 8B models on Kaggle, freeze 2,437 comparisons and package the worker |
+| `13e14e3` | Add the minimum-L1 control and freeze paired evaluation safeguards |
+| `d9cbe81` | Add the learning evidence view and a blinded first-draw guest interface |
+| `97fdace` | Check actual Kaggle hardware and verify the saved update on returned hidden states |
 
-Run `git log -10 --oneline` for the current head. Wave seven remains a local, single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, multiple foundation models, longitudinal training and hosted production infrastructure remain future work.
+Run `git log -10 --oneline` for the current head. This is a single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, longitudinal training and hosted production infrastructure remain future work.
 
 ### Reproduce from a checkout
 
@@ -715,7 +728,13 @@ python -B server.py --port 8731
 
 Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python application and checks need no additional packages. For frontend checks, run `npm ci --ignore-scripts` and then `node tests/browser.mjs` from the same folder in a second terminal with a supported local Chrome, Chromium or Edge executable. Set `CHROME_PATH` if needed. For a source audit use the steps in DATA.md. The direct download is optional.
 
-### Wave seven · Current acceptance
+### Wave eight · Training and evaluation
+
+Use [the learning protocol](heirloom/LEARNING.md). Fit on 3,584 discovery routes and check development on 2,016 separate validation routes. Keep all 3,052 historical exam routes out of this fit. The claim concerns new draws of inspected historical data. Public observations can repeat. The four failed action patterns from the earlier local models seed practice, together with counterfactual attempts. Keep the baseline, control, both trained entrants and any failed results visible. The direct linear control matters because this specialized policy can be represented by eight coefficients.
+
+The local SDK graded 17,280 episodes on 1,152 discovery cases. Preserve the training digest, exact model revisions and projected readout. Hardware claims require actual GPU reports. Keep the private notebook free of credentials and raw Amazon records. Do not spend the blind draws before pushing the development checkpoint. Replay on the original draw IDs after scoring. Never overwrite the first reservation to improve a result.
+
+### Wave seven · Original acceptance
 
 [Open Agent trials](http://127.0.0.1:8731/#trials) · [Method and external protocol](heirloom/TRIALS.md) · [Actions](heirloom/data/trial_actions.json) · [SDK receipt](heirloom/data/trial_receipt.json)
 
@@ -828,6 +847,7 @@ Proposed pacing, subject to organizer updates — use 28–30 December for evide
 10. Aditya requested Wave 5 to close the learning loop. The teaching, testing, inheritance and revocation path is implemented. Keep the frozen results and the stronger Wave 4 reference. User input is opt-in, and no real expert interview or new cloud authorization has occurred.
 11. Aditya requested Wave 6 to discover counterexamples, learn refusal and assess the released tracks. The implementation and private checkpoints are complete. Recommend Problem 01 and Track 05. Track selection, public visibility and actual submission remain with Aditya.
 12. Aditya requested Wave 7 to test external AI agents and find scoring shortcuts. Keep the private checkpoints and validation evidence. The separate retrospective build archive, pitch, video, promos and slides were deferred. The next useful Track 05 test is an unfamiliar agent connecting through the organizer's interface when available.
+13. Aditya requested Wave 8 to train Llama and Qwen from failures using Future AGI, then directed us to leave the local GPU and use Kaggle for larger models. The targets are Llama 3.1 8B Instruct and Qwen3 8B. He configured Kaggle access. Never place credentials in a notebook, Git or the handoff. Only aggregate training comparisons go to the private GPU worker. The local Future AGI evaluator stays offline.
 
 ### Still open
 
