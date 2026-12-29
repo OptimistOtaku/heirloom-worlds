@@ -1,6 +1,7 @@
 """Evidence, action masking, early failures and leak-free notebook packaging."""
 from hashlib import sha256
 import unittest
+from unittest.mock import patch
 
 from heirloom.action_policy import ATOMS, candidates, action
 from heirloom.arena import read, DATA
@@ -8,6 +9,7 @@ from heirloom.learning_cases import sample_split
 from heirloom.trials import visible
 from tools.collect_preferences import failed_patterns
 from tools.pack_training import notebook, SOURCE
+from tools.receive_training import check_source
 
 
 class PreferenceTests(unittest.TestCase):
@@ -51,3 +53,16 @@ class PreferenceTests(unittest.TestCase):
         exec(compile(run,"training","exec"), {"main":lambda a,b:captured.append((a,b))})
         self.assertEqual(captured,[((DATA/"training_preferences.json").read_bytes(),SOURCE)])
         self.assertEqual(sha256(captured[0][0]).hexdigest(),SOURCE)
+
+    def test_reject_edited_training_worker_and_extra_cells(self):
+        packet = notebook()
+        worker = "".join(packet["cells"][1]["source"]).encode()
+        with patch("tools.receive_training.subprocess.check_output",return_value=worker):
+            self.assertEqual(check_source(packet, "97fdace"), sha256(worker).hexdigest())
+            packet["cells"].append(packet["cells"][-1])
+            with self.assertRaises(ValueError):
+                check_source(packet, "97fdace")
+            packet["cells"].pop()
+            packet["cells"][1]["source"].append("# modification")
+            with self.assertRaises(ValueError):
+                check_source(packet, "97fdace")
