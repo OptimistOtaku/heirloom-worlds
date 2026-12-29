@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from heirloom import arena_lab, city, dream, lessons, observe, search
+from heirloom import arena_lab, city, dream, lessons, observe, parallel, search
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -38,6 +38,15 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path == "/api/parallel":
+            args = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+            number = args.get("skill", ["1"])
+            if set(args) - {"skill"} or number not in (["1"], ["2"], ["3"]):
+                return self.reply({"error":"Choose one skill from 1 to 3."},400)
+            try:
+                return self.reply(parallel.lab.open(int(number[0])))
+            except (ValueError,KeyError,TypeError,OSError,lessons.zlib.error):
+                return self.reply({"error":"Check the replay, lesson and Arena evidence."},503)
         if path == "/api/city" or path.startswith("/api/city/"):
             try:
                 if path == "/api/city":
@@ -97,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena"):
+        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -106,6 +115,8 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/api/parallel":
+                return self.reply(parallel.lab.change(data))
             if self.path == "/api/arena":
                 return self.reply(arena_lab.lab.change(data))
             if self.path == "/api/lessons":
