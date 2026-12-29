@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Heirloom Worlds · Route replay</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/world.css">
+  <script type="module" src="/world.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand" aria-label="Back to Heirloom Worlds dispatch lab">
+      <svg aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      <img src="/mark.svg" alt="">
+      <span>Heirloom <em>Worlds</em></span>
+    </a>
+    <label class="route">
+      <svg aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.5"/></svg>
+      <select id="routes" aria-label="Choose a recorded route"></select>
+      <svg aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+    </label>
+    <button id="sources" aria-haspopup="dialog" aria-label="Sources and controls" title="Sources and controls">
+      <svg aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+      <span>Sources</span>
+    </button>
+    <button id="night" aria-label="Night view" aria-pressed="false" title="Toggle day and night">
+      <svg class="moon" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg>
+      <svg class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </header>
+  <main id="viewport" aria-label="Delivery route replay">
+    <canvas id="city" aria-label="Illustrative 3D city showing the recorded stop sequence">
+      Use the playback controls to inspect each stop and zone.
+    </canvas>
+    <div id="tag" hidden aria-hidden="true">
+      <span>
+        <svg><path d="M5 17H2V6h12v11H9m5-8h4l4 5v3h-1m-4 0h-3"/><circle cx="7" cy="17" r="2"/><circle cx="19" cy="17" r="2"/></svg>
+        <b id="tagText">Van</b>
+      </span>
+    </div>
+    <p id="loading" role="status">Loading the route…</p>
+    <div class="camera panel" role="group" aria-label="Camera mode">
+      <button data-camera="orbit" aria-pressed="true" title="Orbit" aria-label="Orbit">
+        <svg aria-hidden="true"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-32 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="6" cy="4" r="1.5"/></svg>
+        <span>Orbit</span>
+      </button>
+      <button data-camera="follow" aria-pressed="false" title="Follow the van" aria-label="Follow the van">
+        <svg aria-hidden="true"><path d="M3 9V6a3 3 0 0 1 3-3h3m6 0h3a3 3 0 0 1 3 3v3m0 6v3a3 3 0 0 1-3 3h-3m-6 0H6a3 3 0 0 1-3-3v-3"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Follow</span>
+      </button>
+      <button data-camera="overview" aria-pressed="false" title="Overview" aria-label="Overview">
+        <svg aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6 3V6"/></svg>
+        <span>Overview</span>
+      </button>
+    </div>
+    <div class="zoom panel" role="group" aria-label="Adjust camera">
+      <button id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+      <button id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true"><path d="M4 12h16"/></svg></button>
+      <button id="reset" aria-label="Reset camera" title="Reset camera">
+        <svg aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+      </button>
+    </div>
+    <section class="console panel" aria-label="Playback">
+      <div class="stop" aria-live="polite" aria-atomic="true">
+        <h1 id="stopName">Route replay</h1>
+        <div><span id="zone"></span><span id="status"></span></div>
+        <p id="insight"></p>
+      </div>
+      <button id="jump" aria-label="Jump to next planner miss" title="Jump to next planner miss">
+        <svg aria-hidden="true"><path d="M4 19v-5a6 6 0 0 1 6-6h10m-5-5 5 5-5 5M20 16v6m-3-3h6"/></svg>
+        <span>Next miss</span>
+      </button>
+      <div class="transport">
+        <button id="prev" aria-label="Previous stop" title="Previous stop (←)">
+          <svg aria-hidden="true"><path d="M5 5v14"/><path class="solid" d="M19 5 8 12l11 7Z"/></svg>
+        </button>
+        <button id="play" aria-label="Play" title="Play or pause (Space)" aria-pressed="false">
+          <svg aria-hidden="true" class="solid"><path class="start" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+        </button>
+        <button id="next" aria-label="Next stop" title="Next stop (→)">
+          <svg aria-hidden="true"><path d="M19 5v14"/><path class="solid" d="M5 5 16 12 5 19Z"/></svg>
+        </button>
+      </div>
+      <div class="timeline">
+        <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Stop along route">
+        <span id="position"></span>
+      </div>
+      <button id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+    </section>
+    <p class="caption">Recorded stop order · Illustrative streets and timing</p>
+  </main>
+  <dialog id="info" aria-labelledby="infoTitle">
+    <button id="closeInfo" aria-label="Close" autofocus><svg aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <h2 id="infoTitle">Route <em>replay</em></h2>
+    <p id="sourceDetail"></p>
+    <p>The stop order comes from Amazon’s records. The city, streets, van movement and lighting illustrate the sequence. Playback speed controls the animation.</p>
+    <h3>Explore the city</h3>
+    <p>Choose Next miss to inspect the next disagreement between the planner and the recorded order. “Ask expert” shows a request for review. It does not mean an expert responded.</p>
+    <p>Drag to orbit, Shift-drag to pan or pinch to zoom. Choose Follow to track the van or Overview to see the route. Use + and − to zoom.</p>
+    <p>Press <kbd>Space</kbd> to play or pause. Use <kbd>←</kbd> and <kbd>→</kbd> to step between stops.</p>
+    <footer>
+      Adapted for noncommercial research from the
+      <a href="https://registry.opendata.aws/amazon-last-mile-challenges/" target="_blank" rel="noreferrer">2021 Amazon Last Mile Routing Research Challenge Dataset</a>.
+      © Amazon.com, Inc. or its affiliates. All Rights Reserved.
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.
+    </footer>
+  </dialog>
+</body>
+</html>
