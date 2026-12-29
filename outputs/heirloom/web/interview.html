@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Succession Test · Heirloom Worlds</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/parallel.css">
+  <link rel="stylesheet" href="/interview.css">
+  <script type="module" src="/interview.js"></script>
+</head>
+<body>
+  <header>
+    <a id="back" href="/live.html" aria-label="Back to live dispatch"><img src="/mark.svg" alt=""><span class="title">Heirloom <em>Worlds</em></span></a>
+    <ol id="steps" aria-label="Succession Test"><li>Teach</li><li>Challenge</li><li>Handover</li></ol>
+    <button id="guide" title="How it works" aria-label="How it works"><svg><use href="/assets/icons.svg#book-open"/></svg><span>Field guide</span></button>
+    <button id="restart" title="Start over" aria-label="Start over"><svg><use href="/assets/icons.svg#rotate-ccw"/></svg></button>
+  </header>
+  <main>
+    <section id="world" aria-label="A choice between two stops">
+      <div id="origin"></div>
+      <div id="scene"><canvas id="city" aria-label="Illustrative dispatch city"></canvas></div>
+      <div id="mapNote"></div>
+      <div id="loading" role="status">Finding a choice that separates two ideas…</div>
+    </section>
+    <section id="panel" aria-label="The Succession Test">
+      <div id="screen"></div>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="dialogTitle">
+    <button id="close" aria-label="Close"><svg><use href="/assets/icons.svg#x"/></svg></button>
+    <div id="detail"></div>
+  </dialog>
+</body>
+</html>

@@ -1,4 +1,8 @@
 #back {gap:9px}
+.interview {display:flex;align-items:center;justify-content:center;gap:8px;margin-top:15px;padding:11px 10px;border-radius:9px;background:#eaf2e9;text-decoration:none}
+#interviewLink {flex:none;min-height:34px;padding:0 7px;border-radius:8px}
+@media(max-width:1160px){#interviewLink span{display:none}}
+@media(max-width:480px){#interviewLink {display:none}}
 #pair {background:#eaf2e9;color:#144f39}
 #pair[aria-pressed=true] {background:#154d3d;color:white}
 #stage {min-height:320px}

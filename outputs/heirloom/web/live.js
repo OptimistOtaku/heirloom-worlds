@@ -89,7 +89,7 @@ function paint(){
   html('hold',l.held?icon('refresh-ccw')+'Release '+l.held:icon('pause')+'Hold '+(l.target||''))
   html('coach',icon('graduation-cap')+(l.rule?'Your rule':l.choices.length===1?'Final stop':'Teach AI'))
   const forked=twin&&first.target!==l.target
-  const label=l.rule?shift.cues[l.rule]:l.skills?'2 skills inherited':'LightGBM'
+  const label=l.rule?.startsWith('trial/')?'Interview lesson':l.rule?shift.cues[l.rule]:l.skills?'2 skills inherited':'LightGBM'
   text('phase',end?'Shift complete · simulated':pausedForHelp?'Close call · AI paused':l.held?'On hold · '+l.held:
     (auto?'AI dispatching':'Live simulation')+' · '+label+' · '+l.count+' ranked')
   text('headline',end?'All '+total()+' stops served.':pausedForHelp?'Which stop would you choose?':
@@ -106,8 +106,8 @@ function paint(){
     for(const b of $('choices').querySelectorAll('button'))b.onclick=()=>inspect(shift.lanes.length-1,l.choices[+b.dataset.tip].code)
   }
   html('foot',end?button('result',twin?'Compare the plans →':'See the shift →'):l.rule||l.skills?
-    (l.effect?effectName(l.effect):'Skills ready')+' · '+button('revoke','Revoke '+(l.rule?'rule':'skills')):
-    twin?button('inherit','Inherit skills again'):'Tap a pin to redirect the AI · '+button('why','Why this stop?'))
+    (l.effect?.startsWith('trial/')?'Lesson applied':l.effect?effectName(l.effect):'Skills ready')+' · '+button('revoke','Revoke '+(l.rule?'rule':'skills')):
+    twin?button('inherit',Object.keys(shift.cues).some(k=>k.startsWith('trial/'))?'Try two Dream skills':'Inherit skills again'):'Tap a pin to redirect the AI · '+button('why','Why this stop?'))
   watch('why',()=>inspect(shift.lanes.length-1,l.target))
   watch('revoke',()=>change('revoke',{},'Removed for future decisions. Past stops stay visited.'))
   watch('inherit',()=>change('inherit',{},'Two skills transferred to the successor.'))
@@ -218,7 +218,8 @@ function coach(){
     '<div class="facts">'+metric('First choice · '+a.code,time(a.travel)+' drive · '+parcelLabel(a.packages))+
     metric('Alternative · '+b.code,time(b.travel)+' drive · '+parcelLabel(b.packages))+'</div>'+
     b.cues.map(k=>'<button class="wide" data-cue="'+k+'">'+shift.cues[k]+'<span>'+cueValue(k,b)+' vs '+cueValue(k,a)+'</span></button>').join('')+
-    row(button('missing','Something is missing'),button('agree','Keep '+a.code,true)))
+    row(button('missing','Something is missing'),button('agree','Keep '+a.code,true))+
+    '<a class="interview" href="/interview.html" target="_blank" rel="noopener">Let the apprentice infer my rule '+icon('arrow-right')+'</a>')
   for(const b of $('content').querySelectorAll('[data-cue]'))b.onclick=()=>forecast(b.dataset.cue)
   watch('agree',()=>move())
   watch('missing',()=>{
@@ -302,7 +303,7 @@ function journal(){
     (end?'<p>'+shift.packages+' parcels served in simulation.'+(twin?' The successor planned '+(diff?time(Math.abs(diff))+(diff<0?' less':' more'):'the same')+' travel.':'')+'</p>':'')+
     (end?routeSummary():'')+
     '<details '+(end?'':'open')+'><summary>LightGBM · '+shift.trees+' trees</summary><p>The AI ranks up to 12 unvisited stops using 24 features. After each move it starts from its own position. It never sees the recorded order.</p>'+
-    '<p>Inherited skills can switch the leading two stops. Each skill uses another learned model. Your lesson applies last.</p></details>'+
+    '<p>The two Dream skills use learned models. An interview trial compares the original planner with the same planner plus one approved preference. That preference can only reorder the top two.</p></details>'+
     (!end?row(button('askMode',$('ask').checked?'Stop asking on close calls':'Ask me on close calls')):'')+
     (notes.length?'<h3>Unresolved questions</h3><p id="notes"></p>':'')+summaries+
     '<div id="study"></div>'+
@@ -376,7 +377,7 @@ function move(loop=false,manual=null){
 function updateURL(){
   history.replaceState(null,'','/live.html?route='+shift.route+(paired()?'&pair=1':''))
 }
-async function open(route,pair){
+async function open(route,pair,transfer=false){
   if(busy)return
   stop()
   busy=true
@@ -388,14 +389,22 @@ async function open(route,pair){
   show('notice',true)
   text('notice','Planning from the depot…')
   try{
-    shift=await request('?route='+encodeURIComponent(route)+'&pair='+(pair?'1':'0'))
+    if(transfer){
+      const body=sessionStorage.getItem('heirloom.handoff')
+      sessionStorage.removeItem('heirloom.handoff')
+      if(!body)throw Error('The trial link has expired. Return to the interview.')
+      const res=await fetch('/api/interview',{method:'POST',headers:{'Content-Type':'application/json'},body})
+      const next=await res.json()
+      if(!res.ok||!next.lanes?.[1]?.rule?.startsWith('trial/'))throw Error(next.error||'No approved lesson.')
+      shift=next
+    }else shift=await request('?route='+encodeURIComponent(route)+'&pair='+(pair?'1':'0'))
     city=compileCity({number:shift.route-1,rows:shift.rows})
     $('route').replaceChildren(...shift.routes.map(r=>new Option(r.station+' · '+routeLabel(r.route)+' · '+(r.count-1)+' stops',r.route)))
     $('route').value=shift.route
     updateURL()
     paint()
     show('notice',false)
-    message(scene.mode==='2D'?'2D map · Live AI decisions':'Goal · Visit every stop once with less travel')
+    message(transfer?'Inherited · '+shift.cues[active().rule]:scene.mode==='2D'?'2D map · Live AI decisions':'Goal · Visit every stop once with less travel')
   }catch(err){failure(err)}
   finally{busy=false;controls()}
 }
@@ -414,4 +423,4 @@ function routeSummary(){
   }).join('')
   return '<div class="diagrams">'+diagrams+'</div>'
 }
-open(query.get('route')||1415,query.get('pair')==='1')
+open(query.get('route')||1415,query.get('pair')==='1',location.hash==='#succession')
