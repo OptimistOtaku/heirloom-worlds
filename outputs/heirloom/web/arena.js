@@ -250,7 +250,9 @@ export function createArena({request,icon,esc,number,signed}){
         <p class="ar-screen"><b>Before transfer</b> · ${esc(item.screen.reason)}</p>
         <small>${number(item.regression.affected_routes)} routes changed on regression. ${number(item.regression.by_route.wins)} gained matches and ${number(item.regression.by_route.losses)} lost matches.</small>
       </section>
-      <section class="ar-board">${evidence(item.pair)}</section>
+      <section class="ar-board">${evidence(item.pair)}
+        <a href="/parallel.html?skill=${item.example}" target="_blank" rel="noopener">${icon('git-branch',16)} Rehearse this pair in Parallel Worlds</a>
+      </section>
     </div>
     <aside class="ar-gate">
       ${label('shield-check','Training-only check · '+esc(refusal.outcome))}

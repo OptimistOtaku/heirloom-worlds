@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallel Worlds · Heirloom Worlds</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/parallel.css">
+  <script type="module" src="/parallel.js"></script>
+</head>
+<body>
+  <header>
+    <a id="back" href="/world.html" aria-label="Return to the route replay" title="Return to the route replay">
+      <svg aria-hidden="true"><use href="/assets/icons.svg#arrow-left"/></svg><img src="/mark.svg" alt="">
+    </a>
+    <span class="title">Parallel <em>Worlds</em></span>
+    <label class="skill">
+      <svg aria-hidden="true"><use href="/assets/icons.svg#git-branch"/></svg>
+      <select id="skill" aria-label="Choose a skill">
+        <option value="1">Skill 1 · Close calls</option>
+        <option value="2">Skill 2 · Final stops</option>
+        <option value="3">Skill 3 · Nearby stops</option>
+      </select>
+      <svg aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg>
+    </label>
+    <button id="evidence" aria-label="Evidence and controls" aria-haspopup="dialog" title="Evidence and controls">
+      <svg aria-hidden="true"><use href="/assets/icons.svg#book-open"/></svg><span>Evidence</span>
+    </button>
+    <button id="night" aria-label="Night view" title="Change lighting" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+    </button>
+  </header>
+  <main>
+    <section id="stage" aria-label="Simultaneous next-stop proposals">
+      <canvas id="twins" aria-label="Illustrative routes for the original planner and successor"></canvas>
+      <div class="split" aria-hidden="true"></div>
+      <div class="pane before">
+        <span class="name">Original planner</span><b id="original"></b><span id="leftVerdict" class="verdict"></span>
+      </div>
+      <div class="pane after">
+        <span class="name">Successor</span><b id="successor"></b><span id="rightVerdict" class="verdict"></span>
+      </div>
+      <div class="view" role="group" aria-label="Linked cameras">
+        <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg><use href="/assets/icons.svg#plus"/></svg></button>
+        <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg><use href="/assets/icons.svg#minus"/></svg></button>
+        <button id="reset" title="Reset cameras" aria-label="Reset cameras"><svg><use href="/assets/icons.svg#scan"/></svg></button>
+      </div>
+      <span id="caption">Simulated paths · Recorded stop order</span>
+      <div id="loading" role="status">Checking the route evidence…</div>
+    </section>
+    <section class="controls" aria-label="Review a dispatch decision">
+      <div class="strip">
+        <div class="transport">
+          <button id="play" aria-label="Play" aria-pressed="false" title="Play or pause (Space)">
+            <svg class="play"><use href="/assets/icons.svg#play"/></svg>
+            <svg class="pause"><use href="/assets/icons.svg#pause"/></svg>
+          </button>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Progress of both simulated proposals">
+          <button id="speed" aria-label="Change playback speed">1×</button>
+        </div>
+        <a id="source" target="_blank" rel="noopener" title="View recorded route in a new tab">
+          <svg><use href="/assets/icons.svg#route"/></svg><span id="location"></span><svg><use href="/assets/icons.svg#arrow-up-right"/></svg>
+        </a>
+        <div class="browse">
+          <button id="prev" aria-label="Previous departure" title="Previous departure"><svg><use href="/assets/icons.svg#chevron-left"/></svg></button>
+          <label><span id="position"></span><select id="cases" aria-label="Browse affected departures"></select></label>
+          <button id="next" aria-label="Next departure" title="Next departure"><svg><use href="/assets/icons.svg#chevron-right"/></svg></button>
+        </div>
+      </div>
+      <div class="decision">
+        <div class="copy">
+          <div class="kicker"><span id="phase">Dispatch rehearsal</span><span class="truth">Recorded next stop <b id="recorded"></b></span></div>
+          <h1 id="headline">Should the successor inherit this rule?</h1>
+          <p id="status" role="status"></p>
+        </div>
+        <div class="workflow">
+          <div class="actions">
+            <button id="inherit" class="primary"><svg><use href="/assets/icons.svg#git-branch"/></svg><span>Inherit skill</span></button>
+            <button id="counter"><svg><use href="/assets/icons.svg#scan"/></svg><span>Find counterexample</span></button>
+            <button id="revoke"><svg><use href="/assets/icons.svg#rotate-ccw"/></svg>Revoke</button>
+          </div>
+          <p id="impact"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="details" aria-labelledby="detailTitle">
+    <button id="close" autofocus aria-label="Close evidence"><svg><use href="/assets/icons.svg#x"/></svg></button>
+    <div class="kicker">Dispatch review · Research only</div>
+    <h2 id="detailTitle">What changed?</h2>
+    <p id="story"></p>
+    <h3>Where the rule came from</h3>
+    <p id="anchor"></p>
+    <ul id="conditions"></ul>
+    <h3>What the safety check found</h3>
+    <p id="safety"></p>
+    <div id="pairing" hidden>
+      <h3>Why these two departures?</h3>
+      <p id="pairText"></p>
+      <ul id="differences"></ul>
+    </div>
+    <h3>Impact on historical agreement</h3>
+    <table>
+      <thead><tr><th>Dataset</th><th>Gains</th><th>Losses</th><th>Both miss</th><th>Net</th></tr></thead>
+      <tbody id="scores"></tbody>
+    </table>
+    <p id="audit"></p>
+    <details>
+      <summary>Verification and source</summary>
+      <p id="versions"></p>
+      <p id="hashes"></p>
+      <p>Adapted from the <a href="https://registry.opendata.aws/amazon-last-mile-challenges/" target="_blank" rel="noopener noreferrer">2021 Amazon Last Mile Routing Research Challenge Dataset</a>. © Amazon.com, Inc. or its affiliates. All Rights Reserved. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.</p>
+    </details>
+    <h3>Explore the comparison</h3>
+    <p id="help"></p>
+    <p><a href="/#lessons" target="_blank" rel="noopener">Teach a successor</a> · <a href="/#arena" target="_blank" rel="noopener">Open the Arena</a></p>
+  </dialog>
+</body>
+</html>

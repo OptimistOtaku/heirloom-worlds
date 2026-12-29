@@ -102,6 +102,25 @@ select {
   text-overflow: ellipsis;
 }
 #night { border: 1px solid var(--line); border-radius: 50% }
+#parallel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  background: var(--green);
+  color: white;
+  gap: 7px;
+  padding: 0 11px;
+  height: 40px;
+  border-radius: 9px;
+  font-weight: 620;
+  text-decoration: none;
+}
+#parallel:hover { background: #18684d }
+@media (max-width: 930px) {
+  #parallel span { display: none }
+  #parallel { padding: 0 9px }
+}
 #night[aria-pressed=true] { background: var(--ink); color: var(--gold) }
 #night[aria-pressed=true] .moon, #night[aria-pressed=false] .sun,
 #play[aria-pressed=true] .start, #play[aria-pressed=false] .pause { display: none }

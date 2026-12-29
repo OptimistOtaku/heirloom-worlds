@@ -3,7 +3,7 @@ import { buildBorough } from './borough.js'
 
 const { Vector3, Color, MathUtils: { clamp } } = THREE
 
-function deliveryVan() {
+export function deliveryVan() {
   const van = new THREE.Group()
   const body = new THREE.BoxGeometry()
   const tire = new THREE.CylinderGeometry(1, 1, 1, 16)
@@ -125,7 +125,7 @@ function routeLayer(scene, city) {
   }
 }
 
-function marker(label, fill, ink) {
+export function marker(label, fill, ink) {
   const tile = document.createElement('canvas')
   tile.width = tile.height = 128
   const ctx = tile.getContext('2d')
