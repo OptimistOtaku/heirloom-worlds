@@ -6,6 +6,18 @@ const mix = (a,b,t) => ({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t})
 const smooth = t => t*t*(3-2*t)
 const street = v => 12*Math.round(v/12)
 
+// The review index counts departures globally, starting at zero. Each route
+// includes a final stop with no decision. Never carry that stop into the next route.
+export function locateDecision(routes,id){
+  if(!Number.isSafeInteger(id) || id<0)return null
+  for(let route=0;route<routes.length;route++){
+    const count=routes[route][2]-1
+    if(id<count)return {route,stop:id}
+    id-=count
+  }
+  return null
+}
+
 function place(x,z,used) {
   // Find the closest unused curb slot. Consecutive stops with identical source
   // coordinates remain distinct. Keep junctions clear for turning.

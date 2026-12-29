@@ -157,7 +157,10 @@ export function createSearch({request,icon,esc,number,pct,signed}){
       <h2>Recorded stop · ${esc(actual)}</h2>
       ${vote?`<p>${vote===actual?'Your choice matches the record.':'Your choice differs from the record.'}</p>`:''}
       <p>${summary} The apprentice’s proposal ${c.proposal===actual?'matched':'missed'} the recorded choice.</p>
-      ${data.cases.length>1?button('next','Next example '+icon('arrow-right',16),'class="dream-action"'):''}
+      <div class="search-actions">
+        ${data.cases.length>1?button('next','Next example '+icon('arrow-right',16),'class="dream-action"'):''}
+        <a href="/world.html?decision=${Number(c.id)+1}" target="_blank" rel="noopener" aria-label="Replay this decision in 3D in a new tab">${icon('box',16)} Replay in 3D</a>
+      </div>
     </div>`
   }
 

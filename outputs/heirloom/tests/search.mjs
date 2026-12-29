@@ -61,15 +61,30 @@ try{
       await click('examples')
     }
     await click('case-0')
+    assert.equal(await page.locator('a[href*="world.html?decision"]').count(),0)
     await page.locator('#search-stop').selectOption({index:1})
     await click('pick')
     await page.locator('.search-reveal').waitFor()
     assert.match(await page.locator('.search-reveal').innerText(),/matched/)
+    const replay=page.getByRole('link',{name:/Replay this decision/})
+    const first=payload.cases[0]
+    assert.equal(await replay.getAttribute('href'),'/world.html?decision='+(first.id+1))
+    const [world]=await Promise.all([page.waitForEvent('popup'),replay.click()])
+    try{
+      await world.locator('#loading').waitFor({state:'hidden'})
+      await world.locator('#stopName').filter({hasText:first.current}).waitFor({timeout:15000})
+      assert.equal(new URL(world.url()).searchParams.get('stop'),String(first.step))
+      assert.equal(await world.locator('#insight').innerText(),'Planner matched '+first.proposal)
+      await world.locator('#sources').click()
+      assert.match(await world.locator('#decision').innerText(),/5% review target/)
+    }finally{await world.close()}
+    assert.equal(await page.locator('.search-reveal').count(),1)
     await shot('choice')
     await click('next')
     await click('defer')
     await page.locator('.search-reveal').waitFor()
     assert.match(await page.locator('.search-reveal').innerText(),/deferred/i)
+    assert.equal(await replay.count(),1)
     await page.locator('#search-work > details summary').click()
     assert.equal(await page.locator('#search-work tbody tr').count(),5)
     if(payload.accepted_trace){

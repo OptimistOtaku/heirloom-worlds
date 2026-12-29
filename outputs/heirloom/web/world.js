@@ -1,4 +1,4 @@
-import {compileCity,atTime,nextMiss} from './replay.js'
+import {compileCity,atTime,nextMiss,locateDecision} from './replay.js'
 import {createScape} from './scape.js'
 import {createPlan} from './plan.js'
 
@@ -57,12 +57,17 @@ function sync(i){
     'Planner '+s.proposal+' · Recorded '+next.code:'Planner matched '+s.proposal)
   $('insight').classList.toggle('miss',!!miss)
   $('insight').title=s.ask?'Flagged for expert review':s.expanded?'Expanded search':'Standard search'
+  show($('decision'),!next?'End of recorded route.':
+    name+' · '+(s.expanded?'The planner expanded its search.':'The planner used the original shortlist.')+
+    (s.ask?' It flagged this decision for review.':' It did not request review.')+
+    ' Replay uses the frozen 5% review target.')
   show($('tagText'),s.ask?'Ask expert':name)
   tag.classList.toggle('ask',!!s.ask)
   $('jump').disabled=nextMiss(city,i)<0
   $('next').disabled=!next
   $('prev').disabled=i===0
   const url=new URL(location.href)
+  url.searchParams.delete('decision')
   url.searchParams.set('route',selected+1)
   url.searchParams.set('stop',i+1)
   history.replaceState(null,'',url)
@@ -178,7 +183,11 @@ async function start(){
   const list=document.createDocumentFragment()
   catalog.routes.forEach((_,i)=>list.append(new Option(label(i),String(i))))
   routes.replaceChildren(list)
-  await load(catalog.routes[n]?n:660,Number(query.get('stop'))-1)
+  if(query.has('decision')){
+    const decision=locateDecision(catalog.routes,Number(query.get('decision'))-1)
+    if(decision)await load(decision.route,decision.stop)
+    else busy('Decision unavailable. Choose a route to start the replay.')
+  }else await load(catalog.routes[n]?n:660,Number(query.get('stop'))-1)
   requestAnimationFrame(tick)
 }
 start().catch(()=>busy('City evidence unavailable. Reload or return to the lab.'))
