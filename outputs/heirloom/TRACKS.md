@@ -2,7 +2,20 @@
 
 **Recommendation as of 29 December 2026 IST** — Enter **Problem 01 · Real business problems** and **Track 05 · Best RL environment**. Keep the dispatch workflow. Let the judges operate the examiner.
 
-The [participant brief](https://docs.google.com/document/d/138zTq7Bk5HLe766m_JxdIRBIDW2GanSysDEPQUwgbbc/edit?tab=t.0) is marked draft. The [live event page and FAQ](https://spaces.geekroom.co.in/hackathons/future-agi-hacks) now distinguish six problem statements from five prize tracks, allow any pairing and confirm the test and prize structure. This supersedes the earlier suggestion to enter under hiring. Recheck the dashboard before submitting.
+The [Google document](https://docs.google.com/document/d/138zTq7Bk5HLe766m_JxdIRBIDW2GanSysDEPQUwgbbc/edit?tab=t.0) still shows a draft dated 28 December. On 29 December all six full-statement links on the [live event page](https://spaces.geekroom.co.in/hackathons/future-agi-hacks) led to the same [nine-page participant guide](https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf). Both the document and PDF had 28 December modification dates. The six categories, five track tests, one-track limit and prize split match our previous assessment. There is no evidence of a subsequent category change. Recheck the dashboard before submitting.
+
+## What the full guide adds to our plan
+
+- **Problem 01, page 2.** The prompt emphasizes smaller businesses. The proposed user is a regional last-mile dispatch lead approving a planner update. Explain the current cost of manual review and bad transfers. Document an operator's baseline before making a financial claim. Show that the agent can inspect offers and propose a refusal autonomously, while a human approves any real deployment. Amazon is our research dataset, not a customer.
+- **Overall judging, page 8.** Each of four areas carries 25% — practical value, live execution, catching mistakes and agent design. Demonstrate a specific mistaken proposal, the evidence that caught it and the resulting action. A mismatch against historical order alone cannot establish real-world harm.
+- **Bonus, pages 6 and 8.** Up to +10 for showing Future AGI tracing and evaluation. Capture a complete stepwise run, scores on a small test set and one demonstrable fix prompted by the evidence. The old six-round test and its tie-rule loopholes provide an actual before/after example. The single authorized aggregate trace does not establish full step coverage. No further cloud exports are authorized.
+- **Submission, page 8.** Include a runnable public repository, clear setup, problem and stack, one problem and one track, a video of at most three minutes, a paragraph on avoiding hallucinations, and trace and evaluation screenshots for the bonus. Resolve licensing and obtain approval before making anything public.
+
+## Should we enter Track 04 instead?
+
+The current recommendation is **no**. The [Track 04 test on page 5](https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf#page=5) rewards finding real incidents without excessive false alarms on organizer-supplied unseen trajectories. We record decisions, compare runs and can localize a divergence in our own environment. We have no [TrajectDB](https://github.com/future-agi/trajectdb) ingestion or blind incident benchmark. A different next stop may be legitimate.
+
+A useful extension would load the supplied runs into TrajectDB, align tool calls by task and step, locate the first violated condition, and show an evidence-backed explanation beside a successful run. Allow an inconclusive verdict. Tune on labeled practice cases only, then report incident precision, recall, exact-step accuracy and false alarms on clean held-out runs. These are proposed internal measures. The organizer has not specified a numerical scoring formula in the guide. Reconsider the entry only if this beats our Track 05 demonstration. Adding the tool cannot enter the project into a second track.
 
 ## The pitch
 
