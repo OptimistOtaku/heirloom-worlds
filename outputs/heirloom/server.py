@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from heirloom import arena_lab, dream, lessons, observe, search
+from heirloom import arena_lab, city, dream, lessons, observe, search
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -38,6 +38,16 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path == "/api/city" or path.startswith("/api/city/"):
+            try:
+                if path == "/api/city":
+                    return self.reply(city.catalog())
+                token = path[len("/api/city/"):]
+                if not token.isascii() or not token.isdigit() or len(token)>4 or int(token)>=3052:
+                    return self.reply({"error":"Unknown route."},404)
+                return self.reply(city.replay(int(token)))
+            except (ValueError,KeyError,TypeError,OSError,city.zlib.error):
+                return self.reply({"error":"Check the city archive and planner receipt."},503)
         if path=="/api/arena":
             try:
                 return self.reply(arena_lab.lab.open())

@@ -2,6 +2,9 @@
 import {readFileSync, writeFileSync, copyFileSync, mkdirSync} from 'node:fs'
 const out = 'web/assets'
 mkdirSync(out,{recursive:true})
+for(const file of ['three.module.min.js','three.core.min.js'])
+  copyFileSync('node_modules/three/build/'+file,out+'/'+file)
+copyFileSync('node_modules/three/LICENSE',out+'/three-LICENSE.txt')
 for(const family of ['dm-sans','newsreader']){
   const src = 'node_modules/@fontsource-variable/'+family
   copyFileSync(src+'/files/'+family+'-latin-wght-normal.woff2',out+'/'+family+'.woff2')
