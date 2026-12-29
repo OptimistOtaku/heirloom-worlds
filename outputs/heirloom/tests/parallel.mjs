@@ -68,6 +68,7 @@ try{
     const freeze=async()=>{
       await page.locator('#scrub').press('End')
       await page.waitForFunction(()=>document.querySelector('#scrub').value==='1000')
+      await page.locator('#scrub').evaluate(el=>el.blur())
       await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
     }
     await freeze()
@@ -89,6 +90,15 @@ try{
     await page.locator('#cueDetails summary').click()
     assert.equal(await page.locator('#cueRows tr').count(),52)
     assert.equal(await page.locator('#cueRows .diff').count(),0)
+    await page.locator('#cueRows tr').nth(40).evaluate(el=>el.scrollIntoView({block:'center'}))
+    assert.equal(await page.locator('#close').evaluate(button=>{
+      const box=button.getBoundingClientRect()
+      return button.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))
+    }),true)
+    assert.equal(await page.locator('#firstStop').evaluate(cell=>{
+      const box=cell.getBoundingClientRect()
+      return cell.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))
+    }),true)
     await shot('parallel-cues')
     await click('close')
     previous=api.length

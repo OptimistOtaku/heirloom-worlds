@@ -65,7 +65,7 @@
       </div>
       <div class="decision">
         <div class="copy">
-          <div class="kicker"><span id="phase">Dispatch rehearsal</span><span class="truth">Recorded next stop <b id="recorded"></b></span></div>
+          <div class="kicker"><span id="phase">Dispatch review</span><span class="truth">Recorded next stop <b id="recorded"></b></span></div>
           <h1 id="headline">Should the successor inherit this rule?</h1>
           <p id="status" role="status"></p>
         </div>
@@ -81,14 +81,16 @@
     </section>
   </main>
   <dialog id="details" aria-labelledby="detailTitle">
-    <button id="close" autofocus aria-label="Close evidence"><svg><use href="/assets/icons.svg#x"/></svg></button>
-    <div class="kicker">Dispatch review · Research only</div>
-    <h2 id="detailTitle">What changed?</h2>
+    <div class="evidence-head">
+      <div class="kicker">Dispatch review · Research only</div>
+      <button id="close" autofocus aria-label="Close evidence"><svg><use href="/assets/icons.svg#x"/></svg></button>
+    </div>
+    <h2 id="detailTitle">What did the planner recommend?</h2>
     <p id="story"></p>
     <h3>Where the rule came from</h3>
     <p id="anchor"></p>
     <ul id="conditions"></ul>
-    <h3>What the safety check found</h3>
+    <h3>Why the protected planner declined</h3>
     <p id="safety"></p>
     <div id="pairing" hidden>
       <h3>Why these two departures?</h3>

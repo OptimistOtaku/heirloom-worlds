@@ -100,8 +100,8 @@ function describe(c,proposal){
     'The rule breaks a match.':'Both planners miss the recorded stop.'):
     revoked?'Original choices restored.':'Should the successor inherit this rule?'
   text('headline',title)
-  text('phase',active?(paired?'Paired case':'Skill active'):revoked?'Skill revoked':'Dispatch rehearsal')
-  let status='Both propose '+c.base+' from '+c.current+'. Test a rule learned from '+run.source.station+' step '+run.source.step+'.'
+  text('phase',active?(paired?'Paired case':'Skill active'):revoked?'Skill revoked':'Dispatch review')
+  let status='Both planners recommend '+c.base+' from '+c.current+'. Test switching to '+c.alternative+' when all five conditions hold.'
   if(active){
     status='From '+c.current+', the rule switches '+c.base+' to '+proposal+'. '
     if(paired){
@@ -188,13 +188,13 @@ function list(id,values){
 function showEvidence(){
   play(false)
   const c=departure,{source,trial,screen,audit,validation,regression}=run
-  text('story',routeName(c)+'. Both planners start at '+c.current+' with the same history. The original proposes '+
-    c.base+' and the successor proposes '+chosenStop(run,c)+'. The next recorded stop is '+c.actual+
-    '. Each van illustrates one recommendation. We cannot infer a driver’s reason, actual journey or delivery outcome.')
+  text('story',routeName(c)+'. As dispatch lead, you decide whether to accept a planning rule. Starting from '+c.current+
+    ', the original planner recommends '+c.base+' and the successor recommends '+chosenStop(run,c)+
+    '. Each van illustrates one recommendation. The record shows '+c.actual+' came next. It cannot tell us why or which route would have delivered faster.')
   text('anchor','At '+source.station+' step '+source.step+', the planner proposed '+source.proposal+
-    ' from '+source.current+'. The record shows '+source.recorded+'. Using this example and other training routes, the learner found a rule for switching to the other finalist. It needs all five conditions below. The two finalists must be distinct and search must stay narrow.')
+    ' from '+source.current+'. The record shows '+source.recorded+'. This example stands in for an expert correction. The learner used training routes to find five conditions for switching to the other finalist. They apply when the planner keeps its original shortlist and has two distinct finalists.')
   list('conditions',run.conditions)
-  text('safety','The protected planner declined this rule. Its validation gain of '+signed(screen.observed)+
+  text('safety','The validation gain of '+signed(screen.observed)+
     ' matches fell below the required margin of '+screen.margin.toFixed(1)+
     '. This local trial lets you see what accepting it would change. The reference planner stays untouched.')
   $('pairing').hidden=!paired
@@ -206,8 +206,8 @@ function showEvidence(){
       ' cues. Ties favor the same station, then source order. '+
       (diffs.length?'Differing cues are listed in that order of routes.':'No recorded cue available to the rule separates these cases.'))
     list('differences',diffs.map(d=>d.name+' — '+(d.left?'yes':'no')+' / '+(d.right?'yes':'no')))
-    text('firstStop',paired.current)
-    text('secondStop',c.current)
+    text('firstStop','1 · '+paired.current)
+    text('secondStop','2 · '+c.current)
     const table=$('cueRows')
     table.replaceChildren()
     for(const {name,left,right} of cueValues(paired,c,run.cues)){
