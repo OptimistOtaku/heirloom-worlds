@@ -80,6 +80,8 @@ At the default budget of 5%, 339,076 of the 408,281 unflagged choices matched. T
 
 Open [Adaptive search](http://127.0.0.1:8731/#search). The recommended demo starts with DLA7, step 32. The 12-stop list favored YO. The policy widened the search to 128 options and proposed TR, then asked for help. Choose a stop or defer to reveal the recorded outcome. Try a smaller review target and see the same proposal proceed. Use **All flagged** to browse by estimated risk, with ties broken by row ID.
 
-The public response excludes outcomes, omission flags and gallery selection categories. A separate local request fetches the recorded stop by decision ID after review. Votes stay in browser memory and reset with the session. No votes go to the server, alter the study or train a skill. This is a local teaching tool with inspectable source data, not a secure examination platform.
+The review prompt excludes outcomes, omission flags and gallery selection categories. A separate local request fetches the recorded stop by decision ID after review. Votes stay in browser memory and reset with the session. No votes go to the server, alter the study or train a skill.
+
+After a choice or deferral, **Replay in 3D** opens the same departure in a new tab. For example, [DLA7 step 32](http://127.0.0.1:8731/world.html?route=15&stop=32) shows the frozen planner at the 5% target, even if you changed the review budget. The city contains the full historical stop order for inspection. This local exercise cannot serve as a blind exam. Keep scored participants isolated from the replay archive and the browser.
 
 Run `node tests/search.mjs` with the [browser prerequisites](../../README.md). The test checks threshold changes, risk bands, the review queue, requester isolation, a vote, a deferral and a reset. [Hosted sharing](FUTURE_AGI.md) is separate and requires specific authorization for any additional trace.

@@ -102,3 +102,21 @@ The extract records the AWS prefix in `source` and each input's SHA-256 in `sha2
 ## Wave five · Derived teaching materials
 
 [Lesson generation](LESSONS.md) uses the same attributed Amazon inputs and the same noncommercial terms. The teaching bank contains pairs of stops from 512 training routes, rounded local offsets, planned service, estimated travel, a recorded next stop and derived action-time flags. The north-up diagram shows straight-line offsets in anonymized geography. It does not plot streets or actual travel. The discovery and validation indexes encode flags, route ordinals and paired match differences. The regression replay stores scoped flags and a separate scoring key. The published report contains aggregates and a gallery of real changes. Full code-by-code predictions, raw sources and private choices remain outside the repository.
+
+## Wave nine · Route replay
+
+The [3D replay](http://127.0.0.1:8731/world.html) adapts the same Amazon data under CC BY-NC 4.0. Its [compiler](tools/compile_city.py) checks the digests of the evaluation routes and actual sequences against the [input manifest](data/inputs.json) and the local Wave 4 prediction file against the [evaluation receipt](data/search_receipt.json). It verifies the recorded order, station, date, and every proposal against the unvisited stops. There are 3,052 routes and 430,179 departures. Each route ends with a stop that has no further proposal.
+
+The [index](data/city.json) holds station, date, number of stops and compressed size for each route. Each block of `data/city.bin` holds stop codes, nullable zones, projected offsets, the planner's proposed stop, a review flag at the 5% target and a search expansion flag. The archive includes historical answers and decisions for inspection. Keep it outside agent observations, training and blind scoring. The city contains no review votes, original route IDs or raw latitude and longitude pairs.
+
+Positions use route-local east and south offsets from the median anonymized coordinates. The compiler scales relative to the 90th percentile radius, compresses outliers, caps the range and rounds to a tenth of a world unit. The browser places stops at distinct road positions, connects them with rounded turns and generates scenery from the route ordinal. Lighting, streets, speed, dwell time and turns illustrate the sequence. The display cannot reconstruct real geography, driving time, intent or the outcome of taking another path.
+
+The local server verifies the payload digest and the planner reference. `/api/city` serves the directory and `/api/city/0` the first route. Browser links count from one, with the depot at stop 1. Review links count departures globally, omitting the final stop of each route. The browser resolves each link to a route and stop. Training and evaluation never read the rendered city.
+
+Run the first two commands from `outputs/heirloom` to check a checkout. With the original evaluation files and frozen `search.tsv` from the [adaptive search experiment](SEARCH.md) in place, the Python test also rebuilds the archive in memory and compares it byte for byte. The last command explicitly regenerates the two files.
+
+```sh
+python -B -m unittest discover -s tests -p test_city.py -v
+node tests/replay.mjs
+python -B tools/compile_city.py ../../work/amazon-full
+```

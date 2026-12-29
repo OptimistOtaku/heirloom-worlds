@@ -17,6 +17,14 @@ python -B server.py --port 8731
 
 Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local server with Ctrl+C. Use the repository's [masterplan](outputs/masterplan.md) for the research, product vision, delegation and continuation notes.
 
+## Replay a decision in 3D
+
+[Start at depot GP on route 0661](http://127.0.0.1:8731/world.html?route=661&stop=1). The planner proposed **IO** (amber) and flagged the departure for review. The record goes to **WT** (green). Press **Play** to follow that sequence, **Next miss** to find another disagreement or **Sources** to inspect the current search and route totals. Try **Follow**, **Overview** and night view. Drag to orbit, Shift-drag to pan or use the zoom controls. A top-down map is available automatically when WebGL2 is unavailable.
+
+To try a decision yourself, open [Adaptive search](http://127.0.0.1:8731/#search), choose a stop or defer, then select **Replay in 3D**. The new tab opens at that departure. The URL uses one-based route and stop numbers, including the depot. The city always shows the frozen Wave 4 planner at its 5% review target. Review votes stay in the original tab.
+
+All 3,052 evaluation routes are available offline. The planner matched 345,080 of 430,179 recorded next stops. The street grid, buildings, van movements and playback timing are illustrative. A mismatch cannot establish a delivery error or a driver's reason. See [how the city is generated](outputs/heirloom/DATA.md#wave-nine--route-replay).
+
 ## Decide what to inherit
 
 **For Track 05, start with [Agent trials](http://127.0.0.1:8731/#trials).** Open each run to inspect the decisions. One of three live entrants completed all 12 rounds. Two other models passed a separate decision-only test with the mandatory probes supplied. See the [exam and limits](outputs/heirloom/TRIALS.md), [recorded actions](outputs/heirloom/data/trial_actions.json) and [6,644 offline verdict checks](outputs/heirloom/data/trial_receipt.json).
@@ -119,6 +127,8 @@ python -B -m unittest discover -s tests -v
 
 ```sh
 npm ci --ignore-scripts
+node tests/replay.mjs
+node tests/city.mjs
 node tests/browser.mjs
 node tests/dream.mjs
 node tests/search.mjs
@@ -126,10 +136,11 @@ node tests/lessons.mjs
 node tests/arena.mjs
 ```
 
-These tests cover replay, explanations, approval, held-out comparisons, trace inspection, search budgets, review and revocation at three viewport sizes. `node assets.mjs` regenerates only the offline font and icon subset. The accompanying license files live in `web/assets`.
+The replay test checks all 430,179 departures directly from the archive without a browser or server. Browser tests cover the 3D city, 2D fallback, explanations, approval, held-out comparisons, trace inspection, search budgets, review and revocation. `node assets.mjs` regenerates the offline fonts, icons and Three.js modules. The accompanying licenses live in `web/assets`.
 
 ## Code map
 
+- [City compiler](outputs/heirloom/tools/compile_city.py) joins historical routes to the audited planner. [Replay](outputs/heirloom/web/replay.js) places stops and drives the animation clock. [Borough](outputs/heirloom/web/borough.js) builds the scene and [Scape](outputs/heirloom/web/scape.js) renders it.
 - [Refusal screen](outputs/heirloom/heirloom/refusal.py) evaluates a packet using training routes. [Counterexample analysis](outputs/heirloom/tools/mine_counterexamples.py) diagnoses the frozen replay. [Arena](outputs/heirloom/heirloom/arena.py) and the [judge](outputs/heirloom/tools/examine_arena.py) test external policies separately.
 - [Teaching](outputs/heirloom/heirloom/lessons.py) manages opt-in reviews. The [rule learner](outputs/heirloom/heirloom/corrections.py) proposes a scope, the [isolated recipient](outputs/heirloom/heirloom/recipient.py) applies it, and the [examiner](outputs/heirloom/heirloom/lesson_exam.py) scores the result.
 - [Dream Engine](outputs/heirloom/heirloom/dream.py) manages local successors and evidence. [Mining](outputs/heirloom/tools/mine_failures.py), [pair training](outputs/heirloom/tools/fit_dream.py) and [three-way scoring](outputs/heirloom/tools/score_dream.py) run separately.
