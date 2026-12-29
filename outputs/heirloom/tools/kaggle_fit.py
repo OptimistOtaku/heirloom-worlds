@@ -2,6 +2,7 @@
 import gc
 from hashlib import sha256
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -73,7 +74,7 @@ def train_projection(torch, evidence, hidden, residual, readout, eps):
     a = (basis @ (theta.detach() * scale)).float()
     b = unit.float()
     end = logits(a.double(), b.double())
-    if not torch.isfinite(end).all().item() or not a.norm().item():
+    if not all(torch.isfinite(t).all().item() for t in (a,b,end)) or not a.norm().item():
         raise ValueError("Invalid fitted projection")
     return a, b, dict(before=stats(start), after=stats(end), history=history)
 
@@ -117,40 +118,44 @@ def fit_one(torch, key, evidence, digest, output):
             reference = base(**inputs, use_cache=False).last_hidden_state[:, -1]
             rows = model.get_output_embeddings().weight[ids].float()
             actual = reference.float() @ (rows[0] - rows[1])
-            readout = (rows[0] - rows[1]) * base.norm.weight.float()
+            readout = (rows[0] - rows[1]).double() * base.norm.weight.double()
     finally:
         for hook in hooks:
             hook.remove()
     eps = model.config.rms_norm_eps
     a, b, stats = train_projection(torch, evidence, cache["activation"], cache["residual"], readout, eps)
     parity = float((actual - torch.tensor(stats["before"]["logits"], device=actual.device)).abs().max())
-    if parity > .08:
+    if not math.isfinite(parity) or parity > .08:
         raise ValueError(f"Base readout does not match the language model: {parity}")
     target = output / (key + ".safetensors")
     save_file({name+".lora_A.weight": a[None].cpu().contiguous(),
                name+".lora_B.weight": b[:, None].cpu().contiguous()}, str(target),
               metadata=dict(base=model_id, revision=revision, scale="1", evidence=digest))
-    # Repeat the frozen forward with the saved update applied inside the model,
-    # keeping the final residual and normalization in high precision.
+    # Replace the last token returned from the final normalization with the
+    # adapter-adjusted one. Keep the final residual and readout in high precision.
     saved = load_file(str(target), device="cuda:0")
     reloaded = {}
     def project(module, args, original):
         x = args[0][:, -1].double()
         reloaded["delta"] = ((x @ saved[name+".lora_A.weight"].double().T)
                              @ saved[name+".lora_B.weight"].double().T)
-    def normalize(module, args):
+    def normalize(module, args, original):
         z = args[0][:, -1].double() + reloaded["delta"]
-        reloaded["logits"] = (z @ readout.double()) * torch.rsqrt(z.square().mean(1) + eps)
-    hooks = [layer.register_forward_hook(project), base.norm.register_forward_pre_hook(normalize)]
+        result = original.double()
+        result[:, -1] = (z * torch.rsqrt(z.square().mean(1, keepdim=True) + eps)
+                         * module.weight.double())
+        return result
+    hooks = [layer.register_forward_hook(project), base.norm.register_forward_hook(normalize)]
     try:
         with torch.no_grad():
-            base(**inputs, use_cache=False)
+            adapted = base(**inputs, use_cache=False).last_hidden_state[:, -1]
+            reloaded["logits"] = adapted @ (rows[0] - rows[1]).double()
     finally:
         for hook in hooks:
             hook.remove()
     drift = float((reloaded["logits"] - torch.tensor(stats["after"]["logits"],
                    device="cuda:0", dtype=torch.float64)).abs().max())
-    if drift > 1e-6:
+    if not math.isfinite(drift) or drift > 1e-6:
         raise ValueError(f"Reloaded adapter changed the readout: {drift}")
     import transformers, bitsandbytes
     info = dict(format="heirloom.rank1/1", model=model_id, revision=revision, layer=name,
@@ -158,7 +163,8 @@ def fit_one(torch, key, evidence, digest, output):
                 torch=str(torch.__version__), transformers=transformers.__version__,
                 bitsandbytes=bitsandbytes.__version__, gpu=torch.cuda.get_device_name(0),
                 peak_bytes=torch.cuda.max_memory_allocated(), evidence=digest, parity=parity,
-                reload_max_error=drift, weights=sha256(target.read_bytes()).hexdigest(), **stats)
+                returned_hidden_state=True, reload_max_error=drift,
+                weights=sha256(target.read_bytes()).hexdigest(), **stats)
     (output / (key + ".json")).write_text(json.dumps(info, indent=2) + "\n", encoding="utf8")
     print(key, stats["before"]["wins"], "->", stats["after"]["wins"],
           "/", stats["after"]["comparisons"], "fit contrasts", flush=True)
@@ -174,12 +180,22 @@ def main(evidence_bytes, digest):
         raise ValueError("Invalid training manifest")
     os.environ.update(HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
                       TOKENIZERS_PARALLELISM="false", USE_TF="0", USE_FLAX="0")
+    # Inspect the actual runtime before installing packages. A requested shape
+    # alone cannot establish GPU availability.
+    import shutil
+    if shutil.which("nvidia-smi"):
+        subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version",
+                        "--format=csv,noheader"], check=False)
+    else:
+        print("No nvidia-smi utility in the runtime", flush=True)
+    import torch
+    print("Python", sys.version.split()[0], "torch", torch.__version__,
+          "CUDA", torch.version.cuda, "devices", torch.cuda.device_count(), flush=True)
+    if not torch.cuda.is_available():
+        raise RuntimeError("No GPU allocated. Do not fall back to CPU.")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check",
                     "transformers==4.55.2", "bitsandbytes>=0.47,<0.51", "accelerate>=1.5,<2",
                     "safetensors>=0.5.3"], check=True)
-    import torch
-    if not torch.cuda.is_available():
-        raise RuntimeError("No GPU allocated. Do not fall back to CPU.")
     for key in MODELS:
         torch.manual_seed(8127)
         torch.cuda.reset_peak_memory_stats()
