@@ -8,7 +8,7 @@ from threading import Lock
 from time import monotonic
 
 from . import dispatch_rank as model
-from . import dispatch_skills
+from . import dispatch_skills, induction
 from .world import packet, load
 
 
@@ -59,7 +59,13 @@ def options(world, lane, held):
             ranked[0], ranked[1] = ranked[1], ranked[0]
             reason = result['skill']
     rule = lane['rule']
-    if rule and len(ranked) >= 2 and rule in cues(*ranked[:2]):
+    switch = False
+    if rule and len(ranked) >= 2:
+        if rule.startswith('trial/'):
+            switch = induction.vote(rule[6:], ranked[:2]) == 1
+        else:
+            switch = rule in cues(*ranked[:2])
+    if switch:
         ranked[0], ranked[1] = ranked[1], ranked[0]
         reason = rule
     return ranked, reason
@@ -146,11 +152,17 @@ class Sessions:
         self.records = OrderedDict()
         self.lock = Lock()
 
-    def open(self, route, pair=False):
+    def open(self, route, pair=False, *, preference=None):
         check(type(route) is int and route in {r['route'] for r in model.catalog()})
+        check(preference is None or (pair and preference in induction.hypotheses()))
         world = model.manifest(route)
         lane = initial(world)
-        lanes = branch(lane) if pair else [lane]
+        labels = {k:v[2] for k,v in CUES.items()}
+        rule = None
+        if preference:
+            rule = 'trial/' + preference
+            labels[rule] = induction.describe(preference)
+        lanes = branch(lane, rule) if pair else [lane]
         for lane in lanes:
             plan(world, lane)
         token = token_urlsafe(24)
@@ -161,7 +173,7 @@ class Sessions:
         return dict(session=token, revision=0, route=route, station=world['station'],
                     routes=model.catalog(), rows=map_rows(world), lanes=lanes,
                     packages=sum(x['packages'] for x in world['stops'].values()),
-                    cues={k:v[2] for k,v in CUES.items()}, model=packet()['version'],
+                    cues=labels, model=packet()['version'],
                     trees=packet()['trees'])
 
     def change(self, req):

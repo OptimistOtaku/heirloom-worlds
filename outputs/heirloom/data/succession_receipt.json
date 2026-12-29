@@ -1,0 +1,571 @@
+{
+  "source": {
+    "manifest": "05c5fe77686530d86a2cb9260b167668bb673a0454102ae8399ca900109fd96e",
+    "planner": "311241343728003a",
+    "protocol": "succession/1",
+    "teach": [
+      1,
+      653,
+      661,
+      792,
+      881,
+      1130,
+      1176
+    ],
+    "exam": [
+      1894,
+      1915,
+      2211
+    ],
+    "trial": [
+      262,
+      927,
+      1366,
+      1383,
+      1415,
+      1835
+    ],
+    "catalogue": "621e40bd4528fc21b7ac6a2ad2140b302b7acca8dc34528f9ca92b88519955bd"
+  },
+  "evaluator": "fi.alk.evals.Equals",
+  "sdk": "0.3.8",
+  "comparisons": 390,
+  "checks": [
+    "decision path",
+    "switch count",
+    "coverage",
+    "travel",
+    "service"
+  ],
+  "scope": "simulated travel seconds, depot start, no return, no human labels",
+  "results": {
+    "travel": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 5878.9,
+        "switches": 15,
+        "delta": 313.0
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 4181.4,
+        "switches": 6,
+        "delta": -214.4
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 2777.7,
+        "switches": 6,
+        "delta": -140.3
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2525.3,
+        "switches": 6,
+        "delta": -319.4
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 9983.6,
+        "switches": 27,
+        "delta": -109.8
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 12144.0,
+        "switches": 18,
+        "delta": 178.9
+      }
+    ],
+    "load": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 7206.3,
+        "switches": 19,
+        "delta": 1640.4
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 4648.8,
+        "switches": 11,
+        "delta": 253.0
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 4266.4,
+        "switches": 15,
+        "delta": 1348.4
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 3303.1,
+        "switches": 6,
+        "delta": 458.4
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 11176.6,
+        "switches": 30,
+        "delta": 1083.2
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 12643.8,
+        "switches": 36,
+        "delta": 678.7
+      }
+    ],
+    "service": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 7185.0,
+        "switches": 28,
+        "delta": 1619.1
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 6071.7,
+        "switches": 11,
+        "delta": 1675.9
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 4301.6,
+        "switches": 13,
+        "delta": 1383.6
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2698.1,
+        "switches": 6,
+        "delta": -146.6
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 12970.0,
+        "switches": 82,
+        "delta": 2876.6
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 15609.3,
+        "switches": 73,
+        "delta": 3644.2
+      }
+    ],
+    "next": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 7085.7,
+        "switches": 23,
+        "delta": 1519.8
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 6036.9,
+        "switches": 12,
+        "delta": 1641.1
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 3355.8,
+        "switches": 9,
+        "delta": 437.8
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2887.1,
+        "switches": 5,
+        "delta": 42.4
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 13717.2,
+        "switches": 83,
+        "delta": 3623.8
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 16635.1,
+        "switches": 84,
+        "delta": 4670.0
+      }
+    ],
+    "cluster": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 6756.4,
+        "switches": 22,
+        "delta": 1190.5
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 5154.2,
+        "switches": 8,
+        "delta": 758.4
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 3235.8,
+        "switches": 7,
+        "delta": 317.8
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2628.2,
+        "switches": 6,
+        "delta": -216.5
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 12082.3,
+        "switches": 53,
+        "delta": 1988.9
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 14347.5,
+        "switches": 46,
+        "delta": 2382.4
+      }
+    ],
+    "near": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 6083.6,
+        "switches": 13,
+        "delta": 517.7
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 5581.0,
+        "switches": 9,
+        "delta": 1185.2
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 4170.7,
+        "switches": 14,
+        "delta": 1252.7
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 3094.5,
+        "switches": 7,
+        "delta": 249.8
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 10930.3,
+        "switches": 39,
+        "delta": 836.9
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 12751.3,
+        "switches": 28,
+        "delta": 786.2
+      }
+    ],
+    "zone": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 5565.9,
+        "switches": 0,
+        "delta": 0.0
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 4395.8,
+        "switches": 0,
+        "delta": 0.0
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 2918.0,
+        "switches": 0,
+        "delta": 0.0
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2844.7,
+        "switches": 0,
+        "delta": 0.0
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 10093.4,
+        "switches": 0,
+        "delta": 0.0
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 11965.1,
+        "switches": 0,
+        "delta": 0.0
+      }
+    ],
+    "heading": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 6530.8,
+        "switches": 24,
+        "delta": 964.9
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 6192.5,
+        "switches": 19,
+        "delta": 1796.7
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 5051.2,
+        "switches": 11,
+        "delta": 2133.2
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 3184.8,
+        "switches": 11,
+        "delta": 340.1
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 12653.3,
+        "switches": 77,
+        "delta": 2559.9
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 15016.3,
+        "switches": 75,
+        "delta": 3051.2
+      }
+    ],
+    "load30": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 5804.7,
+        "switches": 21,
+        "delta": 238.8
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 3924.8,
+        "switches": 10,
+        "delta": -471.0
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 2935.5,
+        "switches": 6,
+        "delta": 17.5
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2520.8,
+        "switches": 4,
+        "delta": -323.9
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 10470.8,
+        "switches": 31,
+        "delta": 377.4
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 12563.4,
+        "switches": 42,
+        "delta": 598.3
+      }
+    ],
+    "load60": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 5975.5,
+        "switches": 18,
+        "delta": 409.6
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 4113.9,
+        "switches": 11,
+        "delta": -281.9
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 3064.7,
+        "switches": 10,
+        "delta": 146.7
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2360.7,
+        "switches": 7,
+        "delta": -484.0
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 10712.8,
+        "switches": 39,
+        "delta": 619.4
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 12987.9,
+        "switches": 49,
+        "delta": 1022.8
+      }
+    ],
+    "service30": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 5993.8,
+        "switches": 18,
+        "delta": 427.9
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 4504.7,
+        "switches": 14,
+        "delta": 108.9
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 2777.7,
+        "switches": 6,
+        "delta": -140.3
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2525.3,
+        "switches": 6,
+        "delta": -319.4
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 10697.8,
+        "switches": 57,
+        "delta": 604.4
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 11952.9,
+        "switches": 50,
+        "delta": -12.2
+      }
+    ],
+    "zone60": [
+      {
+        "route": 262,
+        "before": 5565.9,
+        "after": 5668.3,
+        "switches": 6,
+        "delta": 102.4
+      },
+      {
+        "route": 927,
+        "before": 4395.8,
+        "after": 4233.4,
+        "switches": 5,
+        "delta": -162.4
+      },
+      {
+        "route": 1366,
+        "before": 2918.0,
+        "after": 2755.9,
+        "switches": 3,
+        "delta": -162.1
+      },
+      {
+        "route": 1383,
+        "before": 2844.7,
+        "after": 2525.3,
+        "switches": 6,
+        "delta": -319.4
+      },
+      {
+        "route": 1415,
+        "before": 10093.4,
+        "after": 10388.7,
+        "switches": 21,
+        "delta": 295.3
+      },
+      {
+        "route": 1835,
+        "before": 11965.1,
+        "after": 11854.0,
+        "switches": 14,
+        "delta": -111.1
+      }
+    ]
+  }
+}

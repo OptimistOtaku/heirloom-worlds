@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from heirloom import arena_lab, city, dispatch, dream, lessons, observe, parallel, search
+from heirloom import arena_lab, city, dispatch, dream, interview, lessons, observe, parallel, search
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -38,6 +38,11 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path == "/api/interview":
+            try:
+                return self.reply(interview.lab.open())
+            except (OSError, ValueError, KeyError):
+                return self.reply({"error": "Check the live interview models and manifests."}, 503)
         if path == "/api/dispatch/study":
             try:
                 return self.reply(dispatch.study())
@@ -122,7 +127,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel", "/api/dispatch"):
+        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel", "/api/dispatch", "/api/interview"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -131,6 +136,11 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/api/interview":
+                try:
+                    return self.reply(interview.lab.change(data))
+                except OSError:
+                    return self.reply({"error": "Recheck local rehearsal evidence."}, 503)
             if self.path == "/api/dispatch":
                 return self.reply(dispatch.lab.change(data))
             if self.path == "/api/parallel":
