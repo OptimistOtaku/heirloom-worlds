@@ -34,7 +34,7 @@ export function frame(lanes, width, height, { yaw, pitch, factor, dx, dz }) {
   const center = { x: u*c + v*s + dx, z: v*c - u*s + dz }
   const scale = factor * Math.min(width/32, height/23,
     Math.max(42, width - 108)/Math.max(1, spanX),
-    Math.max(42, height - 164)/Math.max(1, spanZ*tilt))
+    Math.max(42, height - (height < 255 ? 112 : 164))/Math.max(1, spanZ*tilt))
   function project(p) {
     return {
       x: width/2 + (right(p) - right(center))*scale,

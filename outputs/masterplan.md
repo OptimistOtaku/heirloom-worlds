@@ -2,7 +2,7 @@
 
 **Experience, made inheritable.**
 *Master plan for the founding team, collaborators and future coding sessions*
-Implementation snapshot · 29 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
+Implementation snapshot · 30 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
 
 > **Wave eleven is live locally. Wave eight is waiting on Kaggle.** Start the server and open [live dispatch](http://127.0.0.1:8731/live.html), [two autonomous agents](http://127.0.0.1:8731/live.html?pair=1) or [the short coaching case](http://127.0.0.1:8731/live.html?route=1383). See [the implementation record](#16-delivery-plan), [open decisions](#17-continuity-and-open-decisions), [the Kaggle experiment](heirloom/LEARNING.md) and [Problem 01 plus Track 05](heirloom/TRACKS.md). Keep the archived Wave 4 agreement benchmark separate from simulated route costs. Use only real Amazon records. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
 
@@ -701,7 +701,7 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 
 ## 16. Delivery plan
 
-### Implementation record · 29 December 2026 IST
+### Implementation record · 30 December 2026 IST
 
 [Private repository](https://github.com/OptimistOtaku/heirloom-worlds) · `main` · [run instructions](../README.md) · [data](heirloom/DATA.md) · [offline evaluator](heirloom/FI_LOCAL.md) · [optional cloud export](heirloom/FUTURE_AGI.md)
 
@@ -802,7 +802,7 @@ The city starts from a depot and an unordered real workload. Training used the A
 
 At `e17c7d1` the CPU suite ran 195 tests, with 194 passing and one skipped for missing Kaggle outputs. For source parity use the optional NumPy reference environment. All 27,504 candidate rows matched the batch implementation across 2,468 historical and alternative prefixes. The live branch tests cover human redirection, one-move holds, simultaneous requests, independent paths and revocation. The low-level tests also reject duplicated stops and falsified estimates. The [audit command](heirloom/DATA.md#wave-eleven--live-dispatch) regenerated the receipt byte for byte in check mode.
 
-Run `node tests/live-geometry.mjs` and `node tests/live.mjs` with the preview active. Playwright passed at 1280×720, 1440×900 and 390×844 WebGL2 plus 1280×720 forced 2D. The phone and flat-map checks also verified asking a human on a close call, accepting a different stop and continuing. The archived city and paired walkthroughs passed separately. No hosted evaluation or GPU inference is part of live dispatch.
+Run `node tests/live-geometry.mjs` and `node tests/live.mjs` with the preview active. Playwright passed at 1280×720, 1440×900, 390×844 and the compact 537×615 preview using WebGL2, plus 1280×720 forced 2D. The compact layout follow-up after `01e9d17` keeps the map, Run AI and rule controls onscreen in the app pane. The phone and flat-map checks also verified asking a human on a close call, accepting a different stop and continuing. The archived city and paired walkthroughs passed separately. No hosted evaluation or GPU inference is part of live dispatch.
 
 ### Wave ten · Parallel Worlds
 

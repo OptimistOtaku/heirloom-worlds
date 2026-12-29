@@ -10,7 +10,7 @@ const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Ap
 const origin='http://127.0.0.1:'+(process.env.HEIRLOOM_PORT||'8731')
 const browser=await chromium.launch({executablePath,headless:true,args:['--enable-unsafe-swiftshader']})
 try{
-  for(const [width,height,flat] of [[1280,720,false],[390,844,false],[1440,900,false],[1280,720,true]]){
+  for(const [width,height,flat] of [[537,615,false],[1280,720,false],[390,844,false],[1440,900,false],[1280,720,true]]){
     const page=await browser.newPage({viewport:{width,height},reducedMotion:flat?'reduce':'no-preference'})
     const errors=[]
     const replyFor=action=>page.waitForResponse(r=>{
@@ -44,6 +44,10 @@ try{
     const wait=fn=>page.waitForFunction(fn)
     const shot=async name=>{
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow')
+      if(name!=='lab')assert.ok(await page.evaluate(()=>['run','foot','liveMap'].every(id=>{
+        const rect=document.getElementById(id).getBoundingClientRect()
+        return rect.top>=0 && rect.bottom<=innerHeight+1
+      })),name+' has controls outside the viewport at '+width)
       if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+name+'-'+width+(flat?'-2d':'')+'.png'})
     }
     await page.goto(origin+'/')
