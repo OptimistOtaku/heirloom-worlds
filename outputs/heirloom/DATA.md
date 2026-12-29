@@ -120,3 +120,19 @@ python -B -m unittest discover -s tests -p test_city.py -v
 node tests/replay.mjs
 python -B tools/compile_city.py ../../work/amazon-full
 ```
+
+## Wave ten · Parallel Worlds
+
+[Parallel Worlds](http://127.0.0.1:8731/parallel.html?skill=3) reuses the Wave 9 archive and the [frozen lessons](LESSONS.md) derived from the same Amazon records under CC BY-NC 4.0. The [compiler](tools/compile_parallel.py) checks the local prediction file against the [original receipt](data/lesson_receipt.json) and writes only the two-byte alternative stop code for each of 2,908 changed departures in evaluation order. The resulting `data/parallel.bin` is 5,816 bytes. There are 3,109 single-rule applications because the rules overlap. Keep the input predictions and raw source files outside Git.
+
+The [server](heirloom/parallel.py) reconstructs the full prediction table from the city archive, lesson observations and changed stops. It checks that every proposed destination remains unvisited and verifies the reconstructed table against the original digest. For each trial it checks the successor's switches against the selected rule on every row. The recipient sees only decision-time observations and action slots. Recorded answers remain with the examiner and review interface. The original offline Future AGI comparisons cover the bundled experiment. The new single-rule checks run locally.
+
+Each panel shows one proposed leg from a recorded departure. The comparison ends at the proposed stop. Neither the next state nor a delivery outcome for an alternative path was observed. The comparison is for retrospective review only.
+
+From `outputs/heirloom`, run the first two checks on a checkout. The last command regenerates the archive after the [lesson audit](LESSONS.md) has written the verified local `lessons.tsv`.
+
+```sh
+python -B -m unittest discover -s tests -p test_parallel.py -v
+node tests/contrast.mjs
+python -B tools/compile_parallel.py ../../work/amazon-full/lessons.tsv
+```

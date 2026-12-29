@@ -2,7 +2,7 @@
 
 **Test the handover before the expert leaves.**
 
-Heirloom Worlds learns to rank possible next stops from recorded Amazon delivery sequences and tests whether a fresh planner can use it on different routes. The illustrated city is schematic. All scored decisions come from the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/).
+Heirloom Worlds learns to rank possible next stops from recorded Amazon delivery sequences. It lets a dispatch lead test whether a fresh planner should inherit a decision rule. The illustrated city is schematic. All scored decisions come from the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/).
 
 This noncommercial research prototype uses all 9,164 matching routes in the eight AWS files under CC BY-NC 4.0. Read [data attribution, changes and reproduction](outputs/heirloom/DATA.md) before reuse. See [the project](outputs/heirloom) and [verified offline Future AGI evaluation](outputs/heirloom/FI_LOCAL.md).
 
@@ -16,6 +16,19 @@ python -B server.py --port 8731
 ```
 
 Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local server with Ctrl+C. Use the repository's [masterplan](outputs/masterplan.md) for the research, product vision, delegation and continuation notes.
+
+## Try Parallel Worlds
+
+[Open Parallel Worlds](http://127.0.0.1:8731/parallel.html?skill=3) and play the dispatch lead. A new planner is about to inherit a rule called **Nearby stops**. Would you approve it?
+
+1. Start at DSE4, route 1835, step 114. Both planners recommend YB. The recorded next stop was SR.
+2. Choose **Inherit skill**. The original planner stays on YB. The successor picks SR. Press **Play** to see the two proposals from the same starting point.
+3. Choose **Find counterexample**. On route 1415, the rule switches the successor away from EV, the recorded stop, to JM. Open **Evidence → Compare all 52 cues**. Every cue available to the rule matches across those two decisions. What else would an experienced operator check?
+4. Review all 622 changes. The rule gained 247 matches, lost 284 and left 91 disagreements unresolved. The protected planner declined this rule. Select **Revoke** to verify the successor returns to all 430,179 original proposals.
+
+Try the other two frozen skills from the menu after revocation. [Teach](http://127.0.0.1:8731/#lessons) and [Arena](http://127.0.0.1:8731/#arena) link to matching cases for supported versions. A new tab always starts with the original policy.
+
+This is a local rehearsal. The apprentice recommends one stop. The dispatch lead reviews the change. No vehicle receives instructions. Amazon's records tell us which stop came next. They cannot tell us what a person knew, why they made a choice or whether a different route would have been better. The 3D paths illustrate a single proposed leg. [Evidence and reproduction](outputs/heirloom/DATA.md#wave-ten--parallel-worlds)
 
 ## Replay a decision in 3D
 
@@ -128,6 +141,9 @@ python -B -m unittest discover -s tests -v
 ```sh
 npm ci --ignore-scripts
 node tests/replay.mjs
+node tests/branch.mjs
+node tests/contrast.mjs
+node tests/parallel.mjs
 node tests/city.mjs
 node tests/browser.mjs
 node tests/dream.mjs
@@ -140,6 +156,7 @@ The replay test checks all 430,179 departures directly from the archive without 
 
 ## Code map
 
+- [Parallel trials](outputs/heirloom/heirloom/parallel.py) verify the changed decisions and run the successor. [Comparison](outputs/heirloom/web/parallel.js) links both views to the same departure. [Counterexample search](outputs/heirloom/web/contrast.js) finds a similar decision on a different route.
 - [City compiler](outputs/heirloom/tools/compile_city.py) joins historical routes to the audited planner. [Replay](outputs/heirloom/web/replay.js) places stops and drives the animation clock. [Borough](outputs/heirloom/web/borough.js) builds the scene and [Scape](outputs/heirloom/web/scape.js) renders it.
 - [Refusal screen](outputs/heirloom/heirloom/refusal.py) evaluates a packet using training routes. [Counterexample analysis](outputs/heirloom/tools/mine_counterexamples.py) diagnoses the frozen replay. [Arena](outputs/heirloom/heirloom/arena.py) and the [judge](outputs/heirloom/tools/examine_arena.py) test external policies separately.
 - [Teaching](outputs/heirloom/heirloom/lessons.py) manages opt-in reviews. The [rule learner](outputs/heirloom/heirloom/corrections.py) proposes a scope, the [isolated recipient](outputs/heirloom/heirloom/recipient.py) applies it, and the [examiner](outputs/heirloom/heirloom/lesson_exam.py) scores the result.
