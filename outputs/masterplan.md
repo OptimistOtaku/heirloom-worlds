@@ -4,7 +4,7 @@
 *Master plan for the founding team, collaborators and future coding sessions*
 Implementation snapshot · 29 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
 
-> **Wave ten is live locally. Wave eight is waiting on Kaggle.** Start the server and open [Parallel Worlds](http://127.0.0.1:8731/parallel.html?skill=3), [the 3D replay](http://127.0.0.1:8731/world.html?route=661&stop=1) or [Agent trials](http://127.0.0.1:8731/#trials). Read [the adapter experiment](heirloom/LEARNING.md), [the original agent trials](heirloom/TRIALS.md) and [Problem 01 plus Track 05 recommendation](heirloom/TRACKS.md). Wave four remains the reference for the planner. Use only real Amazon records. Check [implementation](#16-delivery-plan) and [open decisions](#17-continuity-and-open-decisions) first. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
+> **Wave eleven is live locally. Wave eight is waiting on Kaggle.** Start the server and open [live dispatch](http://127.0.0.1:8731/live.html), [two autonomous agents](http://127.0.0.1:8731/live.html?pair=1) or [the short coaching case](http://127.0.0.1:8731/live.html?route=1383). See [the implementation record](#16-delivery-plan), [open decisions](#17-continuity-and-open-decisions), [the Kaggle experiment](heirloom/LEARNING.md) and [Problem 01 plus Track 05](heirloom/TRACKS.md). Keep the archived Wave 4 agreement benchmark separate from simulated route costs. Use only real Amazon records. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
 
 **The question that matters**
 Can a fresh successor recognize when an unwritten exception matters, obtain the missing information and handle a case the original expert never demonstrated?
@@ -32,6 +32,7 @@ This is the portable source of project context. A teammate should be able to use
 | Wave eight | Aditya requested larger Llama and Qwen models on private Kaggle GPUs. Keep the local GPU out of training and model inference. The offline Agent Learning Kit graded 17,280 practice trajectories on the discovery partition. Compare each 8B model with its own frozen readout and a direct linear control. |
 | Wave nine | Explore any of 3,052 historical evaluation routes in the browser. Follow the recorded order, compare the frozen planner with history, or open a revealed review in the city. The scenery and animation clock are illustrative. Keep historical labels away from examined agents. |
 | Wave ten | A dispatch lead can rehearse one of three rules in two linked city views, find the closest counterexample on another route, inspect all 52 cues and revoke the rule. Each panel shows a single proposed next stop. No employee has yet taught or validated a rule. |
+| Wave eleven | Run autonomous agents from 16 real manifests. Each agent ranks remaining stops after its own moves. Tap pins to redirect or hold stops, let the agent ask for help, teach one preference and fork or revoke it. All feedback belongs in the miniature city. Put engineering details behind optional controls. |
 | Next authorized action | Continue the build and push tested checkpoints to private GitHub. Aditya configured local keys. His authorization for one aggregate Future AGI trace was used. Do not send another without his express direction. See [section 16](#16-delivery-plan). |
 
 ### Read by responsibility
@@ -538,6 +539,19 @@ The four announced funding figures for Halluminate, Solidroad, Hypercubic and So
 
 ### Current live walkthrough · Two minutes
 
+Let a judge control the shift. The mission is to visit all stops once with less estimated travel. A dispatch lead decides which behavior to retain.
+
+| Time | Action | What the judge can verify |
+|---|---|---|
+| 0:00–0:25 | Open [route 1415](http://127.0.0.1:8731/live.html?route=1415). Tap AH, look at the top choices, then hold it for one move. | The AI immediately changes its plan. Release AH, choose **Parallel Worlds** and **Run AI**. The original proposes AH and the successor KM. The agents continue from their own positions. |
+| 0:25–0:55 | Open [route 1383 in solo mode](http://127.0.0.1:8731/live.html?route=1383). Choose **Teach AI → Shorter drive**. | The interview compares AL and CN. The forecast tests both complete plans. The proposed preference saves an estimated 319.4 seconds of travel here. |
+| 0:55–1:20 | Tap the orange square for route 1835. Choose **Test in parallel**, then **Run AI** and **Finish shift**. | The same preference adds 178.9 seconds on another route. The original and successor complete 18 stops on 1383. The lead can challenge the rule, remove it or request a missing fact. |
+| 1:20–2:00 | Open the [Arena](http://127.0.0.1:8731/#arena) and invite a judge to choose an exam draw. | This is the separate Track 05 test. Show an agent gathering evidence and deciding whether to inherit. See [the protocol](heirloom/TRACKS.md). |
+
+For expert handoff, enable **Ask on close calls** in the shift log on [route 1894](http://127.0.0.1:8731/live.html?route=1894). After one move the AI pauses. Select a pin to decide, leave a question in the interview or let the AI continue. Do not present a demonstrated choice as employee testimony.
+
+### Archived counterexample walkthrough
+
 Open with “Would you let a new planner inherit this rule?” Let the judge act as the dispatch lead. The apprentice recommends a next stop, the successor tries the lesson, and a separate examiner compares both proposals with the historical record. The lead retains authority to approve a change. There is no live dispatch connection.
 
 | Time | Action | What the judge can verify |
@@ -652,6 +666,11 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 - Astra led the evidence compiler, reconstruction checks, approval and session logic, counterexample search, interface integration, Teach and Arena links, camera framing and acceptance. The three specialists delivered synchronized single-leg motion and the flat fallback (Astra, `branch_motion`), the shared Three.js scene and paired cameras (Sol, `parallel_scene`), and the initial browser examiner (Terra, `parallel_examiner`).
 - The lead reviewed the mobile evidence view, tested both renderers and checked the closest comparison independently for every rule application. Keep the presentation tied to the decisions and evidence. Timing and geometry have no role in grading.
 
+### What actually happened in wave eleven
+
+- Astra designed and implemented the live decision loop, bounded sessions, interventions, parallel branches, teaching and forecasting, interface, shift log, independent cost audit, browser tests and acceptance. Three specialist assignments delivered label-free manifest compilation and portable ranking (Astra, `live_rank`), the paired scene, geometry and map interactions (Sol, `live_scenery`), and portable Dream inference (Sol, `live_skills`).
+- The lead checked arbitrary prefixes, corrected touch-target separation, retained an active preference across solo and paired transitions, cleared private review questions on restart and integrated the offline SDK receipt. The existing archive remains available for historical inspection.
+
 ### Proposed next work packages
 
 | Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
@@ -666,6 +685,7 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | 8 · waiting on Kaggle | Validate 8B adapter training, baselines, control and blind draws | Astra partitions, Sol offline rewards, Sol experiment view and policy review | GPU evidence, reproducible development results committed before blind draws, offline replay |
 | 9 · complete locally | Integrate real route decisions, replay, navigation and review links | Astra city geometry, Sol renderer, Sol controls | Source reconstruction, every historical leg checked, WebGL2 and fallback browser walkthroughs |
 | 10 · complete locally | Tie a versioned rule to an isolated successor, compare the exact departure and verify revocation | Astra motion, Sol paired renderer, Terra browser examiner | All 3,109 rule applications checked, every original choice restored, paired 3D and 2D walkthroughs |
+| 11 · complete locally | Autonomous multi-stop dispatch, human coaching, interactive comparison and outcome checks | Astra ranker, Sol scene, Sol learned skills | 16 manifests, 48 complete simulations, 144 offline checks, 3D and fallback walkthroughs |
 | Future · expert study | Define operator protocol, consent and independent examination | Astra question selection, Sol interview workflow, Luna evidence mapping | Obtain permission and genuine operator participation. No fictional testimony. |
 | Future · release | Final review, integration and pitch | Terra presentation QA, Luna attribution check, Sol reproducibility | User approves external submission, demo rights, visibility and final artifacts. |
 
@@ -755,6 +775,10 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 | `299d7ae` | Integrate linked 3D views, inheritance, counterexample search and revocation |
 | `f7e7705` | Link frozen lessons to their exact 3D cases and compare all 52 cues |
 | `6030983` | Explain the dispatch review and independently check every closest comparison |
+| `f6cb980` | Compile manifest-only routes and run autonomous agents with interventions and coaching |
+| `58a566a` | Draw clickable stops, linked cameras, route trails and the flat fallback |
+| `bfcfb7e` | Audit 48 simulations offline and preserve a lesson across comparisons |
+| `e17c7d1` | Integrate the live city, shift log, coaching, challenge cases and autonomous branch controls |
 
 Run `git log -10 --oneline` for the current head. This is a single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, longitudinal training and hosted production infrastructure remain future work.
 
@@ -768,9 +792,21 @@ python -B server.py --port 8731
 
 Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python application and checks need no additional packages. For frontend checks, run `npm ci --ignore-scripts` and then `node tests/browser.mjs` from the same folder in a second terminal with a supported local Chrome, Chromium or Edge executable. Set `CHROME_PATH` if needed. For a source audit use the steps in DATA.md. The direct download is optional.
 
+### Wave eleven · Live dispatch
+
+[Live city](http://127.0.0.1:8731/live.html) · [Walkthrough](#current-live-walkthrough--two-minutes) · [Reproduction](heirloom/DATA.md#wave-eleven--live-dispatch) · [Offline receipt](heirloom/data/dispatch_receipt.json)
+
+The city starts from a depot and an unordered real workload. Training used the Amazon training partition. Each live agent calculates its own next stop. The 144-tree LightGBM ranker scores a shortlist with 24 features. The optional within-zone and boundary skills use 71 comparison inputs to reconsider the top pair. User coaching adds a conditional preference after the learned models. No model is retrained in the browser. The session can keep an unresolved question in the tab, without turning it into policy. A generative interviewer, operator study and durable customer memory remain future work.
+
+**How to read the evidence.** The independent offline Future AGI Equals evaluator checked coverage, estimated travel and planned service on 48 full shifts. Against the base planner, the shorter-drive preference reduced travel on 12 routes and increased it on four. The two trained Dream models together reduced travel on 12 routes, increased it on three and tied on one. These are 16 selected regression manifests. None establishes real savings, personnel performance, route optimality or transfer to another industry. The 3D clock is illustrative. Comparing a completed route with its estimate uses the same travel matrix, so this tests execution consistency only.
+
+At `e17c7d1` the CPU suite ran 195 tests, with 194 passing and one skipped for missing Kaggle outputs. For source parity use the optional NumPy reference environment. All 27,504 candidate rows matched the batch implementation across 2,468 historical and alternative prefixes. The live branch tests cover human redirection, one-move holds, simultaneous requests, independent paths and revocation. The low-level tests also reject duplicated stops and falsified estimates. The [audit command](heirloom/DATA.md#wave-eleven--live-dispatch) regenerated the receipt byte for byte in check mode.
+
+Run `node tests/live-geometry.mjs` and `node tests/live.mjs` with the preview active. Playwright passed at 1280×720, 1440×900 and 390×844 WebGL2 plus 1280×720 forced 2D. The phone and flat-map checks also verified asking a human on a close call, accepting a different stop and continuing. The archived city and paired walkthroughs passed separately. No hosted evaluation or GPU inference is part of live dispatch.
+
 ### Wave ten · Parallel Worlds
 
-[Run the rehearsal](http://127.0.0.1:8731/parallel.html?skill=3) · [Two-minute walkthrough](#current-live-walkthrough--two-minutes) · [Evidence and reproduction](heirloom/DATA.md#wave-ten--parallel-worlds)
+[Run the rehearsal](http://127.0.0.1:8731/parallel.html?skill=3) · [Archived walkthrough](#archived-counterexample-walkthrough) · [Evidence and reproduction](heirloom/DATA.md#wave-ten--parallel-worlds)
 
 The three frozen teaching rules each change a different set of next-stop recommendations. They overlap on some departures, so these rows cannot be added to predict the combined result. Every comparison starts from recorded history. The alternative ends after one proposed leg.
 
@@ -923,6 +959,7 @@ Proposed pacing, subject to organizer updates — use 28–30 December for evide
 14. Aditya authorized a parallel Wave 9 swarm while the GPU job waits. The 3D city and review links are working. The private T4 job still reported queued on 29 December at 16:33 IST. Keep the 30-minute checks running. On completion verify the hardware and artifacts, evaluate development, push the checkpoint and only then use the reserved draws.
 15. Aditya asked about changed statements and TrajectDB. The [29 December review](heirloom/TRACKS.md) retains Problem 01 and Track 05. Only one track is allowed. Track 04 would require finding incidents in organizer-supplied unseen runs and controlling false alarms. For the tracing bonus, prepare a full stepwise run, small evaluation set and a demonstrated fix. The earlier aggregate trace alone is insufficient. Obtain fresh approval before any hosted export.
 16. Aditya requested Wave 10 to show inheritance, counterexamples and revocation in the 3D simulation, then asked how this relates to the original product. The intended customer is the dispatch lead deciding what a successor may inherit. The current apprentice automates one recommendation. There is no vehicle control, live operator testimony or authority to manage an entire shift. Amazon provides the first real workflow. Airports remain a possible future domain requiring separate authorized records, decisions, scoring and scenery. The private Kaggle T4 job was still queued at 21:22 IST on 29 December. Keep the existing checks running.
+17. Aditya authorized Wave 11 and explicitly asked for agents that plan for themselves in both solo and parallel worlds. He wants visual feedback in the existing city style, with the engineering behind the scenes. Use live dispatch as the first demo. Keep the retrospective study for inspection. The runtime AI is the local trained ranker with optional learned skill models. Llama and Qwen are separate Arena experiments. The existing Kaggle check remains active. No local GPU training or duplicate job.
 
 ### Still open
 

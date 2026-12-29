@@ -136,3 +136,23 @@ python -B -m unittest discover -s tests -p test_parallel.py -v
 node tests/contrast.mjs
 python -B tools/compile_parallel.py ../../work/amazon-full/lessons.tsv
 ```
+
+## Wave eleven · Live dispatch
+
+The [live simulation](http://127.0.0.1:8731/live.html) adapts the same Amazon inputs under CC BY-NC 4.0. The [compiler](tools/compile_dispatch.py) verifies the three evaluation files for route details, packages and directed travel estimates. The selection includes four demonstration routes, the three shortest routes and nine additional stations represented by their shortest routes. These are convenient examples from a regression set. They cannot establish population effects or field performance.
+
+The 395,469-byte `data/dispatch.bin` contains 16 route manifests and 1,234 delivery stops. It stores station, depot, sorted anonymous stop codes, centered east and south offsets in meters, nullable zones, package counts, planned service and travel in tenths of a second. The compiler excludes scan outcomes, recorded order, raw coordinates and original route IDs. The browser places stops on an illustrative grid. The server calculates the clock from the directed travel matrix and planned service alone, stopping at the final delivery.
+
+At each decision, [live ranking](heirloom/dispatch_rank.py) scores the current shortlist using the original Wave 2 model. The successor can run both [Wave 3 models](heirloom/dispatch_skills.py). No Wave 4 precomputed proposals or archived labels feed the live policies. The optional close-call prompt uses an absolute gap under 0.5 between the two leading raw scores. This is a user-interface heuristic, with no claim of calibrated uncertainty. The expert interview offers observable preferences between those two stops. Each choice adds one temporary rule. A hold excludes one immediate destination while preserving all remaining work. User directions, model choices and simulated costs are distinguishable in the shift log.
+
+The [offline audit](tools/audit_dispatch.py) starts every manifest at its depot under three policies. The base ranks, the shorter-drive policy favors the quicker direct drive between the top two, and the Dream successor can apply either of the two learned skills. The [receipt](data/dispatch_receipt.json) records 48 simulated routes with 144 Future AGI Agent Learning Kit Equals checks. These verify exact stop coverage, independently summed travel costs and service totals. They do not judge optimality, arrival times, driver decisions or safety. The route comparison in the UI reads this fixed depot study separately from the interactive state.
+
+Run from `outputs/heirloom`. The first three commands check the app and geometry. The last two additionally use the original local files and the [offline SDK](FI_LOCAL.md). Omit `--check` from the compiler only to regenerate the manifests. The audit refuses to overwrite an existing receipt.
+
+```sh
+python -B -m unittest discover -s tests -p "test_dispatch*.py" -v
+node tests/live-geometry.mjs
+node tests/live.mjs
+python -B tools/compile_dispatch.py ../../work/amazon-full --check
+python -I -S -B tools/audit_dispatch.py --sdk ../../work/fi-local --check
+```

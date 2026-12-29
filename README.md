@@ -2,7 +2,7 @@
 
 **Test the handover before the expert leaves.**
 
-Heirloom Worlds learns to rank possible next stops from recorded Amazon delivery sequences. It lets a dispatch lead test whether a fresh planner should inherit a decision rule. The illustrated city is schematic. All scored decisions come from the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/).
+Heirloom Worlds learns to rank possible next stops from recorded Amazon delivery sequences. It lets a dispatch lead test whether a fresh planner should inherit a decision rule. In the live city, agents choose their own routes using stop manifests from the [2021 Amazon Last Mile Routing Research Challenge Dataset](https://registry.opendata.aws/amazon-last-mile-challenges/). The archived benchmark measures agreement with recorded decisions separately.
 
 This noncommercial research prototype uses all 9,164 matching routes in the eight AWS files under CC BY-NC 4.0. Read [data attribution, changes and reproduction](outputs/heirloom/DATA.md) before reuse. See [the project](outputs/heirloom) and [verified offline Future AGI evaluation](outputs/heirloom/FI_LOCAL.md).
 
@@ -17,7 +17,20 @@ python -B server.py --port 8731
 
 Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local server with Ctrl+C. Use the repository's [masterplan](outputs/masterplan.md) for the research, product vision, delegation and continuation notes.
 
-## Try Parallel Worlds
+## Run the AI in 3D
+
+**[Start a live shift](http://127.0.0.1:8731/live.html?route=1415)** · [Start with two agents](http://127.0.0.1:8731/live.html?route=1415&pair=1) · [Try an 18-stop shift](http://127.0.0.1:8731/live.html?route=1383)
+
+Your goal is to serve every stop once and compare planned travel. The city illustrates each proposed leg. A local LightGBM model with 144 trees scores up to 12 remaining stops from 24 features. On arrival the AI updates its position, visited stops, parcels and estimated time, then makes a new decision. It has no recorded next stop. The live simulation includes 16 real route manifests. All 3,052 historical routes remain available for replay.
+
+1. On route 1415, select **Why this stop?** to inspect the leading choices. **Hold AH** removes it for one move. Release it or let the AI arrive elsewhere and replan. You can also tap a map pin and send the van there yourself.
+2. Restart, then choose **Parallel Worlds**. Both agents leave UD. The base AI proposes AH. A successor with two additional learned models proposes KM. Press **Run AI**. Each van now makes its own decisions. **Revoke** removes the skill from future choices. Stops already visited stay visited.
+3. In a [fresh solo shift on 1383](http://127.0.0.1:8731/live.html?route=1383), choose **Teach AI → Shorter drive**. This applies your explicit preference between the two finalists. Compare both forecasts, tap a square to inspect another depot start, then **Test in parallel**. **Finish shift** computes every remaining decision immediately. On this example the preference cuts planned travel by about 5m 19s. On route 1835 it adds about 3 minutes.
+4. On [route 1894](http://127.0.0.1:8731/live.html?route=1894) enable **Ask on close calls** from the shift log and run. The AI pauses after one stop. Choose a pin, teach a preference or let the AI continue. **Something is missing** keeps a question in this tab until restart. Notes stay outside model inputs.
+
+These are simulations with estimated travel and planned service. The AI learned from historical stop order. It has no information about actual delays or individual motives. A coaching choice creates a temporary rule and leaves the trained weights alone. Nobody receives dispatch instructions. See [data and reproduction](outputs/heirloom/DATA.md#wave-eleven--live-dispatch) and [48 simulated shifts checked offline](outputs/heirloom/data/dispatch_receipt.json).
+
+## Rehearse archived decisions in Parallel Worlds
 
 [Open Parallel Worlds](http://127.0.0.1:8731/parallel.html?skill=3) and play the dispatch lead. A new planner is about to inherit a rule called **Nearby stops**. Would you approve it?
 
@@ -144,6 +157,8 @@ node tests/replay.mjs
 node tests/branch.mjs
 node tests/contrast.mjs
 node tests/parallel.mjs
+node tests/live-geometry.mjs
+node tests/live.mjs
 node tests/city.mjs
 node tests/browser.mjs
 node tests/dream.mjs
@@ -156,6 +171,7 @@ The replay test checks all 430,179 departures directly from the archive without 
 
 ## Code map
 
+- [Live dispatcher](outputs/heirloom/heirloom/dispatch.py) manages each agent's decisions and expert interventions. [Ranker](outputs/heirloom/heirloom/dispatch_rank.py) and [learned skills](outputs/heirloom/heirloom/dispatch_skills.py) run without training dependencies. [Live scene](outputs/heirloom/web/live-scene.js) draws the agents' plans and handles map interaction.
 - [Parallel trials](outputs/heirloom/heirloom/parallel.py) verify the changed decisions and run the successor. [Comparison](outputs/heirloom/web/parallel.js) links both views to the same departure. [Counterexample search](outputs/heirloom/web/contrast.js) finds a similar decision on a different route.
 - [City compiler](outputs/heirloom/tools/compile_city.py) joins historical routes to the audited planner. [Replay](outputs/heirloom/web/replay.js) places stops and drives the animation clock. [Borough](outputs/heirloom/web/borough.js) builds the scene and [Scape](outputs/heirloom/web/scape.js) renders it.
 - [Refusal screen](outputs/heirloom/heirloom/refusal.py) evaluates a packet using training routes. [Counterexample analysis](outputs/heirloom/tools/mine_counterexamples.py) diagnoses the frozen replay. [Arena](outputs/heirloom/heirloom/arena.py) and the [judge](outputs/heirloom/tools/examine_arena.py) test external policies separately.
