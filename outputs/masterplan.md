@@ -715,6 +715,9 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 | `13e14e3` | Add the minimum-L1 control and freeze paired evaluation safeguards |
 | `d9cbe81` | Add the learning evidence view and a blinded first-draw guest interface |
 | `97fdace` | Check actual Kaggle hardware and verify the saved update on returned hidden states |
+| `38cb64d` | Record Kaggle scope and delegation |
+| `422cf03` | Trace first differences on the larger models' own discovery failures |
+| `225b95a` | Bind private notebook source and downloaded artifacts to the worker and training inputs |
 
 Run `git log -10 --oneline` for the current head. This is a single-workflow experiment. General-purpose document ingestion, a whole-company live simulation, a generative expert interviewer, independent human validation, longitudinal training and hosted production infrastructure remain future work.
 
@@ -733,6 +736,10 @@ Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python a
 Use [the learning protocol](heirloom/LEARNING.md). Fit on 3,584 discovery routes and check development on 2,016 separate validation routes. Keep all 3,052 historical exam routes out of this fit. The claim concerns new draws of inspected historical data. Public observations can repeat. The four failed action patterns from the earlier local models seed practice, together with counterfactual attempts. Keep the baseline, control, both trained entrants and any failed results visible. The direct linear control matters because this specialized policy can be represented by eight coefficients.
 
 The local SDK graded 17,280 episodes on 1,152 discovery cases. Preserve the training digest, exact model revisions and projected readout. Hardware claims require actual GPU reports. Keep the private notebook free of credentials and raw Amazon records. Do not spend the blind draws before pushing the development checkpoint. Replay on the original draw IDs after scoring. Never overwrite the first reservation to improve a result.
+
+**Queue checkpoint, 29 December 2026 IST.** Private Kaggle T4 notebook `heirloom-wave-eight-5d21`, version 1, uses the worker at `7604cc3`. The receiver verified its source against that revision. The T4 request remained queued at this checkpoint. Two L4 attempts received CPU-only runtimes and stopped. The second reported a CPU PyTorch build with zero CUDA devices. The later worker at `97fdace` adds hardware diagnostics and verifies the returned hidden state. The original worker checks its custom high-precision readout directly. No 8B results or exam scores have been accepted at this checkpoint. Aditya requested background checks every 30 minutes in this chat and continuation when ready. The device-local check was activated. Avoid duplicate monitors and jobs.
+
+At `225b95a` the Python suite passed 170 tests with one deferred check requiring Kaggle development outputs. The Agent trials browser walkthrough passed at 1440×900, 390×844 and 1280×720, including the pending experiment view. The original 6,644 verdicts reproduced with `tools/certify.py --check` and the lesson audit matched `data/lesson_receipt.json` exactly. Recheck the complete view and rerun all tests once the trained artifacts exist. See [the receiver and replay instructions](heirloom/LEARNING.md#reproduction).
 
 ### Wave seven · Original acceptance
 
