@@ -56,6 +56,8 @@ def compare(case, score, failed, pairs):
     # that failed before will now be accepted. Never give those a negative label.
     for moves, frequency in failed.items():
         trace = [dict(action=k, mask=m) for k, m in moves]
+        if trace[:-1] != prefix[:len(trace)-1]:
+            raise ValueError("A failed sequence needs its own observation history")
         if score(case, trace)["reward"] == 0:
             record(len(moves)-1, moves[-1], frequency)
     # Repeated inspections after a full audit are also possible actions.

@@ -1,0 +1,17 @@
+{
+  "method": "minimum L1, unit margin on normalized differences",
+  "scipy": "1.16.2",
+  "evidence": "277ec37d7d9ff3e84a9fef423fc575f56aed818946ec9b6b8f4b0a407ff75bd0",
+  "logits": [
+    0.0,
+    -1.4142135623730951,
+    -646.9354331138732,
+    -0.0,
+    17.23155136217904,
+    -424.513798341886,
+    -2.4142135623730954,
+    -1.0
+  ],
+  "comparisons": 2437,
+  "min_margin": 1.0
+}
