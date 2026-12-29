@@ -168,6 +168,8 @@ async function start(){
     cameras[0].querySelector('span').textContent='Map'
     cameras[0].setAttribute('aria-label','Map')
     cameras[0].title='Map'
+    $('city').setAttribute('aria-label','Illustrative 2D map showing the recorded stop sequence')
+    show($('navigation'),'Drag to pan and use + or − to zoom. Choose Follow to track the van or Overview to see the route.')
     document.querySelector('.caption').textContent='2D fallback · WebGL2 unavailable · Illustrative streets'
   }
   catalog=await request('')

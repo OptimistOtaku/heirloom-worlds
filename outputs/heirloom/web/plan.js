@@ -67,13 +67,22 @@ export function createPlan(canvas,city,select,manual){
     for(const [i,leg] of city.legs.entries()){
       g.beginPath()
       for(const p of leg)g.lineTo(x(p),z(p))
-      g.strokeStyle=i<f.index?'#159864':i===f.index?'#f8ac24':'#71948e66'
+      g.strokeStyle=i<f.index?'#159864':i===f.index?'#00b878':'#71948e66'
       g.lineWidth=i===f.index?5:2;g.stroke()
     }
     function dot(p,r,color){
       g.beginPath();g.arc(x(p),z(p),r,0,2*Math.PI);g.fillStyle=color;g.fill()
     }
     for(const p of city.stops)dot(p,4,dark?'#dfe8cf':'#255847')
+    const next=city.stops[f.index+1]
+    const proposal=city.stops.find(p=>p.code===city.stops[f.index].proposal)
+    for(const p of new Set([proposal,next])){
+      if(!p)continue
+      dot(p,16,'#fff')
+      dot(p,14,p===next?'#00e996':'#ffad42')
+      g.fillStyle='#112e27';g.font='bold 12px sans-serif';g.textAlign='center'
+      g.fillText(p.code,x(p),z(p)+4)
+    }
     dot(f,11,'#142e26');dot(f,8,'#ffbd21')
     return marker
   }

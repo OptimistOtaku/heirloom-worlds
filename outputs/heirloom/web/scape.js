@@ -215,9 +215,11 @@ function stopLayer(scene, stops) {
     let best = Infinity
     hit.forEach((spot, i) => {
       const distance = Math.hypot(spot.x - x, spot.y - y)
-      if (distance < (spot.size / 2 || 10) && distance < best) {
+      // A labeled pin takes precedence over a nearby, unlabeled stop.
+      const score = distance + (spot.size ? 0 : 20)
+      if (distance < (spot.size / 2 || 10) && score < best) {
         nearest = i
-        best = distance
+        best = score
       }
     })
     return nearest
@@ -253,6 +255,7 @@ export function createScape(canvas, city, onSelect, onOrbit) {
   scene.add(van)
   const trail = routeLayer(scene, city)
   const markers = stopLayer(scene, city.stops)
+  const byCode = new Map(city.stops.map(stop => [stop.code, stop]))
   const target = new Vector3()
   const focus = new Vector3()
   const anchor = new Vector3()
@@ -285,6 +288,26 @@ export function createScape(canvas, city, onSelect, onOrbit) {
   }
   function inset() { return width<=650 ? 135 : 72 }
 
+  // Pan just enough to keep the decision above the playback panel. When a
+  // distant alternative cannot fit at this zoom, keep the van in view.
+  function frameDecision(index, x, z) {
+    const s = Math.sin(yaw), c = Math.cos(yaw), tilt = Math.sin(pitch)
+    const px = width / span
+    const origin = (height - inset()) / 2
+    const top = Math.min(origin, 96)
+    const bottom = Math.max(origin, height - (width <= 650 ? 248 : 174))
+    let dx = 0, dy = 0
+    for (const point of [byCode.get(city.stops[index].proposal), city.stops[index+1], {x,z}]) {
+      if (!point) continue
+      const u = (point.x - x) * c - (point.z - z) * s
+      const v = (point.x - x) * s + (point.z - z) * c
+      const bound = Math.max(0, width / 2 - 52) / px
+      dx = clamp(dx, u - bound, u + bound)
+      dy = clamp(dy, v - (bottom - origin) / (tilt * px), v + (origin - top) / (tilt * px))
+    }
+    focus.set(x + dx * c + dy * s, 0, z - dx * s + dy * c)
+  }
+
   function draw(frame) {
     const { x, z, heading, index, night, time } = frame
     const w = canvas.clientWidth
@@ -296,21 +319,14 @@ export function createScape(canvas, city, onSelect, onOrbit) {
       height = h
       renderer.setDrawingBufferSize(w, h, ratio)
       if (mode === 'overview') fit()
+      if (mode === 'orbit' || mode === 'follow') camera(mode)
       dirty = true
     }
     if (!dirty && x === previous.x && z === previous.z && index === previous.index &&
         heading === previous.heading && night === previous.night && frame.progress === previous.progress) return label
     if (snap && mode === 'overview') fit()
-    if (mode === 'follow' || mode === 'orbit') {
-      focus.set(x, 0, z)
-      if (mode === 'orbit') {
-        const limit = Math.min(span*.25, span*height/width*.4)
-        for (const point of city.stops.slice(index + 1, index + 4)) {
-          focus.x += clamp(point.x - x, -limit, limit) * .13
-          focus.z += clamp(point.z - z, -limit, limit) * .13
-        }
-      }
-    }
+    if (mode === 'follow') focus.set(x, 0, z)
+    if (mode === 'orbit') frameDecision(index, x, z)
     const now = performance.now()
     const jump = Math.abs(index - previous.index) > 1 || time < previous.time
     if (snap || jump || !frame.playing) target.copy(focus)

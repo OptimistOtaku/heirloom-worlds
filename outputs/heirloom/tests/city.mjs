@@ -8,7 +8,7 @@ const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Ap
 const url='http://127.0.0.1:'+(process.env.HEIRLOOM_PORT||'8731')+'/'
 const browser=await chromium.launch({executablePath,headless:true,args:['--enable-unsafe-swiftshader']})
 try{
-  for(const [width,height,flat] of [[1440,900,false],[390,844,false],[1280,720,true]]){
+  for(const [width,height,flat] of [[1440,900,false],[390,844,false],[1280,720,false],[1280,720,true]]){
     const page=await browser.newPage({viewport:{width,height}})
     page.setDefaultTimeout(30000)
     const errors=[]
@@ -24,7 +24,7 @@ try{
     const click=id=>page.locator('#'+id).click()
     const shot=async name=>{
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-      if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+name+'-'+width+'.png'})
+      if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+name+'-'+width+(flat?'-2d':'')+'.png'})
     }
     await page.goto(url)
     await page.locator('.world-link').click()
@@ -33,9 +33,15 @@ try{
     await page.evaluate(()=>document.fonts.ready)
     assert.equal(await page.locator('#routes option').count(),3052)
     assert.equal(await page.locator('#stopName').innerText(),'Depot GP')
+    assert.equal(await page.locator('#insight').innerText(),'Planner IO · Recorded WT')
+    assert.equal(await page.locator('#tagText').innerText(),'Ask expert')
     assert.equal((await page.locator('.caption').innerText()).includes('fallback'),flat)
     await shot('city')
     await click('next')
+    assert.equal(await page.locator('#stopName').innerText(),'Stop WT')
+    assert.equal(new URL(page.url()).search,'?route=661&stop=2')
+    await page.reload()
+    await page.locator('#loading').waitFor({state:'hidden'})
     assert.equal(await page.locator('#stopName').innerText(),'Stop WT')
     await click('jump')
     assert.match(await page.locator('#insight').innerText(),/Recorded/)
