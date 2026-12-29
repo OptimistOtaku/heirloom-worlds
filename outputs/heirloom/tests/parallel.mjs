@@ -42,7 +42,7 @@ try{
       if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+name+'-'+width+(flat?'-2d':'')+'.png'})
     }
     await page.goto(origin+'/world.html')
-    await click('parallel')
+    await click('archivePair')
     await page.waitForURL('**/parallel.html*')
     await page.locator('#loading').waitFor({state:'hidden'})
     await page.locator('#twins').waitFor({state:'visible'})

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Live dispatch · Heirloom Worlds</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/parallel.css">
+  <link rel="stylesheet" href="/live.css">
+  <script type="module" src="/live.js"></script>
+</head>
+<body>
+  <header>
+    <a id="back" href="/" aria-label="Open the research lab"><img src="/mark.svg" alt=""><span class="title">Heirloom <em>Worlds</em></span></a>
+    <label class="skill"><svg><use href="/assets/icons.svg#route"/></svg>
+      <select id="route" aria-label="Start another route"></select><svg><use href="/assets/icons.svg#chevron-down"/></svg>
+    </label>
+    <button id="pair" title="Run two AIs on the same route" aria-pressed="false"><svg><use href="/assets/icons.svg#git-branch"/></svg><span>Parallel Worlds</span></button>
+    <button id="book" aria-label="Shift log and AI details" title="Shift log and AI details"><svg><use href="/assets/icons.svg#book-open"/></svg><span>Shift log</span></button>
+    <button id="night" aria-label="Night view" title="Change lighting" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z"/></svg></button>
+  </header>
+  <main>
+    <section id="stage" aria-label="Interactive dispatch simulation">
+      <canvas id="liveMap" aria-label="Select a stop on the map or use the stop buttons below"></canvas>
+      <div id="split" class="split" hidden></div>
+      <button id="left" class="agent" aria-label="Inspect the apprentice"></button>
+      <button id="right" class="agent" aria-label="Inspect the successor" hidden></button>
+      <div class="view">
+        <button id="zoomIn" aria-label="Zoom in"><svg><use href="/assets/icons.svg#plus"/></svg></button>
+        <button id="zoomOut" aria-label="Zoom out"><svg><use href="/assets/icons.svg#minus"/></svg></button>
+        <button id="reset" aria-label="Reset camera"><svg><use href="/assets/icons.svg#scan"/></svg></button>
+      </div>
+      <div id="notice" role="status">Loading the dispatch model…</div>
+      <div id="floating" hidden></div>
+    </section>
+    <section id="desk" aria-label="Dispatch controls">
+      <div class="mission">
+        <div id="progress"></div>
+        <div class="tools">
+          <button id="step" title="Let the AI make one move"><svg><use href="/assets/icons.svg#step-forward"/></svg>One stop</button>
+          <button id="finish" title="Calculate every remaining decision"><svg><use href="/assets/icons.svg#waypoints"/></svg>Finish shift</button>
+          <label id="help"><input id="ask" type="checkbox"><span>Ask on close calls</span></label>
+          <button id="restart" title="Restart this route" aria-label="Restart this route"><svg><use href="/assets/icons.svg#rotate-ccw"/></svg></button>
+        </div>
+      </div>
+      <div id="brief">
+        <div class="objective">
+          <div id="phase" class="eyebrow"></div>
+          <h1 id="headline"></h1>
+          <div id="choices"></div>
+        </div>
+        <div class="controls">
+          <div id="actions">
+            <button id="hold"></button>
+            <button id="coach"><svg><use href="/assets/icons.svg#graduation-cap"/></svg>Teach AI</button>
+            <button id="run" class="primary"></button>
+          </div>
+          <div id="foot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="question">
+    <div class="evidence-head"><span id="topic" class="eyebrow"></span>
+      <button id="close" aria-label="Close"><svg><use href="/assets/icons.svg#x"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

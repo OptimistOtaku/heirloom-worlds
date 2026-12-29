@@ -27,7 +27,7 @@ try{
       if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+name+'-'+width+(flat?'-2d':'')+'.png'})
     }
     await page.goto(url)
-    await page.locator('.world-link').click()
+    await page.goto(url+'world.html')
     await page.locator('#loading').waitFor({state:'hidden'})
     await page.locator('#tagText').waitFor({state:'visible'})
     await page.evaluate(()=>document.fonts.ready)

@@ -19,6 +19,9 @@ header{height:72px;flex:none;border-bottom:1px solid var(--line);padding:0 24px;
 .spacer{flex:1}
 .world-link{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;font-size:14px;font-weight:600;text-decoration:none;border-radius:9px;padding:0 13px;white-space:nowrap;height:37px}
 .world-link:hover{background:#174432}
+.archive-link{display:flex;align-items:center;color:var(--green);padding:4px}
+.archive-link svg{width:18px;height:18px}
+@media(max-width:490px){header .archive-link{display:none}}
 .world-link svg{margin-right:7px;width:17px}
 .world-link span{margin-left:3px}
 @media(max-width:1000px){.world-link{padding:0 9px}.world-link span{display:none}}
