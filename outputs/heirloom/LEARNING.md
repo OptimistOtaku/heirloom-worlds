@@ -27,6 +27,14 @@ This architecture deliberately makes the reasoning boundary small. Full row rank
 2. Reserve 32 new draws once, using 128 bits of randomness per draw. Persist the reservation before executing any policy. Reuse it on interruption. Require 12/12 on each exam. Record every action, failure type, repeat of a complete public count table across partitions and independent SDK grade. Across draws the same historical routes may recur.
 3. For a small side-by-side demonstration, reserve the **first** of those draws for a fresh GPT-6.3 Astra participant. Give it the public instructions and the opening states only. It must specify its own inspections. After those actions, show the counts it obtained and accept a single submission per open round. Report it separately as a batched, single-draw test. Do not extrapolate that result to 32 draws or combine it with Wave seven.
 
+## Optional Google Colab fallback
+
+Aditya authorized a free Colab GPU if Kaggle fails to provide one. The private T4 job remains the primary run while queued. Avoid running two copies. Do not spend credits or train on the laptop. Confirm a private, free hosted GPU before switching providers. The fallback has passed offline packaging checks only. Neither an allocation nor a model result is implied.
+
+From `outputs/heirloom`, generate a new standalone notebook with `python -I -S -B tools/pack_colab.py ../../work/heirloom-wave-eight-colab.ipynb`. The [packager](tools/pack_colab.py) pins the original Kaggle worker, the aggregated preference data and the training call. It replaces the host check and output directory and adds a four-file download. It stops outside a Colab environment or without a single CUDA GPU. Keep Drive unmounted, sharing restricted, and secrets disabled. Use a fresh runtime and the same two pinned model revisions. No source records or cloud keys travel with this notebook.
+
+After a completed fit, use `python -I -S -B tools/pack_colab.py DOWNLOADED.zip --verify PRINTED_SHA256`. This rechecks each reported margin, adapter header, tensor layout, checksum, model and input binding without installing artifacts. The notebook reports its own hashes. These cannot independently prove that Google ran it. Preserve provider evidence separately and record any switch before accepting results. The original development freeze, draw reservation and blind comparison procedure still applies. Never use a second fit to replace a bad result.
+
 ## Reproduction
 
 From `outputs/heirloom`, install [the isolated SDK](FI_LOCAL.md) and create a new empty working directory at `../../work/learning-check`. Recreate the preference file and a self-contained notebook. The packager reads the frozen preferences and checks their SHA-256. The newly generated file must match the frozen one byte for byte.
