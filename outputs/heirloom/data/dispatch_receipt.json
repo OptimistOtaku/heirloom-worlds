@@ -1,0 +1,149 @@
+{
+  "scope": "simulated depot starts, estimated travel seconds, no depot return",
+  "evaluator": "fi.alk.evals.Equals",
+  "sdk": "0.3.8",
+  "checks": [
+    "destinations",
+    "travel estimate",
+    "planned service"
+  ],
+  "profiles": [
+    "base",
+    "shorter",
+    "dream"
+  ],
+  "comparisons": 144,
+  "manifest": "05c5fe77686530d86a2cb9260b167668bb673a0454102ae8399ca900109fd96e",
+  "base_version": "311241343728003a",
+  "dream_version": "564bf9c19cab0bfd",
+  "routes": [
+    {
+      "route": 1,
+      "stops": 165,
+      "base": 8501.4,
+      "shorter": 8534.3,
+      "switches": 28,
+      "dream": 7769.2
+    },
+    {
+      "route": 262,
+      "stops": 61,
+      "base": 5565.9,
+      "shorter": 5878.9,
+      "switches": 15,
+      "dream": 5610.8
+    },
+    {
+      "route": 653,
+      "stops": 46,
+      "base": 4409.5,
+      "shorter": 4318.5,
+      "switches": 8,
+      "dream": 4128.4
+    },
+    {
+      "route": 661,
+      "stops": 146,
+      "base": 11187.0,
+      "shorter": 10715.4,
+      "switches": 24,
+      "dream": 10155.9
+    },
+    {
+      "route": 792,
+      "stops": 70,
+      "base": 6218.8,
+      "shorter": 4815.9,
+      "switches": 11,
+      "dream": 5911.7
+    },
+    {
+      "route": 881,
+      "stops": 53,
+      "base": 3937.5,
+      "shorter": 3771.8,
+      "switches": 5,
+      "dream": 3993.8
+    },
+    {
+      "route": 927,
+      "stops": 32,
+      "base": 4395.8,
+      "shorter": 4181.4,
+      "switches": 6,
+      "dream": 4160.7
+    },
+    {
+      "route": 1130,
+      "stops": 71,
+      "base": 7498.7,
+      "shorter": 7489.3,
+      "switches": 11,
+      "dream": 7448.0
+    },
+    {
+      "route": 1176,
+      "stops": 47,
+      "base": 3650.3,
+      "shorter": 3263.5,
+      "switches": 8,
+      "dream": 3430.2
+    },
+    {
+      "route": 1366,
+      "stops": 27,
+      "base": 2918.0,
+      "shorter": 2777.7,
+      "switches": 6,
+      "dream": 2924.5
+    },
+    {
+      "route": 1383,
+      "stops": 18,
+      "base": 2844.7,
+      "shorter": 2525.3,
+      "switches": 6,
+      "dream": 2844.7
+    },
+    {
+      "route": 1415,
+      "stops": 157,
+      "base": 10093.4,
+      "shorter": 9983.6,
+      "switches": 27,
+      "dream": 10090.0
+    },
+    {
+      "route": 1835,
+      "stops": 163,
+      "base": 11965.1,
+      "shorter": 12144.0,
+      "switches": 18,
+      "dream": 11378.9
+    },
+    {
+      "route": 1894,
+      "stops": 53,
+      "base": 5442.6,
+      "shorter": 4966.0,
+      "switches": 9,
+      "dream": 5048.3
+    },
+    {
+      "route": 1915,
+      "stops": 61,
+      "base": 4291.6,
+      "shorter": 4044.0,
+      "switches": 8,
+      "dream": 4222.0
+    },
+    {
+      "route": 2211,
+      "stops": 64,
+      "base": 4149.5,
+      "shorter": 4182.5,
+      "switches": 15,
+      "dream": 3963.8
+    }
+  ]
+}

@@ -38,6 +38,11 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path == "/api/dispatch/study":
+            try:
+                return self.reply(dispatch.study())
+            except (ValueError, KeyError, TypeError, OSError):
+                return self.reply({"error":"Check the dispatch study and model versions."},503)
         if path == "/api/dispatch":
             args = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
             try:

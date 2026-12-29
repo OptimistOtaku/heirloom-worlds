@@ -5,6 +5,8 @@ from unittest.mock import patch
 
 from heirloom import dispatch
 from heirloom.dispatch_rank import catalog, manifest, rank, travel
+from tools.audit_dispatch import judge, run
+from operator import eq
 
 
 class LiveTests(TestCase):
@@ -63,6 +65,8 @@ class LiveTests(TestCase):
         self.assertGreater(test['after']['changes'], 0)
         lanes = self.act('teach',cue='travel')['lanes']
         self.assertNotEqual(lanes[0]['target'],lanes[1]['target'])
+        self.act('solo')
+        self.assertEqual(self.act('fork')['lanes'],lanes)
         while lanes[0]['target']:
             lanes = self.act('step')['lanes']
         for lane,key in zip(lanes,['before','after']):
@@ -106,3 +110,20 @@ class LiveTests(TestCase):
             self.assertEqual(sorted(pool.map(attempt,range(2))),[0,1])
         with self.assertRaises(ValueError):
             self.lab.change(request)
+
+    def test_study_recomputed_from_depots(self):
+        rows = run(eq)
+        self.assertEqual(rows,dispatch.study()['routes'])
+        self.assertEqual(sum(r['shorter']>r['base'] for r in rows),4)
+        self.assertEqual(sum(r['dream']<r['base'] for r in rows),12)
+
+    def test_audit_rejects_duplicate_and_wrong_clock(self):
+        world = manifest(1383)
+        forecast = dispatch.project(world, dispatch.initial(world), 'travel')
+        self.assertEqual(judge(world,forecast,eq),2525.3)
+        for key in ('travel','service'):
+            with self.assertRaises(ValueError):
+                judge(world,{**forecast,key:forecast[key]+1},eq)
+        forecast['path'][0] = forecast['path'][1]
+        with self.assertRaises(ValueError):
+            judge(world,forecast,eq)

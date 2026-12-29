@@ -1,6 +1,7 @@
 """Autonomous dispatch sandbox. The state contains only the agent's own visits."""
 from collections import OrderedDict
 from copy import deepcopy
+from functools import lru_cache
 import math
 from secrets import token_urlsafe
 from threading import Lock
@@ -8,7 +9,7 @@ from time import monotonic
 
 from . import dispatch_rank as model
 from . import dispatch_skills
-from .world import packet
+from .world import packet, load
 
 
 # The comparison is directional. A coach can only select facts that distinguish
@@ -28,6 +29,17 @@ CUES = {
 def check(ok, reason='That action is unavailable. Refresh the shift and try again.'):
     if not ok:
         raise ValueError(reason)
+
+
+@lru_cache(maxsize=1)
+def study():
+    """Optional inspection evidence, never part of agent observations."""
+    record = load('dispatch_receipt.json')
+    check(record['manifest'] == model.DIGEST and record['base_version'] == packet()['version']
+          and record['dream_version'] == load('dream_skill.json')['version']
+          and [r['route'] for r in record['routes']] == [r['route'] for r in model.catalog()]
+          and record['comparisons'] == 9*len(record['routes']))
+    return record
 
 
 def cues(first, other):
@@ -194,7 +206,7 @@ class Sessions:
                 lane['held'] = None
         elif action == 'fork':
             check(len(lanes) == 1)
-            lanes = branch(active)
+            lanes = branch(active, active['rule'])
         elif action == 'solo':
             check(len(lanes) == 2)
             lanes = [active]
