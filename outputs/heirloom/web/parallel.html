@@ -16,11 +16,7 @@
     <span class="title">Parallel <em>Worlds</em></span>
     <label class="skill">
       <svg aria-hidden="true"><use href="/assets/icons.svg#git-branch"/></svg>
-      <select id="skill" aria-label="Choose a skill">
-        <option value="1">Skill 1 · Close calls</option>
-        <option value="2">Skill 2 · Final stops</option>
-        <option value="3">Skill 3 · Nearby stops</option>
-      </select>
+      <select id="skill" aria-label="Choose a skill"></select>
       <svg aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg>
     </label>
     <button id="evidence" aria-label="Evidence and controls" aria-haspopup="dialog" title="Evidence and controls">
@@ -98,6 +94,11 @@
       <h3>Why these two departures?</h3>
       <p id="pairText"></p>
       <ul id="differences"></ul>
+      <details id="cueDetails">
+        <summary>Compare all 52 cues</summary>
+        <table><thead><tr><th>Recorded condition</th><th id="firstStop"></th><th id="secondStop"></th></tr></thead>
+          <tbody id="cueRows"></tbody></table>
+      </details>
     </div>
     <h3>Impact on historical agreement</h3>
     <table>

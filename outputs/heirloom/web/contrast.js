@@ -1,11 +1,27 @@
-// Project the evidence only after an isolated trial. No city coordinates or
-// recorded choices are available to the recipient making the switch.
-export function compareCues(a,b,names){
+// Titles belong to these exact frozen packets, in teaching gallery order.
+// A custom rule never opens a similarly named but incompatible comparison.
+export const skills=[
+  {version:'a57ba6734591ae60',name:'Close calls'},
+  {version:'a4901405fbdb016c',name:'Final stops'},
+  {version:'ccef2e6d3ced9df8',name:'Nearby stops'}
+]
+
+export function rehearsalLink(version,row){
+  const skill=skills.findIndex(s=>s.version===version)+1
+  if(!skill)return null
+  return '/parallel.html?skill='+skill+'&version='+version+(row==null?'':'&decision='+(row+1))
+}
+
+export function cueValues(a,b,names){
   const left=BigInt(a.flags),right=BigInt(b.flags)
-  return names.flatMap((name,i)=>{
+  return names.map((name,i)=>{
     const bit=1n<<BigInt(i)
-    return ((left^right)&bit)?[{name,left:!!(left&bit),right:!!(right&bit)}]:[]
+    return {name,left:!!(left&bit),right:!!(right&bit)}
   })
+}
+
+export function compareCues(a,b,names){
+  return cueValues(a,b,names).filter(d=>d.left!==d.right)
 }
 
 // Find the most similar opposing outcome on a different route. A neutral

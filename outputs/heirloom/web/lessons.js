@@ -1,3 +1,5 @@
+import {rehearsalLink} from './contrast.js'
+
 export function createLessons({request,icon,esc,number,signed}){
   let root,data,pending,index=0,example=0
   const button=(action,text,glyph='',style='',attrs='')=>
@@ -228,9 +230,10 @@ export function createLessons({request,icon,esc,number,signed}){
       <small>Routes · ${number(routes.wins)} improved · ${number(routes.ties)} tied · ${number(routes.losses)} declined</small>`
   }
 
-  function replay(examples){
+  function replay(examples,version){
     const item=examples[example]
     if(!item)return ''
+    const link=rehearsalLink(version,item.row)
     const names={gain:'Gain',loss:'Loss',other:'Other'}
     return `<div class="lesson-example">
       <div class="lesson-nav">
@@ -240,6 +243,7 @@ export function createLessons({request,icon,esc,number,signed}){
       </div>
       ${counts([['Base',item.base],['Inherited',item.alternative,item.alternative===item.actual?'gain':'loss'],['Recorded',item.actual]])}
       <p>Current choice <b id="lesson-selected">${esc(item.selected)}</b> · ${item.selected===item.actual?'Matches record':'Differs from record'}</p>
+        ${link?`<a id="lesson-rehearsal" href="${link}" target="_blank" rel="noopener">${icon('git-branch',16)} Rehearse this case in 3D</a>`:''}
     </div>`
   }
 
@@ -252,7 +256,7 @@ export function createLessons({request,icon,esc,number,signed}){
       ${impact(t,by_route)}
       ${!revoked?`<div class="lesson-verdict ${trial.status}">${trial.status==='regressed'?'Regression detected. Keep the original policy.':trial.status==='unchanged'?'No net change. Keep the original policy.':'More historical matches. Independent validation is still required.'}</div>`:''}
       ${revoked?`<p>${number(t.restored)} of ${number(t.decisions)} choices returned to baseline after revocation. The planner now matches ${number(t.revoked)} recorded stops.</p>`:''}
-      ${replay(examples)}
+      ${replay(examples,trial.packet.version)}
       <small>Historical replay · Each decision starts from the recorded prefix. The comparison shows the effect of inheritance.</small>`
   }
 

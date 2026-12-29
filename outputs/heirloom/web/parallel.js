@@ -1,6 +1,6 @@
 import {compileCity} from './replay.js'
 import {branch} from './branch.js'
-import {chosenStop,compareCues,counterexample} from './contrast.js'
+import {chosenStop,compareCues,counterexample,cueValues,skills} from './contrast.js'
 import {createTwins} from './twins.js'
 import {createFlatTwins} from './flat-twins.js'
 
@@ -101,7 +101,7 @@ function describe(c,proposal){
     revoked?'Original choices restored.':'Should the successor inherit this rule?'
   text('headline',title)
   text('phase',active?(paired?'Paired case':'Skill active'):revoked?'Skill revoked':'Dispatch rehearsal')
-  let status='Both planners propose '+c.base+' from '+c.current+'. Test the rule on the successor only.'
+  let status='Both propose '+c.base+' from '+c.current+'. Test a rule learned from '+run.source.station+' step '+run.source.step+'.'
   if(active){
     status='From '+c.current+', the rule switches '+c.base+' to '+proposal+'. '
     if(paired){
@@ -149,9 +149,11 @@ async function select(c,comparison=null){
   paired=comparison
   render(inherited())
 }
-function loadSkill(skill,decision=null){
+function loadSkill(skill,decision=null,version=null){
   return operation('Checking the route evidence…',async()=>{
     run=await request('parallel?skill='+encodeURIComponent(skill))
+    if(skills[run.skill-1]?.version!==run.version || (version!==null&&version!==run.version))
+      throw Error('The requested skill version is unavailable.')
     $('skill').value=run.skill
     const options=document.createDocumentFragment()
     for(const c of run.rows)options.append(new Option(routeName(c)+' · '+c.current,String(c.row)))
@@ -190,12 +192,13 @@ function showEvidence(){
     c.base+' and the successor proposes '+chosenStop(run,c)+'. The next recorded stop is '+c.actual+
     '. Each van illustrates one recommendation. We cannot infer a driver’s reason, actual journey or delivery outcome.')
   text('anchor','At '+source.station+' step '+source.step+', the planner proposed '+source.proposal+
-    ' from '+source.current+'. The record shows '+source.recorded+'. This archived example taught the successor to choose the other finalist when all five conditions hold.')
+    ' from '+source.current+'. The record shows '+source.recorded+'. Using this example and other training routes, the learner found a rule for switching to the other finalist. It needs all five conditions below. The two finalists must be distinct and search must stay narrow.')
   list('conditions',run.conditions)
   text('safety','The protected planner declined this rule. Its validation gain of '+signed(screen.observed)+
     ' matches fell below the required margin of '+screen.margin.toFixed(1)+
     '. This local trial lets you see what accepting it would change. The reference planner stays untouched.')
   $('pairing').hidden=!paired
+  $('cueDetails').open=false
   if(paired){
     const diffs=compareCues(paired,c,run.cues)
     text('pairText',routeName(paired)+' compared with '+routeName(c)+'. We searched other routes for '+
@@ -203,6 +206,15 @@ function showEvidence(){
       ' cues. Ties favor the same station, then source order. '+
       (diffs.length?'Differing cues are listed in that order of routes.':'No recorded cue available to the rule separates these cases.'))
     list('differences',diffs.map(d=>d.name+' — '+(d.left?'yes':'no')+' / '+(d.right?'yes':'no')))
+    text('firstStop',paired.current)
+    text('secondStop',c.current)
+    const table=$('cueRows')
+    table.replaceChildren()
+    for(const {name,left,right} of cueValues(paired,c,run.cues)){
+      const row=table.insertRow()
+      row.classList.toggle('diff',left!==right)
+      for(const v of [name,left?'Yes':'No',right?'Yes':'No'])row.insertCell().textContent=v
+    }
   }
   const table=$('scores')
   table.replaceChildren()
@@ -220,6 +232,7 @@ function showEvidence(){
   text('help',(three?'Drag to orbit both views, Shift-drag to pan and pinch or scroll to zoom. ':'This browser is using the 2D map. ')+
     'Use + and − to zoom. Space plays both paths. Streets, buildings and timing are illustrative. Each path ends at one proposed stop. Revoke before changing skills. Reloading starts a fresh trial.')
   $('details').showModal()
+  $('details').scrollTop=0
 }
 
 $('skill').onchange=()=>loadSkill($('skill').value)
@@ -260,5 +273,6 @@ three=!!canvas.getContext('webgl2',{antialias:true})
 renderer=(three?createTwins:createFlatTwins)(canvas)
 if(!three)text('caption','2D fallback · Simulated paths · Recorded stop order')
 const query=new URLSearchParams(location.search)
-loadSkill(query.get('skill')??'1',query.get('decision'))
+$('skill').replaceChildren(...skills.map((s,i)=>new Option('Skill '+(i+1)+' · '+s.name,String(i+1))))
+loadSkill(query.get('skill')??'3',query.get('decision'),query.get('version'))
 requestAnimationFrame(tick)

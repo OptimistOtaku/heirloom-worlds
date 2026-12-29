@@ -78,6 +78,8 @@ h1{margin:10px 0 5px}
 .actions button.primary:enabled{background:var(--green);color:white;border-color:var(--green)}
 .actions button.primary:hover:enabled,#play:hover{background:#18684d}
 .actions #revoke:enabled{color:#97371c;border-color:#ce876c}
+.actions #revoke.emphasis:enabled{color:white;background:#8d361e;border-color:#8d361e}
+.actions #revoke.emphasis:enabled:hover{background:#742b17}
 #impact{font-size:12px;margin-top:11px;text-align:center;font-variant-numeric:tabular-nums}
 body[data-mode=loss] #phase{color:#9b421f}
 body[data-mode=gain] #phase{color:#007958}
@@ -95,6 +97,9 @@ summary{font-weight:650;cursor:pointer;margin-top:12px}
 table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:9px 0;font-size:13px}
 th,td{text-align:right;padding:6px 0;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
+#cueDetails td:not(:first-child),#cueDetails th:not(:first-child){min-width:46px}
+#cueRows .diff{background:#ffebc8;color:#653c19}
+#close{background:var(--paper)}
 @media(max-width:1100px){
   :root{--edge:20px}
   .actions button{padding:0 10px;font-size:13px}

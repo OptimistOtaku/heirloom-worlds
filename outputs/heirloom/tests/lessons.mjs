@@ -97,6 +97,18 @@ try{
     for(const [i,item] of trial.examples.entries()){
       await control('example').nth(i).click()
       assert.equal(await selected.innerText(),item.alternative)
+      const target=new URL(await page.locator('#lesson-rehearsal').getAttribute('href'),url)
+      assert.equal(target.searchParams.get('version'),trial.packet.version)
+      assert.equal(Number(target.searchParams.get('decision')),item.row+1)
+      if(width===1440 && i===0){
+        const [twin]=await Promise.all([page.waitForEvent('popup'),page.locator('#lesson-rehearsal').click()])
+        try{
+          await twin.locator('#original').filter({hasText:item.base}).waitFor()
+          assert.equal(await twin.locator('#successor').innerText(),item.base)
+          assert.equal(await twin.locator('#recorded').innerText(),item.actual)
+          assert.ok(await twin.locator('#revoke').isDisabled())
+        }finally{await twin.close()}
+      }
     }
     await fresh(trial)
     const {trial:after}=await post(control('revoke'),'revoked')

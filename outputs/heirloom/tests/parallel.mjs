@@ -86,6 +86,10 @@ try{
     await shot('parallel-counter')
     await click('evidence')
     assert.match(await page.locator('#pairText').innerText(),/No recorded cue/)
+    await page.locator('#cueDetails summary').click()
+    assert.equal(await page.locator('#cueRows tr').count(),52)
+    assert.equal(await page.locator('#cueRows .diff').count(),0)
+    await shot('parallel-cues')
     await click('close')
     previous=api.length
     await click('revoke')
@@ -118,7 +122,7 @@ try{
     await page.locator('#details').waitFor({state:'hidden'})
     await shot('parallel-final')
     if(width===1440){
-      for(const skill of [2,3]){
+      for(const skill of [1,2,3]){
         await page.locator('#skill').selectOption(String(skill))
         await page.locator('#loading').waitFor({state:'hidden'})
         const baseUrl=page.url()
@@ -131,6 +135,9 @@ try{
         await click('counter')
         await page.locator('#loading').waitFor({state:'hidden'})
         assert.match(await page.locator('#status').innerText(),skill===2?/51 of 52/:/All 52/)
+        await click('evidence')
+        assert.equal(await page.locator('#cueRows .diff').count(),skill===2?1:0)
+        await click('close')
         await click('counter')
         await page.locator('#loading').waitFor({state:'hidden'})
         assert.equal(page.url(),baseUrl)
