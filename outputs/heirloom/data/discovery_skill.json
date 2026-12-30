@@ -1,0 +1,32 @@
+{
+  "protocol": "discover/1",
+  "id": "07acb1b7d312c61f",
+  "program": {
+    "op": "sum",
+    "a": {
+      "op": "prefer",
+      "cue": "travel",
+      "sign": -1
+    },
+    "b": {
+      "op": "prefer",
+      "cue": "neighbors",
+      "sign": -1
+    },
+    "weight": 4.3
+  },
+  "model": "311241343728003a",
+  "archive": "57f270cff2b738b8",
+  "manifest": "05c5fe77686530d86a2cb9260b167668bb673a0454102ae8399ca900109fd96e",
+  "routes": [
+    1,
+    653,
+    661,
+    792,
+    881,
+    1130,
+    1176
+  ],
+  "pairs": 514,
+  "skipped": 77
+}
