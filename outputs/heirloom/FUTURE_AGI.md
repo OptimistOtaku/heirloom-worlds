@@ -22,3 +22,16 @@ Run `python -B -m unittest discover -s tests -p test_observe.py -v` from the app
 Run `python -B tools/share_search.py` to preview the allowlisted counts locally. The command checks the [offline receipt](data/search_receipt.json) against the report digest first. Its `--send-once` switch makes one real request and requires explicit authorization. The earlier one-time authorization has been used. Do not repeat the export without new permission.
 
 The `adaptive_search` branch of `heirloom.route_evaluation` includes the total decisions, original and new matches, expansions, omissions, recovered candidates, correctly chosen outsiders, review requests, flagged mismatches, automatic matches, gains and losses. It sends zero route events. Credentials travel only in authentication headers. No stop IDs, route IDs, user votes, model weights or source files enter the payload. The local receipt is kept under the ignored `work/future-agi` directory. Under **Adaptive search → Compare wider lists and inspect the evaluation**, the app displays the stored trace ID only when the branch and report digest match. The offline scoring receipt alone never implies hosted acceptance. Keep trace IDs and request receipts local.
+
+## Wave 15 handover trace
+
+One separately authorized export of `heirloom.handover.ai_proxy` returned HTTP 200. A separate [Future AGI trace lookup](https://docs.futureagi.com/reference/rest/futureagi/tracer/tracer_trace_read) matched its ID, all 15 stage names and all 14 parent links. The measured local replay took 17.07 seconds including 13.73 seconds of SDK loading. This is a single instrumented run, not a latency benchmark. Future AGI Agent Learning Kit 0.3.8 scored 12 exam comparisons and 18 diagnostic comparisons locally. Observe stored the timing tree and counts. No claim of hosted grading, dashboard visibility or organizer credit.
+
+The replay requires the two original private AI proxy commitments, the source Amazon inputs and the local SDK. From this directory run
+
+```sh
+python -I -S -B tools/trace_handover.py --sdk ../../work/fi-local --private ../../work/codex-cleanup/hw14-expert/evidence
+python -I -S -B tools/verify_handover.py
+```
+
+The first command stays offline. The second reads only the accepted trace in the configured project. The one authorized `--send-once` has been consumed. Preserve the private attempt and acceptance files in work/future-agi. No automatic retries, even on ambiguous responses. The payload includes aggregate study counts, names of fixed stages and timings. Predictions, route details, study answers, and credentials are excluded from the trace body. See [experiment limitations](EXPERT.md).
