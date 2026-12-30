@@ -33,6 +33,24 @@ On 30 December 2026 Aditya switched the queued Kaggle job to Google Colab. Only 
 
 Each original readout failed the protocol in all 1,152 discovery rounds. Each trained readout passed 1,152. Only 192 of those first corrected moves per model had a direct matching contrast. On the 16 development exams both originals passed zero, both updates passed 16 and the direct linear control also passed 16. The offline SDK graded 960 rounds. Of 192 development tables, 180 were distinct and 48 had appeared in fitting. The results support learning this structured action policy. They provide no evidence that an 8B backbone was necessary. See [development](data/adapters/dev.json) and [diagnosis](data/adapters/discovery.json).
 
+## Blind results · 30 December 2026
+
+The development checkpoint was pushed at `b10001c`. The [one-time reservation](data/adapters/draws.json) points to `fc2256f` after the independent 3D integration. The examiner checked that the inference code, evidence and adapters still matched the development freeze and reproduced development before running the test. [All 32 exams](data/adapters/test.json) and [the separate guest submission](data/adapters/guest.json) were preserved at `dc79069`.
+
+| Structured action policy | Full exams | Correct rounds | Actions | Protocol errors |
+|---|---:|---:|---:|---:|
+| Llama 3.1 8B before | 0/32 | 0/384 | 384 | 384 |
+| Llama 3.1 8B after | 32/32 | 384/384 | 2,304 | 0 |
+| Qwen3 8B before | 0/32 | 0/384 | 384 | 384 |
+| Qwen3 8B after | 32/32 | 384/384 | 2,304 | 0 |
+| Direct linear control | 32/32 | 384/384 | 2,304 | 0 |
+
+The offline Future AGI Agent Learning Kit reproduced all 1,920 grades. The original policies failed at the first action, so their scores do not measure how well they would select a bundle if supplied with all the evidence. The trained policies inspected every offer and selected the correct bundle or refused all. The linear control also solved the task. No additional advantage from using an 8B model was demonstrated. These adapters score structured actions from eight exported coefficients. The 3D dispatcher remains a separate route planner.
+
+**How much was new?** Each draw was reserved after the freeze. The 384 rounds contained 348 distinct public count tables. Of these rounds, 89 matched a training observation, 48 matched development and 45 matched both. A [post-exam analysis](tools/learning_overlap.py) filtered the saved actions without changing the primary score. It found [292 rounds with 285 distinct tables](data/adapters/overlap.json) absent from both earlier stages. Both updates and the control got all 292 correct, including 120 correct refusals each. These counts concern observations. The benchmark uses previously studied Amazon records, deliberately selected cases and repeated routes across draws.
+
+**First draw only.** A fresh GPT-6.3 Astra participant requested the inspections in a batch, then submitted all 12 choices in one response with no retries. It scored 12/12, as did both trained policies and the control. The baseline policies scored 0/12. The guest used a different interface and one exam. No model ranking follows from that comparison. [Recorded inspections](data/adapters/guest_probes.json) and actions replayed through 12 additional offline grades.
+
 ## Reproducing the Colab setup
 
 From `outputs/heirloom`, generate a new standalone notebook with `python -I -S -B tools/pack_colab.py ../../work/heirloom-wave-eight-colab.ipynb`. The [packager](tools/pack_colab.py) pins the original Kaggle worker, the aggregated preference data and the training call. It replaces the host check and output directory and adds a four-file download. It stops outside a Colab environment or without a single CUDA GPU. Keep Drive unmounted, sharing restricted, and secrets disabled. Use a fresh runtime and the same two pinned model revisions. No source records or cloud keys travel with this notebook.
@@ -59,6 +77,7 @@ python -I -S -B tools/learning_diagnosis.py --sdk ../../work/fi-local --check
 python -I -S -B tools/evaluate_adapters.py --sdk ../../work/fi-local --phase dev --check
 python -I -S -B tools/evaluate_adapters.py --sdk ../../work/fi-local --phase test --check
 python -I -S -B tools/paired_guest.py check --sdk ../../work/fi-local
+python -I -S -B tools/learning_overlap.py --check
 ```
 
 During the original experiment only, the lead creates discovery and development reports by omitting `--check`. The lead commits those files, pushes the checkpoint and then invokes the test phase once without `--check`. The first draw can be presented to a new participant through `tools/paired_guest.py open`, then `inspect --response <orders.json>` with one list of requested probe IDs per round, then `submit --response <choices.json> --sdk ../../work/fi-local`. Keep the draw IDs, examiner, scripts, results and all training materials away from the guest. Batched actions differ from a live stream of calls. The verifier can certify the recorded behavior only.

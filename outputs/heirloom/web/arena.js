@@ -283,7 +283,7 @@ export function createArena({request,icon,esc,number,signed}){
     </details>`
   }
 
-  function learningResults({totals,observations,first,grades},guest,rounds){
+  function learningResults({totals,observations,first,grades,coverage},guest,rounds){
     const models=[['llama','Llama 3.1 8B Instruct'],['qwen','Qwen3 8B']]
     const score=({passed,exams,correct,rounds})=>
       `<strong>${passed}/${exams}</strong><small>${correct}/${rounds}</small>`
@@ -296,7 +296,7 @@ export function createArena({request,icon,esc,number,signed}){
       </tbody>
     </table>
     <p><b>Linear control</b> · ${control.passed}/${control.exams} exams passed · ${control.correct}/${control.rounds} rounds correct.
-      This simpler policy learned the same eight weights directly from the training comparisons.</p>
+        This policy fit the eight signals directly. The larger models showed no advantage on this test.</p>
     <small>Each policy faced the same draws. Passing required all ${rounds} rounds. Historical routes can recur across exams.</small>
     ${guest?`<div class="ar-errors">
       <b>First draw only · Correct rounds</b>
@@ -315,7 +315,12 @@ export function createArena({request,icon,esc,number,signed}){
         return `<li><b>${name}</b> · ${id==='linear'?errors(id):`Before · ${errors(id+'_before')}<br>After · ${errors(id+'_after')}`}</li>`
       }).join('')}</ul>
       <p>The offline SDK graded ${number(grades)} runs. Across ${observations.total} test rounds, agents saw ${observations.distinct} distinct count tables.
-        ${observations.seen_in_fit} rounds matched a training table and ${observations.seen_in_dev} matched a development table.</p>
+          ${observations.seen_in_fit} rounds matched a training table and ${observations.seen_in_dev} matched a development table. ${coverage.both} matched both.</p>
+        <p>Excluding tables seen in either earlier stage left ${coverage.newRounds} rounds with ${coverage.newTables} distinct tables.</p>
+        <ul>${[...models,['linear','Linear control']].map(([id,name])=>{
+          const row=coverage.results[id==='linear'?id:id+'_after']
+          return `<li>${name} · ${row.correct}/${coverage.newRounds} correct · ${row.refused} correct refusals</li>`
+        }).join('')}</ul>
     </details>`
   }
 
@@ -324,7 +329,7 @@ export function createArena({request,icon,esc,number,signed}){
       <div>
         ${label('network','Learning experiment')}
         <h3>Can practice improve the handover?</h3>
-        <p>We train Llama 3.1 8B Instruct and Qwen3 8B to weigh eight signals. They learn when to probe another offer and which bundle to accept, including when to refuse all.</p>
+        <p>We trained Llama 3.1 8B Instruct and Qwen3 8B adapters on a Colab T4 to weigh eight signals. They decide when to inspect an offer, which bundle to accept and when to refuse all.</p>
         <p>Before and after training, the same code lists actions and does the arithmetic. Only the weights change. These scores measure a specialized policy and cannot predict chat performance.</p>
         <details class="ar-receipt">
           <summary>How the eight weights work</summary>

@@ -91,7 +91,20 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(view["test"] is not None, (ADAPTERS/"test.json").exists())
         self.assertEqual(view["guest"] is not None, (ADAPTERS/"guest.json").exists())
 
-    @unittest.skipUnless((ADAPTERS/"dev.json").is_file(), "Requires recorded Kaggle development outputs")
+    def test_paired_blind_coverage_and_repeat_accounting(self):
+        result = learning()["test"]
+        self.assertEqual(result["grades"], 32*12*5)
+        counts, coverage = result["observations"], result["coverage"]
+        self.assertEqual(coverage["newRounds"], counts["total"] - counts["seen_in_fit"]
+                         - counts["seen_in_dev"] + coverage["both"])
+        self.assertEqual((coverage["newRounds"], coverage["newTables"]), (292,285))
+        self.assertEqual(set(coverage["results"]), set(result["totals"]))
+        for key, row in coverage["results"].items():
+            expected = (0,0,0) if key.endswith("_before") else (292,285,120)
+            self.assertEqual((row["correct"], row["distinctCorrect"], row["refused"]), expected)
+        self.assertEqual(learning()["guest"], dict(correct=12, grades=12))
+
+    @unittest.skipUnless((ADAPTERS/"dev.json").is_file(), "Requires recorded GPU development outputs")
     def test_recompute_checkpoint_scores_and_dev_binding(self):
         policies, hashes = load_adapters()
         self.assertEqual(set(policies), {"linear","llama_before","llama_after","qwen_before","qwen_after"})

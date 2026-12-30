@@ -47,6 +47,13 @@ def learning():
     first = {key:sum(r["passed"] for r in exams[0]["runs"][key]) for key in policies}
     summary["test"] = dict(totals=totals, grades=report["grades"], first=first,
                            observations=report["observations"])
+    overlap = (ADAPTERS / "overlap.json").read_bytes()
+    require(sha256(overlap).hexdigest() ==
+            "424759abc2baec6047b5fa3d0bc0b6119a7486944f37a4c420ed139ab48048de",
+            "Recheck the public table overlap report")
+    coverage = json.loads(overlap)
+    require(coverage.pop("test") == report["version"], "Overlap belongs to a different exam")
+    summary["test"]["coverage"] = coverage
     if (ADAPTERS / "guest.json").exists():
         guest = checked_report(ADAPTERS / "guest.json")
         require(guest["test"] == report["version"] and guest["draw"] == exams[0]["draw"]

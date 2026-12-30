@@ -107,6 +107,15 @@ try{
       if(learning.guest)assert.ok((await experiment.locator('.ar-errors').innerText()).includes(learning.guest.correct+'/12'))
     }else assert.match(await experiment.innerText(),/evaluation pending/)
     for(const summary of await experiment.locator('summary').all())await summary.click()
+    if(learning.test){
+      const coverage=learning.test.coverage
+      const text=await experiment.innerText()
+      assert.ok(text.includes(coverage.newTables+' distinct tables'))
+      for(const id of ['llama_after','qwen_after','linear']){
+        const row=coverage.results[id]
+        assert.ok(text.includes(row.correct+'/'+coverage.newRounds+' correct · '+row.refused+' correct refusals'))
+      }
+    }
     await check('learning')
     if(process.env.SHOTS)await experiment.screenshot({path:process.env.SHOTS+'/learning-detail-'+width+'.png'})
     for(const summary of await experiment.locator('summary').all())await summary.click()
