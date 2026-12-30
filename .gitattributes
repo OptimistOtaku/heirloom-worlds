@@ -3,3 +3,6 @@
 *.png binary
 *.safetensors binary
 *.bin binary
+*.pdf binary
+# Preserve the exact CRLF bytes pinned in the blind Arena's pre-test input hashes.
+outputs/heirloom/tools/audit_search.py -text -eol whitespace=cr-at-eol
