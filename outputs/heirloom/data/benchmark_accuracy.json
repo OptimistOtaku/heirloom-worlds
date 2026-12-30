@@ -1,0 +1,37 @@
+{
+  "routes": 3052,
+  "decisions": 430179,
+  "full": 345080,
+  "nearest": 288880,
+  "base": 328215,
+  "absoluteGains": 56200,
+  "accuracy": 80.21776981210148,
+  "accuracyCI": [
+    80.0764,
+    80.3628
+  ],
+  "pairedGainCI": [
+    12.9227,
+    13.2117
+  ],
+  "pairedVsRankerCI": [
+    3.8267,
+    4.0129
+  ],
+  "routesBetter": 3049,
+  "routesWorse": 2,
+  "routeMean": 79.98638639978817,
+  "stations": 18,
+  "stationRange": [
+    78.26616339948862,
+    86.39455782312925
+  ],
+  "stationWins": 18,
+  "reviewed": 21898,
+  "reviewedErrors": 15894,
+  "reviewPrecision": 72.58197095625171,
+  "errorRecall": 18.677070235842958,
+  "autoCoverage": 94.90956090371682,
+  "autoMatch": 83.04966432432565,
+  "errorReduction": 39.77381297815271
+}

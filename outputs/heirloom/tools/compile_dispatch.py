@@ -16,7 +16,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 ROUTES = (1, 262, 653, 661, 792, 881, 927, 1130, 1176, 1366, 1383, 1415, 1835, 1894, 1915, 2211)
 
 
-def sources(folder):
+def sources(folder, selected_routes=ROUTES):
     """Read only application inputs. Score inputs and saved predictions play no role."""
     inputs = json.loads((DATA / "inputs.json").read_bytes())
 
@@ -43,10 +43,10 @@ def sources(folder):
     routes = selected("route_data")
     if len(routes) != 3052:
         raise ValueError("Incomplete evaluation partition")
-    ids = [k for i, k in enumerate(routes, 1) if i in ROUTES]
+    ids = [k for i, k in enumerate(routes, 1) if i in selected_routes]
     packages = selected("package_data", ids)
     matrix = selected("travel_times", ids)
-    for ordinal, rid in zip(ROUTES, ids, strict=True):
+    for ordinal, rid in zip(selected_routes, ids, strict=True):
         yield ordinal, routes[rid], packages[rid], matrix[rid]
 
 
