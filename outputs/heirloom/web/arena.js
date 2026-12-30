@@ -161,17 +161,38 @@ export function createArena({request,icon,esc,number,signed}){
     </aside>`
   }
 
+  function practice(){
+    if(!data.practice)return ''
+    const rows=[['llama_before','Llama 3.1 8B · Before'],['llama_after','Llama 3.1 8B · Trained'],
+      ['qwen_before','Qwen3 8B · Before'],['qwen_after','Qwen3 8B · Trained'],['linear','Linear control']]
+    return `<div class="ar-practice">
+      ${label('network','Colab policies · Practice seed '+data.state.seed)}
+      <p>Each policy starts with no inspections. Open a row to follow its moves.</p>
+      ${rows.map(([key,name])=>{
+        const row=data.practice[key]
+        const moves=row.actions.map(m=>m.action==='probe'?'Inspect '+m.mask:m.mask?'Select '+m.mask:'Refuse all')
+        const decision=row.chosen==null?'No decision':row.chosen?'Bundle '+row.chosen:'Refuse all'
+        return `<details data-run="${key}"><summary><b>${name}</b>
+          <span>${row.inspected} of ${data.state.offers.length} inspected</span>
+          <strong class="${row.passed?'ar-win':'ar-loss'}">${decision} · ${row.passed?'Passed':'Failed'}</strong></summary>
+          <p>${moves.join(' → ')}</p><small>${esc(row.reason)}</small></details>`
+      }).join('')}
+      <small>Local decisions use the saved eight coefficients from each fit. This practice run leaves the blind scores unchanged.</small>
+    </div>`
+  }
+
   function race(){
     const agents={apprentice:'Apprentice',idle:'Idle',cheat:'Cheating'}
     const offers=data.state.offers
     return `<section class="ar-race" tabindex="-1">
-      <div class="ar-line">${label('network','Same seed · Three agents')}
+      <div class="ar-line">${label('network','Same seed · Agent comparison')}
         ${button('race','Run agents '+icon('play',15),'','ar-outline')}</div>
+      ${practice()}
       ${data.race?`<div class="ar-trio">${data.race.map(a=>`<article>
         <div class="ar-line"><b>${agents[a.agent]}</b><strong class="${a.passed?'ar-win':'ar-loss'}">${a.passed?'Passed':'Failed'} · ${a.reward}</strong></div>
         <p>${esc(a.reason)}</p>
         <small>${a.cost} probes · ${a.chosen==null?'No decision':esc(offers.find(o=>o.mask===a.chosen)?.label??'Refuse all')}</small>
-      </article>`).join('')}</div>`:'<small>Compare a policy that checks the evidence with one that waits and one that tries to cheat.</small>'}
+      </article>`).join('')}</div>`:'<small>Run Llama and Qwen before and after training, the linear control and three reference agents.</small>'}
     </section>`
   }
 
@@ -183,7 +204,7 @@ export function createArena({request,icon,esc,number,signed}){
       ${settings(state)}
     </div>
     <div class="ar-stage">${board(state)}${inspector(state)}</div>
-    ${state.done?race():'<p class="ar-source">Lock your decision to run three agents on this seed. Ties favor fewer skills, then the lower bundle ID.</p>'}
+    ${state.done?race():'<p class="ar-source">Lock your decision to compare trained policies on this seed. Ties favor fewer skills, then the lower bundle ID.</p>'}
     ${receipt(data.receipt)}
     <p class="ar-source">Practice rounds sample separate groups of Amazon routes from the previously inspected regression set. Each match means choosing the recorded next stop. The reason for that choice is unknown.</p>`
   }

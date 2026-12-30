@@ -65,6 +65,20 @@
 .ar-bar i:nth-child(2){background:#ffb477}
 .ar-bar i:last-child{background:#93b3ab}
 .ar-race,.ar-gate{margin-top:16px}
+.ar-practice{margin:14px 0;background:var(--mint);border-radius:12px;padding:14px;font-size:14px;line-height:1.5}
+.ar-practice details{border-top:1px solid var(--line);padding:8px 0}
+.ar-practice details:first-of-type{margin-top:12px}
+.ar-practice summary{display:grid;align-items:center;gap:8px;grid-template-columns:1.1fr 1fr 1.1fr auto;cursor:pointer}
+.ar-practice summary::after{content:'+';color:var(--green);font-size:18px}
+.ar-practice details[open] summary::after{content:'−'}
+.ar-practice summary span{color:var(--muted);font-size:13px}
+.ar-practice small{margin-top:6px}
+@media(max-width:740px){
+  .ar-practice{padding:10px;font-size:12px}
+  .ar-practice summary{grid-template-columns:1fr auto;gap:2px}
+  .ar-practice summary::after{grid-area:1/2/3/3}
+  .ar-practice summary span{font-size:12px}
+}
 .ar-result,.ar-gate{background:#e5f0e6;border-radius:11px;padding:14px;font-size:14px;line-height:1.55}
 .ar-fail,.ar-record:last-child{background:#fbecdd}
 #arena-work .ar-result p{margin-bottom:10px}

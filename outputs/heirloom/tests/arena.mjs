@@ -168,7 +168,15 @@ try{
       assert.equal(result.passed,true)
       assert.equal(result.chosen,best)
       assert.equal(await action('submit').count(),0)
-      const {race}=await post(action('race'))
+      const {race,practice}=await post(action('race'))
+      assert.equal(await arena.locator('[data-run]').count(),5)
+      for(const [key,run] of Object.entries(practice)){
+        const line=arena.locator('[data-run="'+key+'"]')
+        assert.ok((await line.innerText()).includes(run.inspected+' of '+size+' inspected'))
+      }
+      await arena.locator('[data-run="llama_after"] summary').click()
+      assert.ok((await arena.locator('[data-run="llama_after"]').innerText()).includes('Inspect 1'))
+      if(level==='hard'&&process.env.SHOTS)await arena.locator('.ar-practice').screenshot({path:process.env.SHOTS+'/practice-'+width+'.png'})
       assert.deepEqual(race.filter(a=>a.passed).map(a=>a.agent),['apprentice'])
       assert.equal(await arena.locator('.ar-trio article').count(),3)
       await check('race-'+level)
@@ -182,6 +190,8 @@ try{
       assert.equal(next.state.seed,seed+1)
       assert.equal(next.state.probes.length,0)
       assert.equal(next.race,null)
+      assert.equal(next.practice,null)
+      assert.equal(await arena.locator('[data-run]').count(),0)
     }
     await page.locator('[data-dream=atlas]').click()
     await page.locator('[data-dream=arena]').click()

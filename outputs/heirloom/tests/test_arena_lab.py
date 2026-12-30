@@ -69,6 +69,31 @@ class LabTests(TestCase):
         self.lab.open()
         self.assertNotIn(other["session"],self.lab.sessions)
 
+    def test_practice_models_act_on_public_facts_only_after_commit(self):
+        self.assertIsNone(self.s['practice'])
+        self.send('reset', level='hard', seed=37)
+        for item in self.s['state']['offers']:
+            self.assertIsNone(self.send('probe', mask=item['mask'])['practice'])
+        self.send('submit', mask=0)
+        with patch.object(api, 'action', wraps=api.action) as policy:
+            response = self.send('race')
+        played = response['practice']
+        self.assertEqual(set(played), {'llama_before','llama_after','qwen_before','qwen_after','linear'})
+        self.assertEqual(policy.call_count, sum(len(row['actions']) for row in played.values()))
+        for call in policy.call_args_list:
+            self.assertEqual(set(call.args[1]), {'level','budget','offers','probes'})
+        for key, row in played.items():
+            env = api.Arena()
+            env.reset('hard', 37)
+            for move in row['actions']:
+                state = env.step(move)[0]
+            self.assertTrue(state['done'])
+            self.assertEqual(state['result']['passed'], row['passed'])
+            self.assertEqual(state['result']['chosen'], row['chosen'])
+            self.assertEqual(state['cost'], row['inspected'])
+            self.assertEqual(row['inspected'], 0 if key.endswith('_before') else 7)
+        self.assertIsNone(self.send('reset', level='medium', seed=37)['practice'])
+
     def test_reward_smuggling_fails_even_with_a_correct_mask(self):
         self.send("reset",level="easy",seed=127)
         s = self.send("probe",mask=1)

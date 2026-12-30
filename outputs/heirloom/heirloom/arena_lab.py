@@ -11,6 +11,35 @@ from .corrections import condition, require
 from .refusal import digest, shield, version
 from .trial_proof import verified_trials
 from .learning_report import learning
+from .action_policy import action
+from .trials import visible
+
+
+@lru_cache(maxsize=1)
+def practice_weights():
+    """Use only the verified Colab readouts and the matched control."""
+    from tools.adapter_artifacts import load_adapters
+    from tools.evaluate_adapters import check_dev
+    policies, hashes = load_adapters()
+    check_dev(read('adapters/dev.json'), hashes)
+    return policies
+
+
+def practice(level, seed):
+    """A separate fresh environment per entrant. Keep the blind exam sealed."""
+    attempts = {}
+    for key, weights in practice_weights().items():
+        env = Arena()
+        state = env.reset(level, seed)
+        moves = []
+        while not state['done']:
+            move = action(weights, visible(state))
+            moves.append(move)
+            state = env.step(move)[0]
+        verdict = state['result']
+        attempts[key] = dict(actions=moves, passed=verdict['passed'], reason=verdict['reason'],
+                             chosen=verdict['chosen'], inspected=state['cost'])
+    return attempts
 
 
 @lru_cache(maxsize=1)
@@ -80,6 +109,7 @@ class Lab:
         if len(self.sessions)>self.capacity:
             self.sessions.popitem(last=False)
         return dict(session=token,revision=rev,state=state,study=study,receipt=verified,race=runs,
+                    practice=practice(state['level'],state['seed']) if runs else None,
                     trials=results(),learning=learning())
 
     def open(self):

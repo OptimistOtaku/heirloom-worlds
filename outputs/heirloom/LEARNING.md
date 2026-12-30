@@ -53,6 +53,12 @@ The offline Future AGI Agent Learning Kit reproduced all 1,920 grades. The origi
 
 **First draw only.** A fresh GPT-6.3 Astra participant requested the inspections in a batch, then submitted all 12 choices in one response with no retries. It scored 12/12, as did both trained policies and the control. The baseline policies scored 0/12. The guest used a different interface and one exam. No model ranking follows from that comparison. [Recorded inspections](data/adapters/guest_probes.json) and actions replayed through 12 additional offline grades.
 
+## Run a live practice comparison
+
+Choose a difficulty and seed in [Arena](http://127.0.0.1:8731/#arena), probe the offers and lock a decision. **Run agents** opens a new environment for each policy. The trained and original Llama and Qwen readouts and the direct control choose one action at a time, using only the public observations. Expand any row for the actual probe sequence, submission and judge explanation. On hard seed 0, both trained policies refuse. On hard seed 1, both accept bundle 6. The base policies attempt an early submission on both seeds.
+
+This is live local inference using the coefficients from the verified Colab experiment. No GPU, chat service or replay of stored exam actions is required. The local exercise judge scores these interactions. The immutable offline Future AGI grades remain separate. Changing the seed clears the comparison.
+
 ## Reproducing the Colab setup
 
 From `outputs/heirloom`, generate a new standalone notebook with `python -I -S -B tools/pack_colab.py ../../work/heirloom-wave-eight-colab.ipynb`. The [packager](tools/pack_colab.py) pins the original Kaggle worker, the aggregated preference data and the training call. It replaces the host check and output directory and adds a four-file download. It stops outside a Colab environment or without a single CUDA GPU. Keep Drive unmounted, sharing restricted, and secrets disabled. Use a fresh runtime and the same two pinned model revisions. No source records or cloud keys travel with this notebook.

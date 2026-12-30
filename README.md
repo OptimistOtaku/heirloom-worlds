@@ -80,7 +80,7 @@ The [Wave eight learning experiment](outputs/heirloom/LEARNING.md) used 17,280 o
 Open [Dream → Arena](http://127.0.0.1:8731/#arena). You are reviewing a planner change. Can you improve agreement without making any route group worse?
 
 1. Choose **Counterexamples**. Two real decisions match on every recorded cue the correction can see. The same rule fixes one and breaks the other. Expand **Where the losses came from** for the overlap analysis.
-2. Select **Play round → Hard**, enter seed **1** and start. Probe every bundle. Compare the highest total with the effect in each group. Lock a choice, then **Run agents**. Try seed **0** for a case where refusing is right.
+2. Select **Play round → Hard**, enter seed **1** and start. Probe every bundle. Compare the highest total with the effect in each group. Lock a choice, then **Run agents**. Open the Llama and Qwen rows. The original policies attempt bundle 7 without inspecting anything. The trained policies inspect all seven and select bundle 6. Try seed **0** to see both refuse after seven inspections. The linear control makes the same decisions.
 3. Open **Offline checks**. Future AGI Agent Learning Kit ran 288 episodes. The reference policy passed 96/96. The idle and reward-forging controls each passed 0/96. These are practice rounds on historical records.
 
 Run the 12-round examiner from `outputs/heirloom`. Only a complete audit with every decision correct passes. Try `--agent refuse` or `--agent greedy` for shortcuts. Omit `--agent` to connect an outside policy over JSON Lines. The earlier six-round exam remains available for comparison.
