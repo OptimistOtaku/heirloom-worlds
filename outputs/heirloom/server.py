@@ -13,6 +13,12 @@ TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/j
          ".svg": "image/svg+xml", ".woff2": "font/woff2"}
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # Each 3D tab opens a burst of short connections for modules and assets.
+    # Keep simultaneous demo tabs from overflowing Python 3.13's five-slot queue.
+    request_queue_size = max(64, ThreadingHTTPServer.request_queue_size)
+
+
 class Handler(BaseHTTPRequestHandler):
     def send_bytes(self, code, kind, body):
         self.send_response(code)
@@ -183,7 +189,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8731)
     args = parser.parse_args()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as httpd:
+    with PreviewServer(("127.0.0.1", args.port), Handler) as httpd:
         print(f"Heirloom Worlds at http://127.0.0.1:{httpd.server_port}", flush=True)
         try:
             httpd.serve_forever()
