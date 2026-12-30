@@ -8,6 +8,8 @@ This noncommercial research prototype uses all 9,164 matching routes in the eigh
 
 ## Start here
 
+**Wave 14** · After starting the server, open the [AI proxy study](http://127.0.0.1:8731/expert.html?study=proxy) or [teach a fresh apprentice](http://127.0.0.1:8731/expert.html). The proxy's successor matched five of six choices and made all six simulated routes longer. Inspect each divergence, the new veto and the counterexample test in [the study log](outputs/heirloom/EXPERT.md). This was a test with an AI respondent. A human operator study is still open.
+
 Read the [MVP review and three-minute rehearsal](outputs/Heirloom-Readiness.pdf), [benchmark methods](outputs/heirloom/BENCHMARK.md) and [five-million comparison slide](outputs/heirloom/Heirloom-5M.png). The full historical pipeline matches 80.22% of next stops given the recorded prefix. In 128 independent rollouts the two-skill planner tracks the recorded sequence more closely on average, while Google OR-Tools finds shorter travel on every route.
 
 Python 3.11 or later is sufficient. The local app includes all models, reports, interactive examples, fonts, icons and browser code. The full ranked review queue uses an optional local index. No API keys, database, npm installation or cloud services are required to run it.

@@ -4,6 +4,8 @@
 *Master plan for the founding team, collaborators and future coding sessions*
 Implementation snapshot · 30 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
 
+> **Wave 14 is complete as an AI proxy experiment.** See [the transfer test](heirloom/EXPERT.md) and [research notes](heirloom/EXPERT_RESEARCH.md). Aditya explicitly delegated his choices to a separate agent. He did not supply personal operational preferences. Keep the proxy distinct from any future human interview. Start a fresh server to pick up the new endpoint.
+
 > **Wave 13 and the blind Arena exams are complete.** Start the server and open [Discover a skill](http://127.0.0.1:8731/discover.html), [live dispatch](http://127.0.0.1:8731/live.html), [the original Succession Test](http://127.0.0.1:8731/interview.html) or [Agent trials](http://127.0.0.1:8731/#trials). See [the implementation record](#16-delivery-plan), [open decisions](#17-continuity-and-open-decisions), [the Colab results](heirloom/LEARNING.md) and [Problem 01 plus Track 05](heirloom/TRACKS.md). Keep recorded agreement separate from simulated travel. Use only real Amazon records. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
 
 **The question that matters**
@@ -694,6 +696,11 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 - The lead owned the data adapter, freeze, session and approval boundary, active questions, integration, Colab run, Arena exam and acceptance. The Astra synthesis and scoring specialists built the program search and report. An independent Astra examiner reconstructed each score and checked the controls, rollouts and rollback. Sol built the discovery view, guide and browser tests. The lead verified the rendered results, corrected small-screen layout and added arithmetic explanations.
 - The first-draw Astra guest had a separate context. It received the public offers, then only the probes it requested. It never received the draw ID, solution, training examples or another entrant's result. The lead entered the returned inspection order and decisions unchanged.
 
+### What actually happened in wave fourteen
+
+- The Astra lead designed the protocol, generated the teaching panel, implemented the isolated recipient and transfer service, sealed the predictions, performed the offline SDK audit and verified the 3D experience. A separate Astra examiner wrote the score gate and tested all 4,096 six-response combinations. Sol built the interview and interactive controls. Luna recorded five research sources. The lead integrated the route study and graphs.
+- A separate Astra proxy received a short profile, decision-time facts and no model predictions, files or participant examples. It answered the same way a participant could, disclosed its approach after the first exam and took a separate diagnostic test. The proxy is an illustrative agent and has no authority to represent the founder outside this experiment.
+
 ### Proposed next work packages
 
 | Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
@@ -711,6 +718,7 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | 11 · complete locally | Autonomous multi-stop dispatch, human coaching, interactive comparison and outcome checks | Astra ranker, Sol scene, Sol learned skills | 16 manifests, 48 complete simulations, 144 offline checks, 3D and fallback walkthroughs |
 | 12 · complete locally | Infer an approved preference, test separate stations, challenge travel cost, then transfer or refuse | Astra preference learning, Sol local question selector and GPU fallback, Sol interactive map | 70 teaching pairs, three challenge stations, six trial routes, 390 offline checks, ten browser configurations across two workflows |
 | 13 · complete locally | Synthesize compact rules from observable choices, compare against all twelve controls, transfer only in simulation | Astra synthesis, scoring, examiner and lead integration, Sol discovery experience | Frozen rule, 9,306 offline comparisons, consent, blind screen and revocation |
+| 14 · AI proxy complete | Blind transfer, operational veto, masked evidence and a second test after explanation | Astra lead, judge and proxy, Sol interface, Luna research | Two sealed rounds, 30 new offline comparisons, 266 tests and five responsive configurations. Human validation remains open. |
 | Future · expert study | Define operator protocol, consent and independent examination | Astra question selection, Sol interview workflow, Luna evidence mapping | Obtain permission and genuine operator participation. No fictional testimony. |
 | Future · release | Final review, integration and pitch | Terra presentation QA, Luna attribution check, Sol reproducibility | User approves external submission, demo rights, visibility and final artifacts. |
 
@@ -727,6 +735,8 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 ## 16. Delivery plan
 
 ### Implementation record · 30 December 2026 IST
+
+**Wave 14** · [Experiment](heirloom/EXPERT.md) · [research log](heirloom/EXPERT_RESEARCH.md) · [aggregate receipt](heirloom/web/expert-study.js). First freeze `a5e741c`, post-exam travel veto and second freeze `f988fb5`, local app and audited results `5559165`. The original planner matched 1/6 proxy responses and the successor matched 5/6, with two fallbacks. The shortcut raised estimated travel by 46.4% across six simulations. The new veto refused it on recheck. On six separate disagreements, the original matched 4, the shortcut 1 and the explicitly explained rule 5. No human accuracy claim. The next experiment should prospectively lock a meaningful operational goal with an independent participant before teaching. See the study log for exact verification commands and the private evidence boundary.
 
 **Clean export rehearsal** · `b5b49a2` preserves the original byte representation of the frozen search auditor. All 28 source hashes now match in a Git export. Verified 13 browser configurations on that export with no installed packages loaded by the server. Original workspace suite passed 255 tests. Clean export reported 239 tests, OK with 12 skips for optional inputs. Rerun before distributing any new release.
 

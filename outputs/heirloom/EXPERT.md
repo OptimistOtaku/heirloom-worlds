@@ -25,3 +25,25 @@ The program preferred leaving the zone, breaking ties toward longer two-leg driv
 After replying, the proxy described a different priority, estimated seconds per parcel. The new assisted comparison uses the sum of drive, planned service and shortest onward travel divided by parcel count. Missing inputs or exact ties defer. The proxy's unspecified close-call tolerance is not modeled. A fresh interpreter finds one case per trial route where the assisted rule and first rule cast opposite votes. Select the minimum stable hash of route and step among those cases. These six observations are diagnostic contrasts on previously inspected simulation routes. No retuning on these responses, no population accuracy estimate and no automatic handoff.
 
 **Second proxy exam commitment** · `d29cace29b6bccb582736df1edc3793ddf49fc403a4d16fd7aa32084f7d5eb7a`. Hash of canonical JSON [protocol name, secret random salt, ordered private prediction rows] before asking the proxy, using `proxy-contrast/1` and [the contrast selector](tools/contrast_expert.py).
+
+## What changed after the explanation
+
+On the six selected disagreements after `f988fb5`, the original matched 4/6 proxy answers, the shortcut 1/6 and the explanation-assisted rule 5/6. The proxy could select either option. The two candidate rules necessarily make complementary predictions here. Do not pool these with the first six cases. The proxy supplied its rationale after seeing the first questions, and the stated formula is a manual translation. It grants no live capability or approval.
+
+The assisted comparison suggests a next question for interviews. Ask the respondent what they optimize and which costs they include before measuring the benefit of that explanation on an independently drawn panel. Travel time alone may conflict with a respondent's goal. Agree on the objective and freeze any veto before collecting new decisions.
+
+## Demo and verification
+
+Run `python -B server.py --port 8731` from this directory. If using a different port, change the links accordingly. The [read-only case study](http://127.0.0.1:8731/expert.html?study=proxy) shows the first divergence on each forecast route. Click a bar and inspect the two next stops. Open **What did the apprentice miss?** to compare the explanation with the shortcut. The map is illustrative. Each bar covers a full simulated shift using the directed Amazon estimates.
+
+In the [live test](http://127.0.0.1:8731/expert.html), teach eight decisions, then judge six without seeing the predictions. Any essential missing fact stops a teaching run. In review, examine the six departures, hide a required input and inspect a rollback. The controls display outcomes already computed by the isolated recipient. Only eligible runs can open a live shift. The simulation starts from a fresh depot state and requires explicit consent. Revoke before moving to compare actions at the same state. Revoking after moving preserves the trip history. Browser responses stay in local server memory, bounded to 32 sessions and pruned after 30 minutes of inactivity on the next request. Discard explicitly releases the interview. Refresh opens a new session. The one-time handoff uses a session token only, without the teaching transcript.
+
+The [aggregate receipt](web/expert-study.js) is from Future AGI Agent Learning Kit 0.3.8, local Equals. We checked 12 first-round predictions and 18 second-round predictions. This is separate from the earlier 5,180,852-comparison slide. No hosted send. The original sealed predictions, proxy responses and salts live outside Git. A teammate can validate the software and reconstruct the six vehicle forecasts without private replies. They cannot independently reconstruct the proxy votes from aggregate scores.
+
+Verified on 30 December 2026 IST from this directory.
+
+- `python -B -m unittest discover -s tests -v` with the optional reference dependencies and original source inputs passed 266 tests, including a 4,096-combination scoring check. Software controls exercise positive transfer, missing evidence, harmful switches and the travel veto. They do not count as respondent data.
+- `node tests/expert.mjs` with Chrome, Playwright and HEIRLOOM_PORT set to the running port passed 1280×720, 537×615, 390×844, 1440×900 and 390×844 without WebGL. Includes every study route, blind screen, discard, consent, live handoff and revocation.
+- `python -B tools/illustrate_expert.py --check` reproduced all six forecasts and first divergences. `python -I -S -B tools/audit_expert.py --sdk <isolated-sdk> --private <private-run-folder> --check` reproduced the two commitments, predictions, scores and revised veto. See [SDK setup](FI_LOCAL.md). The private run folder is deliberately excluded.
+
+The study is a small behavioral experiment on real Amazon data. It establishes neither an employee's proficiency nor field savings. Public release, external operator involvement and any future hosted trace remain separate decisions.
