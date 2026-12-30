@@ -110,6 +110,10 @@ class Test:
             if not self.score['eligible']:
                 return self.block(self.reason)
             self.trials = tuple(discovery.trials(self.program))
+            # Defense added after the first proxy experiment. Preserve its exam
+            # grade separately from this subsequent operational veto.
+            if all(t['delta'] > 0 for t in self.trials):
+                return self.block('travel')
             self.stage = 'review'
 
     def reveal(self, row, answer):
@@ -139,6 +143,7 @@ class Test:
 
     def approve(self, route, consent):
         check(self.stage == 'review' and consent is True and self.seal == self.commitment()
+              and len(self.trials) == len(succession.TRIAL) and any(t['delta'] <= 0 for t in self.trials)
               and type(route) is int and route in succession.TRIAL
               and expert_judge.grade(self.frozen, self.answers)['eligible'])
         return dispatch.lab.open(route, pair=True, program=self.program)

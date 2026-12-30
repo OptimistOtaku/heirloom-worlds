@@ -15,3 +15,13 @@ Aditya requested a separate agent to represent him. One GPT-6.3 Astra agent with
 The 16 manifests were inspected in earlier waves. Blind refers to the timing of the six respondent choices relative to this learner's predictions. The six cases include deliberate challenges and do not estimate field accuracy.
 
 **First proxy exam commitment** · `e8f048a5da3faddf602dd9697902bb4fe06511523ab5452b26b5e49a24c4d58a`. The private, salted prediction record stays outside the repository. See `Test.commitment` for the format. The agent has supplied the eight teaching decisions only at this checkpoint.
+
+## First exam and follow-up design
+
+After `a5e741c`, the proxy answered six blind comparisons. Original 1/6, successor 5/6. On the fixed questions the scores were 1/3 and 2/3. On the three targeted switches they were 0/3 and 3/3. Two decisions fell back to the base when zone data was missing. All four actual transfers agreed with the proxy. The required-operand check produced six abstentions, including two already deferred. All six original actions returned on revocation.
+
+The program preferred leaving the zone, breaking ties toward longer two-leg drives. Its six autonomous forecasts rose from 37,782.9 to 55,303.9 estimated travel seconds. Every route deteriorated. The first exam alone would have permitted a trial. **After observing this failure**, we added a veto when all six forecasts worsen and verified it blocks the same program. The veto is a design change, not prospective evidence. A single non-worsening route suffices to escape this narrow veto. Never infer safety from that.
+
+After replying, the proxy described a different priority, estimated seconds per parcel. The new assisted comparison uses the sum of drive, planned service and shortest onward travel divided by parcel count. Missing inputs or exact ties defer. The proxy's unspecified close-call tolerance is not modeled. A fresh interpreter finds one case per trial route where the assisted rule and first rule cast opposite votes. Select the minimum stable hash of route and step among those cases. These six observations are diagnostic contrasts on previously inspected simulation routes. No retuning on these responses, no population accuracy estimate and no automatic handoff.
+
+**Second proxy exam commitment** · `d29cace29b6bccb582736df1edc3793ddf49fc403a4d16fd7aa32084f7d5eb7a`. Hash of canonical JSON [protocol name, secret random salt, ordered private prediction rows] before asking the proxy, using `proxy-contrast/1` and [the contrast selector](tools/contrast_expert.py).
