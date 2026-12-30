@@ -728,6 +728,10 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 
 ### Implementation record · 30 December 2026 IST
 
+**Clean export rehearsal** · `b5b49a2` preserves the original byte representation of the frozen search auditor. All 28 source hashes now match in a Git export. Verified 13 browser configurations on that export with no installed packages loaded by the server. Original workspace suite passed 255 tests. Clean export reported 239 tests, OK with 12 skips for optional inputs. Rerun before distributing any new release.
+
+**MVP evaluation after Wave 13** · See the [six-page evidence review and timed rehearsal](Heirloom-Readiness.pdf), [methods and receipts](heirloom/BENCHMARK.md) and [16:9 demo slide](heirloom/Heirloom-5M.png). Aditya wants the **5,180,852 offline Future AGI comparisons** in the demo or deck. Use the slide with its denominator. 430,179 historical decisions × 12 policy checks plus 18,704 other checks. The live base ranker agrees 76.30% given history and the full historical pipeline 80.22%. In the new 128-route test at `38a9e89`, two skills beat OR-Tools for sequence similarity on 101 routes and lose for estimated travel on all 128. Pitch transfer testing and reversible decisions. Keep the repository private and hosted export disabled pending approval. Before submission, check a clean install, outside-agent access, release rights, operator evidence, trace/evaluation screenshots and the three-minute recording.
+
 [Private repository](https://github.com/OptimistOtaku/heirloom-worlds) · `main` · [run instructions](../README.md) · [data](heirloom/DATA.md) · [offline evaluator](heirloom/FI_LOCAL.md) · [optional cloud export](heirloom/FUTURE_AGI.md)
 
 | Checkpoint | What changed |
