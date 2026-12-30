@@ -4,7 +4,7 @@
 *Master plan for the founding team, collaborators and future coding sessions*
 Implementation snapshot · 30 December 2026 IST · Future AGI Hacks by Geek Room × Future AGI
 
-> **Wave twelve is live locally. Wave eight is waiting on Kaggle.** Start the server and open [the Succession Test](http://127.0.0.1:8731/interview.html), [live dispatch](http://127.0.0.1:8731/live.html), [two autonomous agents](http://127.0.0.1:8731/live.html?pair=1) or [the short coaching case](http://127.0.0.1:8731/live.html?route=1383). See [the implementation record](#16-delivery-plan), [open decisions](#17-continuity-and-open-decisions), [the Kaggle experiment](heirloom/LEARNING.md) and [Problem 01 plus Track 05](heirloom/TRACKS.md). Keep the archived Wave 4 agreement benchmark separate from simulated route costs. Use only real Amazon records. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
+> **Wave 13 and the blind Arena exams are complete.** Start the server and open [Discover a skill](http://127.0.0.1:8731/discover.html), [live dispatch](http://127.0.0.1:8731/live.html), [the original Succession Test](http://127.0.0.1:8731/interview.html) or [Agent trials](http://127.0.0.1:8731/#trials). See [the implementation record](#16-delivery-plan), [open decisions](#17-continuity-and-open-decisions), [the Colab results](heirloom/LEARNING.md) and [Problem 01 plus Track 05](heirloom/TRACKS.md). Keep recorded agreement separate from simulated travel. Use only real Amazon records. Sections 03–09 retain the original research vision. Keep GitHub private. No further hosted traces, public release, outreach or submission without authorization.
 
 **The question that matters**
 Can a fresh successor recognize when an unwritten exception matters, obtain the missing information and handle a case the original expert never demonstrated?
@@ -29,11 +29,12 @@ This is the portable source of project context. A teammate should be able to use
 | Confirmed first scope | Amazon Last Mile Routing Research Challenge data only. Measure how closely a fresh successor can reproduce a recorded next-stop choice on different routes. Recommend Real business problems and Best RL environment. No entry has been submitted. |
 | Engineering direction | GPT-6.3 Astra leads and owns hard architectural decisions, integration and acceptance. Use the approved models in [section 15](#15-engineering-delegation). **Exclude GPT-6.2 Astra from every role, including fallback and review.** |
 | Evidence today | One of three live entrants passed the revised exam. Two of four decision-only entrants passed. A separate controlled stress test rejected all 17 shortcut policies across 32 draws. The local SDK rechecked 6,644 verdicts. The underlying protected recipient retained the Wave 4 baseline. These are internal tests on previously inspected routes. |
-| Wave eight | Aditya requested larger Llama and Qwen models on private Kaggle GPUs. Keep the local GPU out of training and model inference. The offline Agent Learning Kit graded 17,280 practice trajectories on the discovery partition. Compare each 8B model with its own frozen readout and a direct linear control. |
+| Wave eight | The first private Colab T4 fit is final. Both structured 8B policies went from 0/32 to 32/32. The linear control tied them. First-draw Astra scored 12/12 separately. Replay existing evidence only. The obsolete Kaggle monitor is paused. |
 | Wave nine | Explore any of 3,052 historical evaluation routes in the browser. Follow the recorded order, compare the frozen planner with history, or open a revealed review in the city. The scenery and animation clock are illustrative. Keep historical labels away from examined agents. |
 | Wave ten | A dispatch lead can rehearse one of three rules in two linked city views, find the closest counterexample on another route, inspect all 52 cues and revoke the rule. Each panel shows a single proposed next stop. No employee has yet taught or validated a rule. |
 | Wave eleven | Run autonomous agents from 16 real manifests. Each agent ranks remaining stops after its own moves. Tap pins to redirect or hold stops, let the agent ask for help, teach one preference and fork or revoke it. All feedback belongs in the miniature city. Put engineering details behind optional controls. |
 | Wave twelve | The [Succession Test](heirloom/SUCCESSION.md) asks adaptive questions, tests one inferred preference across three stations, blocks uncertain transfers and opens a fresh live comparison after approval. The CPU language model only suggests a missing-information question. Local operator validation remains open. |
+| Wave thirteen | [Discovery](heirloom/DISCOVERY.md) fits weighted, conditional and priority rules over eleven observations. The archive rule lost 15 of 452 matches overall and remains simulation-only. Human teaching uses eight questions, three blind challenges and one consented handover. |
 | Next authorized action | Continue the build and push tested checkpoints to private GitHub. Aditya configured local keys. His authorization for one aggregate Future AGI trace was used. Do not send another without his express direction. See [section 16](#16-delivery-plan). |
 
 ### Read by responsibility
@@ -538,6 +539,10 @@ The four announced funding figures for Halluminate, Solidroad, Hypercubic and So
 
 > Before someone leaves a team, how do you know which decisions a successor can handle? We started with Amazon’s recorded delivery sequences. Our first ranking model missed 101,964 next stops. Heirloom found where it struggled and let us test two skills trained on other routes. Together they reproduced 16,718 more choices. Now watch what happens when we take a skill away, including the cases where losing it actually helps.
 
+### Discovery · Start here
+
+Open [recorded choices](http://127.0.0.1:8731/discover.html). At step 19, fewer neighboring stops outweigh a longer drive and the rule misses. Step 7 shows a gain. Approve route 1383 and revoke before moving. The disagreement disappears. In [Teach it yourself](http://127.0.0.1:8731/discover.html?mode=teach), a repeatable scripted example favors lower **Both drives**. Hold back one answer in the challenges to see a refusal. The [Arena panel](http://127.0.0.1:8731/#trials) separately tests which skills to accept.
+
 ### The Succession Test · Live handover
 
 1. Open the [interview](http://127.0.0.1:8731/interview.html). Let the judge take the dispatch lead’s role. Each choice removes some of twelve possible rules. Choose **I need more information** to explore a missing fact, then **Hold for review** to stop the transfer.
@@ -589,7 +594,7 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | Why would a company pay? | A succession assessment can reveal where an expert's departure could interrupt operations. Interview a dispatch lead and quantify a specific dependency before promising return on investment. |
 | Why can't retrieval solve it? | Retrieval can expose relevant records. A handover still needs a decision, a test on unfamiliar cases and an audit of failures. A retrieval-enhanced agent belongs in a later comparison. |
 | Is the city the actual route? | The city is an illustrated decision view. The stop identities, observed order, travel estimates and package counts are data-backed. Locations were obfuscated. |
-| Is the agent an LLM? | The apprentice is a gradient-boosted classifier. The successor is a separate tree interpreter. The experiment demonstrates portable policy transfer. Language agents and human instruction remain future work. |
+| Is the agent an LLM? | The 3D apprentice uses a trained tree ranker and a separate program learner. A person can teach a rule by example. Arena uses specialized 8B adapters and a linear control. The optional local language model only selects a follow-up question. |
 | Did you capture a driver's inner reasoning? | We identified a useful correlation. A driver or operator would need to confirm the cue, rationale, exceptions and feasibility. |
 | Is this hand-coded? | We chose the shortlist, features and scoring rule. The training records determined tree splits and leaf values. We exclude future ordering from predictions and restore actual history between choices. |
 | Why not simply prefer the same zone? | That rule scored 72.57%. Our first penalty scored 72.80%. When the wave-one and wave-two skills chose different stops in the current zone, wave two matched 13,369, wave one matched 3,420 and both missed 3,565. This subset diagnoses behavior. It is selected on disagreement. |
@@ -684,6 +689,11 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 - Astra owned the station split, acceptance gate, challenge selection, session and recipient boundaries, missing-fact workflow, offline audit, live handoff, application screens, responsive QA and CPU verification. The Astra learning specialist `induction12` built the rule interpreter and question selection. Sol specialist `interviewer12` built the optional language selector and later the Colab fallback. Sol specialist `interview_scene12` built the two-route city overlay, markers, layout tests and flat fallback.
 - A specialist found that clicking one side repeatedly could produce a single plausible rule. We balanced the three challenge positions so that a constant-side policy necessarily fails. The same participant still answers all questions, so this is a local screen. No expert was recruited or represented as having taken it.
 
+### What actually happened in wave thirteen
+
+- The lead owned the data adapter, freeze, session and approval boundary, active questions, integration, Colab run, Arena exam and acceptance. The Astra synthesis and scoring specialists built the program search and report. An independent Astra examiner reconstructed each score and checked the controls, rollouts and rollback. Sol built the discovery view, guide and browser tests. The lead verified the rendered results, corrected small-screen layout and added arithmetic explanations.
+- The first-draw Astra guest had a separate context. It received the public offers, then only the probes it requested. It never received the draw ID, solution, training examples or another entrant's result. The lead entered the returned inspection order and decisions unchanged.
+
 ### Proposed next work packages
 
 | Wave | Lead responsibility | Up to three independent specialist assignments | Gate |
@@ -695,11 +705,12 @@ Use a recorded backup only with clear labeling. Avoid an untested cloud dependen
 | 5 · complete locally | Learn scoped corrections and test clean recipients | Astra examiner, Sol recipient, Sol teaching UI | Training-only gate, reversible transfer, documented negative transfer and portable rechecks |
 | 6 · complete locally | Refusal, adversarial examination and track decision | Astra failure study, Sol Agent Learning Kit, Sol practice interface | Frozen margin, reproducible diagnostic report, working pipe protocol, paired contrasts and correct control verdicts |
 | 7 · complete locally | Independent agent trials and stronger Track 05 scoring | Astra protocol review, Sol offline verifier and Sol results view | Same draw for all entrants, every shortcut rejected on 32 exams, offline replay and three-width UI checks |
-| 8 · waiting on Kaggle | Validate 8B adapter training, baselines, control and blind draws | Astra partitions, Sol offline rewards, Sol experiment view and policy review | GPU evidence, reproducible development results committed before blind draws, offline replay |
+| 8 · complete | Validate 8B adapter training, baselines, control and blind draws | Astra partitions and exam, Sol offline rewards, experiment view and policy review | T4 artifacts, development freeze, 1,920 offline grades and 12 separate guest grades |
 | 9 · complete locally | Integrate real route decisions, replay, navigation and review links | Astra city geometry, Sol renderer, Sol controls | Source reconstruction, every historical leg checked, WebGL2 and fallback browser walkthroughs |
 | 10 · complete locally | Tie a versioned rule to an isolated successor, compare the exact departure and verify revocation | Astra motion, Sol paired renderer, Terra browser examiner | All 3,109 rule applications checked, every original choice restored, paired 3D and 2D walkthroughs |
 | 11 · complete locally | Autonomous multi-stop dispatch, human coaching, interactive comparison and outcome checks | Astra ranker, Sol scene, Sol learned skills | 16 manifests, 48 complete simulations, 144 offline checks, 3D and fallback walkthroughs |
 | 12 · complete locally | Infer an approved preference, test separate stations, challenge travel cost, then transfer or refuse | Astra preference learning, Sol local question selector and GPU fallback, Sol interactive map | 70 teaching pairs, three challenge stations, six trial routes, 390 offline checks, ten browser configurations across two workflows |
+| 13 · complete locally | Synthesize compact rules from observable choices, compare against all twelve controls, transfer only in simulation | Astra synthesis, scoring, examiner and lead integration, Sol discovery experience | Frozen rule, 9,306 offline comparisons, consent, blind screen and revocation |
 | Future · expert study | Define operator protocol, consent and independent examination | Astra question selection, Sol interview workflow, Luna evidence mapping | Obtain permission and genuine operator participation. No fictional testimony. |
 | Future · release | Final review, integration and pitch | Terra presentation QA, Luna attribution check, Sol reproducibility | User approves external submission, demo rights, visibility and final artifacts. |
 
@@ -799,8 +810,15 @@ Give each specialist the latest checkpoint, interface inputs and outputs, author
 | `4d22962` | Gate transfer on blinded choices, start a clean dispatch pair and audit 78 shifts |
 | `b531423` | Add an offline private Colab fallback generator and download verifier |
 | `2aeebef` | Integrate the interview, review, refusal and live handover with browser checks |
+| `176b24e` | Freeze the program learned from 514 choices before screening |
+| `0ed297a` | Verify controls, historical decisions and autonomous shifts |
+| `b10001c` | Freeze both Colab adapters, diagnosis and development results |
+| `fc2256f` | Integrate the discovery session, 3D rehearsal, live consent and revocation. Reserve blind draws against this commit |
+| `dc79069` | Preserve the original 32 paired exams and first-draw guest |
+| `cf67097` | Show observed overlap, errors and correct refusals alongside the scores |
+| `2539834` | Expand the preview server queue and retest concurrent discovery, Arena and live tabs |
 
-Run `git log -10 --oneline` for the current head. This is a single-workflow experiment. General-purpose ingestion, a whole-company simulation, open-ended skill discovery, independent human validation, longitudinal training and hosted production infrastructure remain future work.
+Run `git log -10 --oneline` for the current head. This is a single-workflow experiment. General-purpose ingestion, a whole-company simulation, discovery of missing external facts, independent human validation, longitudinal training and hosted production infrastructure remain future work.
 
 ### Reproduce from a checkout
 
@@ -812,9 +830,19 @@ python -B server.py --port 8731
 
 Open [the local app](http://127.0.0.1:8731/) while the server runs. The Python application and checks need no additional packages. For frontend checks, run `npm ci --ignore-scripts` and then `node tests/browser.mjs` from the same folder in a second terminal with a supported local Chrome, Chromium or Edge executable. Set `CHROME_PATH` if needed. For a source audit use the steps in DATA.md. The direct download is optional.
 
+### Wave thirteen · Discovery and the blind Arena results
+
+[Discovery protocol](heirloom/DISCOVERY.md) · [Offline receipt](heirloom/data/discovery_receipt.json) · [8B training, paired outcomes and reproduction](heirloom/LEARNING.md)
+
+The first frozen rule minimized drive seconds plus 4.3 per remaining neighbor within 90 seconds. The three screening routes went from 129 to 123 matches out of 175. The six trial routes went from 331 to 316 out of 452, with 14 gains, 29 losses and 21 switches where both missed. All 452 original proposals returned after revocation. The best old rule matched 330. The planner's separate autonomous journeys were 1,468.9 estimated seconds shorter overall across six routes. The lesson remains isolated. No human expertise or operating savings were established.
+
+The private Colab T4 completed both 8B fits once. Local verification reproduced the training margins and all 960 development grades. The same 32 fresh blind draws produced 384 rounds each for five structured policies. Both updates and the control were perfect, including the 292 rounds whose tables were absent from development and fitting. Both unmodified policies failed every round on procedure. The offline SDK replayed all 1,920 verdicts. A separate batched guest scored 12/12. Keep these specialized Arena scores separate from live route planning. Run only the documented replay commands with the existing reservation.
+
+At `2539834`, `python -B -m unittest discover -s tests -v` with the optional reference environment passed all 251 tests. The frozen fit, full historical score, 9,306-comparison receipt, blind exam, guest and observation overlap all reproduced. `node tests/discover.mjs`, `node tests/live.mjs` and `node tests/interview.mjs` each passed five browser configurations. `node tests/arena.mjs` passed three. One earlier concurrent run refused a connection. After increasing the local queue, simultaneous Arena, discovery and live runs passed all 13 configurations. Leave stored reports intact. The next research question is whether an independent operator can supply an observation which improves both agreement and an operational measure on unexamined cases.
+
 ### Wave twelve · Adaptive interview and a fresh successor
 
-[Play](http://127.0.0.1:8731/interview.html) · [Protocol and optional local model](heirloom/SUCCESSION.md) · [Offline receipt](heirloom/data/succession_receipt.json) · [Private GPU fallback](heirloom/LEARNING.md#optional-google-colab-fallback)
+[Play](http://127.0.0.1:8731/interview.html) · [Protocol and optional local model](heirloom/SUCCESSION.md) · [Offline receipt](heirloom/data/succession_receipt.json) · [Private GPU setup](heirloom/LEARNING.md#reproducing-the-colab-setup)
 
 Compared with the original pillars, we have a living world for one dispatch task, a Dream Engine that selects informative contrasts and a revocable trial on a fresh planner. The human can flag a fact outside the model. The system cannot verify an absent data source or invent a new executable policy from conversation. It identifies one of twelve existing rules. The next research step is a consenting operator and an independent source that can actually resolve a disagreement.
 
@@ -994,6 +1022,10 @@ Proposed pacing, subject to organizer updates — use 28–30 December for evide
 17. Aditya authorized Wave 11 and explicitly asked for agents that plan for themselves in both solo and parallel worlds. He wants visual feedback in the existing city style, with the engineering behind the scenes. Use live dispatch as the first demo. Keep the retrospective study for inspection. The runtime AI is the local trained ranker with optional learned skill models. Llama and Qwen are separate Arena experiments. The existing Kaggle check remains active. No local GPU training or duplicate job.
 
 18. Aditya requested another swarm based on the original plan. Wave 12 implements the local Succession Test and keeps engineering evidence behind the city. He also authorized Google Colab if Kaggle cannot provide a GPU. The private T4 worker was still queued on 30 December around 02:47 IST. The Colab T4 option was selectable, with no runtime allocated or second fit launched. The 30-minute monitoring task remains active with the free, private fallback. Keep training off the local 4 GB GPU. No additional hosted traces.
+
+19. Aditya requested discovery beyond the twelve preferences and moved training to Colab. He explicitly requested both blind Arena tests. The private T4 training and frozen 32-draw exam are complete. Earlier queue instructions are superseded. The old Kaggle worker was still queued on the last status check. The monitor is paused and no Kaggle outputs are eligible. The Colab runtime was released. Keep the private repository and evidence intact. No extra hosted trace was sent.
+
+20. Aditya asked to leave Kaggle alone and continue on Colab in parallel with engineering. Keep free private Colab as the training path, leave the earlier queued job untouched and keep its automatic importer stopped. The first fit is closed. Future model work needs a separate experiment and independent validation.
 
 ### Still open
 

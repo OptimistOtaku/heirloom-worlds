@@ -1,5 +1,7 @@
 # Wave eight · Can a failed entrant learn the handover?
 
+**Current status.** Both adapters trained on a free private Colab T4. All 32 paired exams are complete. Keep using Colab for subsequent GPU work alongside engineering. Leave the old Kaggle submission alone. Its earlier setup instructions below describe the historical protocol. Reproduce the completed experiment with the offline checks, without launching a replacement fit.
+
 ## Protocol before fitting
 
 The [original agent runs](TRIALS.md) are fixed. Both local models failed every live episode, mainly by trying to finish without an audit. Their decision-only attempts also mishandled harmful switches and ties. We will address both using one learned action score per model. The base model checkpoint, the original external exam, reward and historical records stay unchanged.

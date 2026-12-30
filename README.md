@@ -17,6 +17,16 @@ python -B server.py --port 8731
 
 Open [Heirloom Worlds on localhost](http://127.0.0.1:8731/). Stop the local server with Ctrl+C. Use the repository's [masterplan](outputs/masterplan.md) for the research, product vision, delegation and continuation notes.
 
+## Discover a skill in 3D
+
+**[Open Wave 13](http://127.0.0.1:8731/discover.html)** · [Experiment and limitations](outputs/heirloom/DISCOVERY.md) · [9,306 offline checks](outputs/heirloom/data/discovery_receipt.json)
+
+1. Select **Step 19**. The apprentice learned to trade drive time against nearby stops from 514 examples. Here that rule disagrees with the record. Try step 7 for a gain and 27 for a case both planners missed.
+2. Choose **1383** and approve one simulation. The original and successor disagree immediately. Revoke before the first move and watch them agree. Once they separate, revocation keeps their history and changes only future choices.
+3. Select [Teach it yourself](http://127.0.0.1:8731/discover.html?mode=teach). For a repeatable demonstration, choose the lower **Both drives** value for eight examples and three challenges. The learner can infer this preference outside the original twelve. Asking for a missing fact stops transfer.
+
+The recorded rule changed 64 of 452 proposals, gaining 14 matches and losing 29. Estimated travel fell on five of six autonomous routes. The original planner remains the default. No expert participated in this software check.
+
 ## Teach a fresh planner in 3D
 
 **[Take the Succession Test](http://127.0.0.1:8731/interview.html)** · [Protocol and CPU options](outputs/heirloom/SUCCESSION.md) · [Future AGI audit](outputs/heirloom/data/succession_receipt.json)
@@ -65,7 +75,7 @@ All 3,052 evaluation routes are available offline. The planner matched 345,080 o
 
 **For Track 05, start with [Agent trials](http://127.0.0.1:8731/#trials).** Open each run to inspect the decisions. One of three live entrants completed all 12 rounds. Two other models passed a separate decision-only test with the mandatory probes supplied. See the [exam and limits](outputs/heirloom/TRIALS.md), [recorded actions](outputs/heirloom/data/trial_actions.json) and [6,644 offline verdict checks](outputs/heirloom/data/trial_receipt.json).
 
-The [Wave eight learning experiment](outputs/heirloom/LEARNING.md) uses 17,280 offline Future AGI grades from real Amazon practice cases. We test Llama 3.1 8B Instruct and Qwen3 8B as structured policies. Each is paired with its own frozen baseline. A direct linear control measures whether the language models add value beyond eight learned coefficients. The earlier live chat trials use a different interface.
+The [Wave eight learning experiment](outputs/heirloom/LEARNING.md) used 17,280 offline Future AGI training grades. We trained rank-one Llama 3.1 8B Instruct and Qwen3 8B adapters on a free Colab T4. Both went from 0/32 to 32/32 on the same [blind exams](outputs/heirloom/data/adapters/test.json). A simple linear control tied them. All three got 292/292 rounds with previously unseen count tables correct. The [separate first-draw guest](outputs/heirloom/data/adapters/guest.json) scored 12/12. This measures a specialized Arena action policy. The live 3D planner uses LightGBM.
 
 Open [Dream → Arena](http://127.0.0.1:8731/#arena). You are reviewing a planner change. Can you improve agreement without making any route group worse?
 
@@ -169,6 +179,9 @@ node tests/contrast.mjs
 node tests/parallel.mjs
 node tests/live-geometry.mjs
 node tests/live.mjs
+node tests/interview-scene.mjs
+node tests/interview.mjs
+node tests/discover.mjs
 node tests/city.mjs
 node tests/browser.mjs
 node tests/dream.mjs
