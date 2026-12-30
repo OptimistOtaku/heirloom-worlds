@@ -35,3 +35,14 @@ python -I -S -B tools/verify_handover.py
 ```
 
 The first command stays offline. The second reads only the accepted trace in the configured project. The one authorized `--send-once` has been consumed. Preserve the private attempt and acceptance files in work/future-agi. No automatic retries, even on ambiguous responses. The payload includes aggregate study counts, names of fixed stages and timings. Predictions, route details, study answers, and credentials are excluded from the trace body. See [experiment limitations](EXPERT.md).
+
+### Rehearsal evidence
+
+Save the readback JSON privately. Use a new destination for the local report. The report combines that verification result with the original local counts and timings. The API check validates the ID, names and hierarchy. It does not compare the stored attribute values. Keep screenshots labeled as local reports.
+
+```sh
+python -I -S -B tools/verify_handover.py > ../../work/verified.json
+python -I -S -B tools/handover_report.py ../Handover-evidence.html --verified ../../work/verified.json
+```
+
+Use UTF-8 for the file redirection. With Playwright Core and Chrome installed, set SHOTS to an existing private folder. Run `node tools/capture_report.mjs` to test the local report and save both views. With the local server running, `node tools/pitch_capture.mjs` captures the proxy study. The scripts use local files and localhost. The optional CHROME_PATH setting overrides the Chrome location.

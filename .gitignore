@@ -1,6 +1,8 @@
 /work/
 /outputs/*.zip
 /outputs/*.png
+/outputs/Heirloom-Worlds.pptx
+/outputs/Handover-evidence.html
 .env
 .env.*
 *.pyc
