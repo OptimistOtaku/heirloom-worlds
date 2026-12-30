@@ -394,8 +394,10 @@ async function open(route,pair,transfer=false){
       const body=sessionStorage.getItem('heirloom.handoff')
       sessionStorage.removeItem('heirloom.handoff')
       if(!body)throw Error('The trial link has expired. Return to the interview.')
-      const discovered=location.hash==='#discovery'
-      const res=await fetch(discovered?'/api/discover':'/api/interview',{method:'POST',headers:{'Content-Type':'application/json'},body})
+      const expert=location.hash==='#expert'
+      const discovered=expert||location.hash==='#discovery'
+      const endpoint=expert?'/api/expert':discovered?'/api/discover':'/api/interview'
+      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body})
       const next=await res.json()
       if(!res.ok||!next.lanes?.[1]?.rule?.startsWith(discovered?'discovered/':'trial/'))throw Error(next.error||'No approved lesson.')
       shift=next
@@ -425,4 +427,4 @@ function routeSummary(){
   }).join('')
   return '<div class="diagrams">'+diagrams+'</div>'
 }
-open(query.get('route')||1415,query.get('pair')==='1',['#succession','#discovery'].includes(location.hash))
+open(query.get('route')||1415,query.get('pair')==='1',['#succession','#discovery','#expert'].includes(location.hash))

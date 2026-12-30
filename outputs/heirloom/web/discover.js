@@ -134,6 +134,9 @@ function evidence(e) {
 
 function guide() {
   dialog('Field guide', evidence(state?.evidence) + `
+      <h3><a href="/expert.html">Take the transfer test →</a></h3>
+      <a href="/expert.html?study=proxy">See why a proxy lesson was refused →</a>
+      <p>Teach eight decisions. Try six blind comparisons with a fresh apprentice and see what happens when a fact disappears.</p>
     <h3>How a rule takes shape</h3>
     <p>On seven Amazon routes the apprentice compares simple preferences, tie breaks, conditions and weighted scores. It can only use the eleven facts in the comparison. Missing required facts leave the original choice in place.</p>
     <p>Recorded choices show real departures. The three examples illustrate how a prediction compares with the recorded stop. They cannot tell us why a stop came next.</p>

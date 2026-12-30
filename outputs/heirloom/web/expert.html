@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Transfer test · Heirloom Worlds</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/parallel.css">
+  <link rel="stylesheet" href="/interview.css">
+  <link rel="stylesheet" href="/discover.css">
+  <link rel="stylesheet" href="/expert.css">
+  <script type="module" src="/expert.js"></script>
+</head>
+<body>
+  <header>
+    <a id="back" href="/discover.html" aria-label="Back to Discover"><img src="/mark.svg" alt=""><span class="title">Heirloom <em>Worlds</em></span></a>
+    <ol id="steps" aria-label="Transfer test"><li>Teach</li><li>Test</li><li>Review</li></ol>
+    <a id="studyLink" href="/expert.html?study=proxy">Study</a>
+    <button id="guide" aria-label="Field guide" title="Field guide"><svg><use href="/assets/icons.svg#book-open"/></svg><span>Field guide</span></button>
+    <button id="restart" aria-label="Start over" title="Start over"><svg><use href="/assets/icons.svg#rotate-ccw"/></svg></button>
+  </header>
+  <main>
+    <section id="world" aria-label="Next-stop comparison">
+      <button id="origin" aria-label="Compare departure facts" title="Compare departure facts"></button>
+      <div id="scene"><canvas id="city" aria-label="Illustrative street layout"></canvas></div>
+      <div id="mapNote" role="status"></div>
+      <div id="loading" role="status">Preparing the first departure…</div>
+    </section>
+    <section id="panel" aria-label="Transfer test"><div id="screen"></div></section>
+  </main>
+  <dialog id="sheet" aria-labelledby="dialogTitle">
+    <button id="close" aria-label="Close"><svg><use href="/assets/icons.svg#x"/></svg></button>
+    <div id="detail"></div>
+  </dialog>
+</body>
+</html>

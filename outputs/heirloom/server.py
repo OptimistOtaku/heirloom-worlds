@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from heirloom import arena_lab, city, discovery, dispatch, dream, interview, lessons, observe, parallel, search
+from heirloom import arena_lab, city, discovery, dispatch, dream, expert, interview, lessons, observe, parallel, search
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -44,6 +44,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path == "/api/expert":
+            if self.path != path:
+                return self.reply({"error":"Start a new local interview."},400)
+            try:
+                return self.reply(expert.lab.open())
+            except (OSError, ValueError, KeyError):
+                return self.reply({"error":"Check the transfer test manifests."},503)
         if path == "/api/discover":
             args = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
             modes = args.get("mode", ["archive"])
@@ -142,7 +149,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel", "/api/dispatch", "/api/interview", "/api/discover"):
+        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel", "/api/dispatch", "/api/interview", "/api/discover", "/api/expert"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -151,6 +158,11 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/api/expert":
+                try:
+                    return self.reply(expert.lab.change(data))
+                except OSError:
+                    return self.reply({"error":"Check the transfer test evidence."},503)
             if self.path == "/api/discover":
                 try:
                     return self.reply(discovery.lab.change(data))
