@@ -239,6 +239,7 @@ function guide(){
   popup('The Succession Test',
     '<p>Act as the dispatch lead. Pick the stop you would serve first. You can also say either works or hold the handover for a missing fact.</p>'+
     '<h3>What the AI does</h3><p>A 144-tree LightGBM planner ranks stops on real Amazon manifests. The apprentice compares 12 possible rules. It asks for a choice that divides them. Only strict matches survive. A tied rule cannot explain a strict answer.</p>'+
+    '<p><a href="/discover.html">Discover a new rule</a> to combine observations and learn trade-offs from your decisions or recorded departures.</p>'+
     '<p>After at most ten teaching questions it needs one rule. Three other stations test that rule against the planner’s strongest objections. One disagreement or an unresolved fact blocks the transfer.</p>'+
     '<h3>Reading the map</h3><p>Streets illustrate the choice. Drive times use the travel matrix. Straight-line distances use anonymized coordinates. Zone data can be missing.</p>'+
     '<p>¹ Shortest drive from that stop to another unvisited stop. ² Alignment with the last move ranges from −1 (reverse) to 1 (forward). Zero also means no previous direction.</p>'+

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from heirloom import arena_lab, city, dispatch, dream, interview, lessons, observe, parallel, search
+from heirloom import arena_lab, city, discovery, dispatch, dream, interview, lessons, observe, parallel, search
 from heirloom.world import train, transfer, trace, packet, rerun_audit
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -38,6 +38,15 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.reply({"error": "Use the local application URL."}, 403)
         path = urlsplit(self.path).path
+        if path == "/api/discover":
+            args = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+            modes = args.get("mode", ["archive"])
+            if set(args) - {"mode"} or len(modes) != 1 or modes[0] not in ("archive","teach"):
+                return self.reply({"error": "Choose recorded departures or teach a skill."}, 400)
+            try:
+                return self.reply(discovery.lab.open(modes[0]))
+            except (OSError, ValueError, KeyError, TypeError):
+                return self.reply({"error": "Check the local discovery evidence."}, 503)
         if path == "/api/interview":
             try:
                 return self.reply(interview.lab.open())
@@ -127,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized() or self.headers.get_content_type() != "application/json":
             return self.reply({"error": "Local JSON requests only."}, 403)
-        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel", "/api/dispatch", "/api/interview"):
+        if self.path not in ("/api/transfer", "/api/export", "/api/audit", "/api/dream", "/api/lessons", "/api/arena", "/api/parallel", "/api/dispatch", "/api/interview", "/api/discover"):
             return self.reply({"error": "Not found."}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -136,6 +145,11 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/api/discover":
+                try:
+                    return self.reply(discovery.lab.change(data))
+                except OSError:
+                    return self.reply({"error": "Check the local discovery manifests."}, 503)
             if self.path == "/api/interview":
                 try:
                     return self.reply(interview.lab.change(data))

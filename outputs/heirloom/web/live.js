@@ -89,7 +89,7 @@ function paint(){
   html('hold',l.held?icon('refresh-ccw')+'Release '+l.held:icon('pause')+'Hold '+(l.target||''))
   html('coach',icon('graduation-cap')+(l.rule?'Your rule':l.choices.length===1?'Final stop':'Teach AI'))
   const forked=twin&&first.target!==l.target
-  const label=l.rule?.startsWith('trial/')?'Interview lesson':l.rule?shift.cues[l.rule]:l.skills?'2 skills inherited':'LightGBM'
+  const label=l.rule?.startsWith('discovered/')?'Discovered rule':l.rule?.startsWith('trial/')?'Interview lesson':l.rule?shift.cues[l.rule]:l.skills?'2 skills inherited':'LightGBM'
   text('phase',end?'Shift complete · simulated':pausedForHelp?'Close call · AI paused':l.held?'On hold · '+l.held:
     (auto?'AI dispatching':'Live simulation')+' · '+label+' · '+l.count+' ranked')
   text('headline',end?'All '+total()+' stops served.':pausedForHelp?'Which stop would you choose?':
@@ -106,8 +106,8 @@ function paint(){
     for(const b of $('choices').querySelectorAll('button'))b.onclick=()=>inspect(shift.lanes.length-1,l.choices[+b.dataset.tip].code)
   }
   html('foot',end?button('result',twin?'Compare the plans →':'See the shift →'):l.rule||l.skills?
-    (l.effect?.startsWith('trial/')?'Lesson applied':l.effect?effectName(l.effect):'Skills ready')+' · '+button('revoke','Revoke '+(l.rule?'rule':'skills')):
-    twin?button('inherit',Object.keys(shift.cues).some(k=>k.startsWith('trial/'))?'Try two Dream skills':'Inherit skills again'):'Tap a pin to redirect the AI · '+button('why','Why this stop?'))
+    (/^(trial|discovered)\//.test(l.effect)?'Lesson applied':l.effect?effectName(l.effect):'Skills ready')+' · '+button('revoke','Revoke '+(l.rule?'rule':'skills')):
+    twin?button('inherit',Object.keys(shift.cues).some(k=>/^(trial|discovered)\//.test(k))?'Try two Dream skills':'Inherit skills again'):'Tap a pin to redirect the AI · '+button('why','Why this stop?'))
   watch('why',()=>inspect(shift.lanes.length-1,l.target))
   watch('revoke',()=>change('revoke',{},'Removed for future decisions. Past stops stay visited.'))
   watch('inherit',()=>change('inherit',{},'Two skills transferred to the successor.'))
@@ -219,7 +219,8 @@ function coach(){
     metric('Alternative · '+b.code,time(b.travel)+' drive · '+parcelLabel(b.packages))+'</div>'+
     b.cues.map(k=>'<button class="wide" data-cue="'+k+'">'+shift.cues[k]+'<span>'+cueValue(k,b)+' vs '+cueValue(k,a)+'</span></button>').join('')+
     row(button('missing','Something is missing'),button('agree','Keep '+a.code,true))+
-    '<a class="interview" href="/interview.html" target="_blank" rel="noopener">Let the apprentice infer my rule '+icon('arrow-right')+'</a>')
+    '<a class="interview" href="/discover.html" target="_blank" rel="noopener">Discover a new rule '+icon('arrow-right')+'</a>'+
+    '<a class="interview" href="/interview.html" target="_blank" rel="noopener">Try the 12 preferences '+icon('arrow-right')+'</a>')
   for(const b of $('content').querySelectorAll('[data-cue]'))b.onclick=()=>forecast(b.dataset.cue)
   watch('agree',()=>move())
   watch('missing',()=>{
@@ -393,9 +394,10 @@ async function open(route,pair,transfer=false){
       const body=sessionStorage.getItem('heirloom.handoff')
       sessionStorage.removeItem('heirloom.handoff')
       if(!body)throw Error('The trial link has expired. Return to the interview.')
-      const res=await fetch('/api/interview',{method:'POST',headers:{'Content-Type':'application/json'},body})
+      const discovered=location.hash==='#discovery'
+      const res=await fetch(discovered?'/api/discover':'/api/interview',{method:'POST',headers:{'Content-Type':'application/json'},body})
       const next=await res.json()
-      if(!res.ok||!next.lanes?.[1]?.rule?.startsWith('trial/'))throw Error(next.error||'No approved lesson.')
+      if(!res.ok||!next.lanes?.[1]?.rule?.startsWith(discovered?'discovered/':'trial/'))throw Error(next.error||'No approved lesson.')
       shift=next
     }else shift=await request('?route='+encodeURIComponent(route)+'&pair='+(pair?'1':'0'))
     city=compileCity({number:shift.route-1,rows:shift.rows})
@@ -423,4 +425,4 @@ function routeSummary(){
   }).join('')
   return '<div class="diagrams">'+diagrams+'</div>'
 }
-open(query.get('route')||1415,query.get('pair')==='1',location.hash==='#succession')
+open(query.get('route')||1415,query.get('pair')==='1',['#succession','#discovery'].includes(location.hash))

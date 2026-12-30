@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Discover a skill · Heirloom Worlds</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/parallel.css">
+  <link rel="stylesheet" href="/interview.css">
+  <link rel="stylesheet" href="/discover.css">
+  <script type="module" src="/discover.js"></script>
+</head>
+<body>
+  <header>
+    <a id="back" href="/live.html" aria-label="Back to live dispatch"><img src="/mark.svg" alt=""><span class="title">Heirloom <em>Worlds</em></span></a>
+    <nav aria-label="Source of decisions">
+      <button id="archive"><svg><use href="/assets/icons.svg#history"/></svg>Recorded choices</button>
+      <button id="teach"><svg><use href="/assets/icons.svg#graduation-cap"/></svg>Teach it yourself</button>
+    </nav>
+    <button id="guide" title="Field guide" aria-label="Field guide"><svg><use href="/assets/icons.svg#book-open"/></svg><span>Field guide</span></button>
+    <button id="restart" title="Start over" aria-label="Start over"><svg><use href="/assets/icons.svg#rotate-ccw"/></svg></button>
+  </header>
+  <main>
+    <section id="world" aria-label="Next-stop comparison">
+      <button id="origin" aria-label="Compare departure facts" title="Compare departure facts"></button>
+      <div id="scene"><canvas id="city" aria-label="Illustrative street layout"></canvas></div>
+      <div id="mapNote" role="status"></div>
+      <div id="loading" role="status">Looking for a pattern in recorded choices…</div>
+    </section>
+    <section id="panel" aria-label="Discover a skill">
+      <div id="screen"></div>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="dialogTitle">
+    <button id="close" aria-label="Close"><svg><use href="/assets/icons.svg#x"/></svg></button>
+    <div id="detail"></div>
+  </dialog>
+</body>
+</html>
