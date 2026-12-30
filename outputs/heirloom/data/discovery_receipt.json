@@ -1,0 +1,323 @@
+{
+  "evaluator": "fi.alk.evals.Equals",
+  "sdk": "0.3.8",
+  "source": {
+    "report": "362ccaa642dbaf857163bf4e4831240a2b74b08848b53ff8f46938d642aeb139",
+    "manifest": "05c5fe77686530d86a2cb9260b167668bb673a0454102ae8399ca900109fd96e",
+    "planner": "311241343728003a",
+    "archive": "57f270cff2b738b8"
+  },
+  "historical": "Recorded prefixes with at least two stops left, including misses outside the finalists. Trial proposals checked after revocation.",
+  "simulation": "Base, program and revoked depot starts. Path, switches, coverage, estimated travel seconds and planned service, no depot return.",
+  "comparisons": 9306,
+  "evidence": {
+    "all": 452,
+    "eligible": 385,
+    "base": 331,
+    "learned": 316,
+    "changed": 64,
+    "gains": 14,
+    "losses": 29,
+    "restored": 331,
+    "fit": 514,
+    "best12": 330
+  },
+  "routes": {
+    "teach": [
+      {
+        "route": 1,
+        "all": 164,
+        "eligible": 148,
+        "base": 132,
+        "learned": 124,
+        "changed": 18,
+        "gains": 4,
+        "losses": 12,
+        "bothMiss": 2
+      },
+      {
+        "route": 653,
+        "all": 45,
+        "eligible": 39,
+        "base": 32,
+        "learned": 33,
+        "changed": 10,
+        "gains": 5,
+        "losses": 4,
+        "bothMiss": 1
+      },
+      {
+        "route": 661,
+        "all": 145,
+        "eligible": 128,
+        "base": 104,
+        "learned": 106,
+        "changed": 17,
+        "gains": 7,
+        "losses": 5,
+        "bothMiss": 5
+      },
+      {
+        "route": 792,
+        "all": 69,
+        "eligible": 58,
+        "base": 51,
+        "learned": 50,
+        "changed": 13,
+        "gains": 4,
+        "losses": 5,
+        "bothMiss": 4
+      },
+      {
+        "route": 881,
+        "all": 52,
+        "eligible": 49,
+        "base": 42,
+        "learned": 39,
+        "changed": 6,
+        "gains": 1,
+        "losses": 4,
+        "bothMiss": 1
+      },
+      {
+        "route": 1130,
+        "all": 70,
+        "eligible": 51,
+        "base": 42,
+        "learned": 40,
+        "changed": 13,
+        "gains": 4,
+        "losses": 6,
+        "bothMiss": 3
+      },
+      {
+        "route": 1176,
+        "all": 46,
+        "eligible": 41,
+        "base": 36,
+        "learned": 36,
+        "changed": 6,
+        "gains": 2,
+        "losses": 2,
+        "bothMiss": 2
+      }
+    ],
+    "screen": [
+      {
+        "route": 1894,
+        "all": 52,
+        "eligible": 43,
+        "base": 35,
+        "learned": 33,
+        "changed": 8,
+        "gains": 1,
+        "losses": 3,
+        "bothMiss": 4
+      },
+      {
+        "route": 1915,
+        "all": 60,
+        "eligible": 51,
+        "base": 43,
+        "learned": 41,
+        "changed": 8,
+        "gains": 2,
+        "losses": 4,
+        "bothMiss": 2
+      },
+      {
+        "route": 2211,
+        "all": 63,
+        "eligible": 59,
+        "base": 51,
+        "learned": 49,
+        "changed": 11,
+        "gains": 4,
+        "losses": 6,
+        "bothMiss": 1
+      }
+    ],
+    "trial": [
+      {
+        "route": 262,
+        "all": 60,
+        "eligible": 52,
+        "base": 45,
+        "learned": 41,
+        "changed": 9,
+        "gains": 2,
+        "losses": 6,
+        "bothMiss": 1,
+        "restored": 45
+      },
+      {
+        "route": 927,
+        "all": 31,
+        "eligible": 24,
+        "base": 20,
+        "learned": 20,
+        "changed": 7,
+        "gains": 2,
+        "losses": 2,
+        "bothMiss": 3,
+        "restored": 20
+      },
+      {
+        "route": 1366,
+        "all": 26,
+        "eligible": 20,
+        "base": 18,
+        "learned": 16,
+        "changed": 2,
+        "gains": 0,
+        "losses": 2,
+        "bothMiss": 0,
+        "restored": 18
+      },
+      {
+        "route": 1383,
+        "all": 17,
+        "eligible": 13,
+        "base": 8,
+        "learned": 8,
+        "changed": 5,
+        "gains": 1,
+        "losses": 1,
+        "bothMiss": 3,
+        "restored": 8
+      },
+      {
+        "route": 1415,
+        "all": 156,
+        "eligible": 135,
+        "base": 119,
+        "learned": 111,
+        "changed": 27,
+        "gains": 6,
+        "losses": 14,
+        "bothMiss": 7,
+        "restored": 119
+      },
+      {
+        "route": 1835,
+        "all": 162,
+        "eligible": 141,
+        "base": 121,
+        "learned": 120,
+        "changed": 14,
+        "gains": 3,
+        "losses": 4,
+        "bothMiss": 7,
+        "restored": 121
+      }
+    ]
+  },
+  "controls": {
+    "travel": {
+      "matches": 308,
+      "differences": 42
+    },
+    "load": {
+      "matches": 254,
+      "differences": 175
+    },
+    "service": {
+      "matches": 203,
+      "differences": 199
+    },
+    "next": {
+      "matches": 147,
+      "differences": 252
+    },
+    "cluster": {
+      "matches": 199,
+      "differences": 202
+    },
+    "near": {
+      "matches": 296,
+      "differences": 118
+    },
+    "zone": {
+      "matches": 330,
+      "differences": 65
+    },
+    "heading": {
+      "matches": 228,
+      "differences": 187
+    },
+    "load30": {
+      "matches": 286,
+      "differences": 98
+    },
+    "load60": {
+      "matches": 269,
+      "differences": 132
+    },
+    "service30": {
+      "matches": 266,
+      "differences": 106
+    },
+    "zone60": {
+      "matches": 315,
+      "differences": 50
+    }
+  },
+  "firstSwitches": {
+    "gains": {
+      "route": 262,
+      "step": 7
+    },
+    "losses": {
+      "route": 262,
+      "step": 19
+    },
+    "bothMiss": {
+      "route": 262,
+      "step": 27
+    }
+  },
+  "trials": [
+    {
+      "route": 262,
+      "before": 5565.9,
+      "after": 5613.8,
+      "delta": 47.9,
+      "switches": 10
+    },
+    {
+      "route": 927,
+      "before": 4395.8,
+      "after": 4126.0,
+      "delta": -269.8,
+      "switches": 7
+    },
+    {
+      "route": 1366,
+      "before": 2918.0,
+      "after": 2777.7,
+      "delta": -140.3,
+      "switches": 6
+    },
+    {
+      "route": 1383,
+      "before": 2844.7,
+      "after": 2521.5,
+      "delta": -323.2,
+      "switches": 4
+    },
+    {
+      "route": 1415,
+      "before": 10093.4,
+      "after": 9919.9,
+      "delta": -173.5,
+      "switches": 32
+    },
+    {
+      "route": 1835,
+      "before": 11965.1,
+      "after": 11355.1,
+      "delta": -610.0,
+      "switches": 22
+    }
+  ]
+}

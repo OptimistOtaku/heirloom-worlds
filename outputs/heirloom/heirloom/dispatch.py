@@ -8,7 +8,7 @@ from threading import Lock
 from time import monotonic
 
 from . import dispatch_rank as model
-from . import dispatch_skills, induction
+from . import dispatch_skills, induction, discovery_data, synthesis
 from .world import packet, load
 
 
@@ -61,7 +61,9 @@ def options(world, lane, held):
     rule = lane['rule']
     switch = False
     if rule and len(ranked) >= 2:
-        if rule.startswith('trial/'):
+        if isinstance(rule, dict):
+            switch = synthesis.vote(rule, discovery_data.observations(ranked[:2])) == 1
+        elif rule.startswith('trial/'):
             switch = induction.vote(rule[6:], ranked[:2]) == 1
         else:
             switch = rule in cues(*ranked[:2])
@@ -146,19 +148,33 @@ def branch(lane, rule=None):
     return [control, learner]
 
 
+def public(lanes):
+    """Expose stable effect labels. Programs stay in server-owned snapshots."""
+    result = deepcopy(lanes)
+    for lane in result:
+        for obj, field in [(lane, 'rule'), (lane, 'effect'), *((h, 'effect') for h in lane['history'])]:
+            if isinstance(obj.get(field), dict):
+                obj[field] = 'discovered/' + discovery_data.identity(obj[field])
+    return result
+
+
 class Sessions:
     """Only the server can advance time, select the AI's action or update the ledger."""
     def __init__(self):
         self.records = OrderedDict()
         self.lock = Lock()
 
-    def open(self, route, pair=False, *, preference=None):
+    def open(self, route, pair=False, *, preference=None, program=None):
         check(type(route) is int and route in {r['route'] for r in model.catalog()})
         check(preference is None or (pair and preference in induction.hypotheses()))
+        check(program is None or (pair and preference is None))
         world = model.manifest(route)
         lane = initial(world)
         labels = {k:v[2] for k,v in CUES.items()}
         rule = None
+        if program is not None:
+            rule = deepcopy(program)
+            labels['discovered/' + discovery_data.identity(rule)] = synthesis.describe(rule)
         if preference:
             rule = 'trial/' + preference
             labels[rule] = induction.describe(preference)
@@ -171,7 +187,7 @@ class Sessions:
             while len(self.records) > 32:
                 self.records.popitem(last=False)
         return dict(session=token, revision=0, route=route, station=world['station'],
-                    routes=model.catalog(), rows=map_rows(world), lanes=lanes,
+                    routes=model.catalog(), rows=map_rows(world), lanes=public(lanes),
                     packages=sum(x['packages'] for x in world['stops'].values()),
                     cues=labels, model=packet()['version'],
                     trees=packet()['trees'])
@@ -245,7 +261,7 @@ class Sessions:
                   'Another action changed this shift.')
             self.records[token] = (monotonic(), rev+1, route, lanes)
             self.records.move_to_end(token)
-        return dict(session=token, revision=rev+1, lanes=lanes)
+        return dict(session=token, revision=rev+1, lanes=public(lanes))
 
 
 lab = Sessions()

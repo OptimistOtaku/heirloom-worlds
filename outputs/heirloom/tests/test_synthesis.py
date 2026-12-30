@@ -4,15 +4,7 @@ import json
 from unittest import TestCase
 
 from heirloom import dispatch_rank, induction, succession, synthesis
-
-
-def observe(row):
-    f = row['features']
-    obs = induction.facts(row)
-    if obs['same'] is not None:
-        obs['same'] = int(obs['same'])
-    return dict(obs, back=round(f[3], 1), zoneLeft=int(f[10]) if f[10] else None,
-                twoHop=round(obs['travel'] + obs['onward'], 1))
+from heirloom.discovery_data import observations
 
 
 DRIVE = dict(op='prefer', cue='travel', sign=-1)
@@ -38,7 +30,7 @@ def score(program, samples):
 class SynthesisTests(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pairs = [tuple(map(observe, case.rows)) for case in succession.classroom()]
+        cls.pairs = [observations(case.rows) for case in succession.classroom()]
 
     def samples(self, key):
         result = []
@@ -93,7 +85,7 @@ class SynthesisTests(TestCase):
     def test_exact_guard_boundary_on_alternate_teaching_prefix(self):
         world = dispatch_rank.manifest(1)
         rows = dispatch_rank.rank(world, [world['depot'], 'CF'])[:2]
-        pair = tuple(map(observe, rows))
+        pair = observations(rows)
         self.assertEqual([x['travel'] for x in pair], [14.9, 44.9])
         service = dict(op='prefer', cue='service', sign=-1)
         p = dict(op='if', cue='travel', gap=30, within=service, above=DRIVE)
