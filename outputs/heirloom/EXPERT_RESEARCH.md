@@ -1,0 +1,23 @@
+# Research notes for the technical team
+
+Wave 14 research log · 30 December 2026 IST. Searched for active preference elicitation, selective prediction and dataset shift, imitation learning rollouts, and empirical methods for eliciting expert knowledge. Checked publisher or conference records and abstracts for the references below. This focused reading list limits claims to the cited studies and their settings.
+
+## Primary research
+
+1. Erdem Bıyık, Malayandi Palan, Nicholas C. Landolfi, Dylan P. Losey and Dorsa Sadigh. “Asking Easy Questions: A User-Friendly Approach to Active Reward Learning.” CoRL 2019, proceedings 2020. [Proceedings](https://proceedings.mlr.press/v100/biyik20a.html). The authors study questions that balance information gain against a person's ability to answer. Their simulations and user study support considering answerability in their reward-learning setting. For our design, a discriminating contrast may still be too difficult to answer. This does not establish that our questions elicit operational expertise.
+
+2. Robert R. Hoffman, John W. Coffey, Mary Jo Carnot and Joseph D. Novak. “An Empirical Comparison of Methods for Eliciting and Modeling Expert Knowledge.” Proceedings of the Human Factors and Ergonomics Society, 2002. [Publisher record](https://doi.org/10.1177/154193120204600356). The study compared elicitation methods with weather forecasters by knowledge yield and effort. Critical Decision Method interviews produced detailed cases and decision requirements. It offers a precedent for examining what a practitioner checked in context. It does not validate dispatch expertise or certify an interviewee's explanations.
+
+3. Yonatan Geifman and Ran El-Yaniv. “SelectiveNet: A Deep Neural Network with an Integrated Reject Option.” ICML 2019. [Proceedings](https://proceedings.mlr.press/v97/geifman19a.html). The authors jointly optimize prediction and rejection and report risk–coverage results on classification and regression datasets. For our evaluation, report accepted-case error alongside coverage and the number deferred. Their results do not establish a safe threshold for our ranker.
+
+4. Yaniv Ovadia, Emily Fertig, Jie Ren, Zachary Nado, D. Sculley, Sebastian Nowozin, Joshua Dillon, Balaji Lakshminarayanan and Jasper Snoek. “Can You Trust Your Model’s Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift.” NeurIPS 2019. [Proceedings](https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html). The benchmark examines accuracy and calibration under shifted classification data and finds that uncertainty methods differ under shift. Our confidence thresholds need separate checks on a genuinely different source. Calibration and selective risk are distinct measures.
+
+5. Stéphane Ross, Geoffrey Gordon and Drew Bagnell. “A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning.” AISTATS 2011. [Proceedings](https://proceedings.mlr.press/v15/ross11a.html). Sequential actions change later observations. The authors analyze an iterative approach using policy-induced observations under stated assumptions. Our recorded-prefix agreement and autonomous simulated rollouts answer different questions. The paper does not establish real-world travel outcomes for our planner.
+
+## Application and evidence boundary
+
+The Amazon records contain a recorded sequence and planning inputs. They do not reveal why a driver chose a stop, actual travel times or an operator's expertise. The inspected evaluation split remains a regression set. Existing simulated rollouts use directed travel estimates and planned service, so their totals are model-based. Existing teaching screens test a respondent's selected choices on a small set of challenges. They do not measure an employee's expertise, general transfer or operational benefit.
+
+For a future consented study, distinguish the respondent's role and policy authority from measured performance. Ask about an observable fact and its source at decision time, allow uncertainty, and keep private responses out of shared artifacts. Freeze questions and the comparison before evaluating separate cases with an independent examiner. Compare the base and successor on the same cases, report gains and losses, and record coverage and unresolved cases. Assess autonomous rollout outcomes separately from recorded-prefix agreement. A statement about a usual practice is insufficient evidence that a fact held on a particular day. No such study or independent operational result is established here.
+
+Data attribution and noncommercial terms are in [DATA.md](DATA.md). No new data or interviews were used for this note.
