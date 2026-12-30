@@ -1,5 +1,7 @@
 # Heirloom Worlds at Future AGI Hacks
 
+**31 December update** · The organizer guide still matches the previous download. See [the Wave 15 checklist](SUBMISSION.md) for the latest evidence. We verified the authorized handover trace by reading back all 15 stages. The bonus discussion below describes the earlier Wave 4 export. Neither approval covers further exports.
+
 **Recommendation as of 29 December 2026 IST** — Enter **Problem 01 · Real business problems** and **Track 05 · Best RL environment**. Keep the dispatch workflow. Let the judges operate the examiner.
 
 The [Google document](https://docs.google.com/document/d/138zTq7Bk5HLe766m_JxdIRBIDW2GanSysDEPQUwgbbc/edit?tab=t.0) still shows a draft dated 28 December. On 29 December all six full-statement links on the [live event page](https://spaces.geekroom.co.in/hackathons/future-agi-hacks) led to the same [nine-page participant guide](https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf). Both the document and PDF had 28 December modification dates. The six categories, five track tests, one-track limit and prize split match our previous assessment. There is no evidence of a subsequent category change. Recheck the dashboard before submitting.
