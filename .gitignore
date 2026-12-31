@@ -2,6 +2,9 @@
 /outputs/*.zip
 /outputs/*.png
 /outputs/Heirloom-Worlds.pptx
+/outputs/*.mp4
+/outputs/*.webm
+/outputs/heirloom/film/*.h264
 /outputs/Handover-evidence.html
 .env
 .env.*
