@@ -1,0 +1,36 @@
+{
+  "decisions": 430179,
+  "base": 328215,
+  "training": 790259,
+  "versions": [
+    "1.2.10",
+    "3.5.0"
+  ],
+  "digests": {
+    "pair.cbm": "bb03233008595da58fdd89d1c492b66f1a9a6df6af7e0d6e0f30ed881f9c7c5e",
+    "pair.ubj": "7516a27e914f298a9d3028ea13c68e768e5cd091e1e37e9104ba0b508d2c7cbc"
+  },
+  "results": {
+    "catboost": {
+      "correct": 346159,
+      "gains": 28977,
+      "losses": 11033,
+      "changed": 51325,
+      "agreement": 80.4686
+    },
+    "xgboost": {
+      "correct": 346072,
+      "gains": 29338,
+      "losses": 11481,
+      "changed": 52201,
+      "agreement": 80.4484
+    },
+    "mean_probability": {
+      "correct": 346315,
+      "gains": 29133,
+      "losses": 11033,
+      "changed": 51396,
+      "agreement": 80.5049
+    }
+  }
+}
