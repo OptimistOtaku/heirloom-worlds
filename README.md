@@ -8,6 +8,8 @@ This noncommercial research prototype uses all 9,164 matching routes in the eigh
 
 ## Start here
 
+**Wave 16 · [Try the handover](http://127.0.0.1:8731/handoff.html)** after starting the local server. Choose **Finish both sooner**, download the 188-byte rule and load it into a fresh agent. Toggle the priority flag to make it ask for help. [The study and research](outputs/heirloom/TRANSFER.md) separate the 6.2% estimated driving reduction on eligible five-stop endings from the [80.50% historical next-stop result](outputs/heirloom/PAIR_MODELS.md). The dispatcher in the [film script](outputs/heirloom/film/TRANSFER.md) is fictional.
+
 **Wave 15** · [Rehearse the pitch and check release requirements](outputs/heirloom/SUBMISSION.md) · [Verified Future AGI trace](outputs/heirloom/FUTURE_AGI.md) · [External Arena test](outputs/heirloom/ARENA15.md). The live planner runs locally. The verified cloud trace contains aggregate counts and timings for the AI proxy study. No cloud access is needed for the demo.
 
 **Wave 14** · After starting the server, open the [AI proxy study](http://127.0.0.1:8731/expert.html?study=proxy) or [teach a fresh apprentice](http://127.0.0.1:8731/expert.html). The proxy's successor matched five of six choices and made all six simulated routes longer. Inspect each divergence, the new veto and the counterexample test in [the study log](outputs/heirloom/EXPERT.md). This was a test with an AI respondent. A human operator study is still open.

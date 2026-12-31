@@ -6,14 +6,14 @@ import study from '../web/expert-study.js'
 const pine='#063f36',paper='#fff9e9',mint='#ccf9ae',orange='#fa9b4d',ink='#143e39',teal='#078379'
 const clamp=x=>Math.min(1,Math.max(0,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)}
 const sin=Math.sin, cos=Math.cos
-export async function create(w,h){
+export async function create(w,h,edition='first'){
 const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;document.body.append(canvas)
 const c=canvas.getContext('2d',{alpha:false});c.scale(w/1600,h/900)
 const render=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'})
 render.setSize(w,h)
 render.shadowMap.enabled=true;render.shadowMap.autoUpdate=false;render.shadowMap.type=T.PCFShadowMap
 const frames={}
-await Promise.all(['teach','veto','pair','revoked','restored','step','trace'].map(async name=>{
+await Promise.all((edition==='transfer'?['trace']:['teach','veto','pair','revoked','restored','step','trace']).map(async name=>{
  const pic=new Image();pic.src='/shots/'+name+'.png';await pic.decode();frames[name]=pic
 }))
 for(const [font,file] of [['DM','dm-sans'],['News','newsreader']]){
@@ -88,7 +88,7 @@ parcel(desk,-1.77,1.01,.03,.44)
 obj(desk,'#135957',1.75,1.19,0,.136,.37,.136,cyl)
 obj(desk,cream,1.75,1.375,0,.139,.021,.139,cyl)
 for(let i=0;i<4;i++)obj(desk,paper,.85,1.024+.012*i,.18,.5,.01,.42).rotation.y=i*.17
-const crew=['lead','rookie','bot'].map((name,i)=>{
+const crew=[edition==='transfer'?'veteran':'lead','rookie','bot'].map((name,i)=>{
  const a=character(T,name);room.add(a.root);a.root.position.set([-1.08,1.08,0][i],i===2?1.014:0,i===2?.72:0)
  if(i===2)a.root.scale.setScalar(.50)
  return a
@@ -114,7 +114,9 @@ function caption(k,v,a){
  grad();text(k,66,693,27,mint,800);text(v,62,777+16*(1-ease(a*2.5)),59,paper,580,'left','News',1460)
 }
 function bubble(role,lines,a){
- const col=[pine,'#913c1b',pine][role],who=['DISPATCH LEAD','NEW PLANNER','APPRENTICE'][role]
+ const col=[pine,'#913c1b',pine][role],who=edition==='transfer'?
+ ['SIMON   /   SENIOR DISPATCHER','DEPOT MANAGER',crew[2].fresh?'FRESH AGENT':'AI APPRENTICE'][role]:
+ ['DISPATCH LEAD','NEW PLANNER','APPRENTICE'][role]
  const x=[109,727,408][role],y=58,width=765,ht=lines.length*54+87
  c.save();c.translate(x,y+26*(1-ease(3*a)));c.globalAlpha=ease(a*4)
  c.shadowColor='#142c2745';c.shadowBlur=23;c.shadowOffsetY=10;tag(0,0,width,ht,paper,38);c.shadowBlur=c.shadowOffsetY=0
@@ -255,6 +257,10 @@ function arena(a){
  text(a<6?'Can the agent pass without doing the work?':'Only the competent agent passed.',55,97,47,paper,570,'left','News')
  tag(0,824,1600,76,pine,0)
  text('Practice results   ·   96 tasks per agent   ·   Easy, medium and hard   ·   Future AGI Agent Learning Kit',800,862,28,paper,570,'center')
+}
+if(edition==='transfer'){
+ const {direct}=await import('./transfer.js')
+ return direct({T,c,canvas,render,city,room,cam,view,stage,crew,seconds,actors,bubble,desk,group,obj,cube,cyl,orb,van,frames,street,arena,tag,text,grad,caption,clamp,ease,sin,cos,pine,paper,mint,orange,ink,teal,cream,wood,oak,blue,dark})
 }
 const cuts=[0,5,10,14,20,26,31,37,44,50,56,63,70,73,76,79,82,90,99,108,120,126,138,144,150]
 return t=>{

@@ -59,6 +59,6 @@ These controls approximate the track test. The organizers supply their own three
 - [x] Verify the export and independent readback of the authorized trace. Preserve local trace and evaluation captures. The local report is labeled separately from the hosted UI.
 - [x] Prepare the local editable deck, research notes and live demonstration sequence.
 - [ ] Capture a clean, redacted Observe dashboard view for the bonus. Show the trace and evaluations in the recording. The official bonus remains unconfirmed.
-- [x] Record and time a local 2:30 visual cut. See the [film handoff](film/HANDOFF.md). Review the edit and sponsor evidence before submission.
+- [x] The new [2:54 handover film](film/TRANSFER.md) shows the [working demonstration](http://127.0.0.1:8731/handoff.html). Preserve the [earlier 2:30 experiment](film/HANDOFF.md) as a separate cut. Review sponsor evidence and release rights before submission.
 - [ ] Confirm the pre-15 December disclosure with all teammates. The first commit here is dated 28 December. Prior work on Nightshift is separate. A Git date cannot establish whether external code was reused.
 - [ ] Review [Amazon attribution and noncommercial restrictions](DATA.md), other licenses and every artifact before public distribution. Keep private receipts, access keys, draws and transcripts out of public history. Get Aditya’s approval for a public release, verify a fresh checkout of that exact release, and obtain approval to submit. The current repository remains private.

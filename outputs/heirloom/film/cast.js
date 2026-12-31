@@ -1,11 +1,11 @@
 // All joints are sampled from film time so that scrubbing and offline renders agree.
 export function character(T, role) {
-  const bot = role === 'bot'
-  const lead = role === 'lead'
+  const bot = role === 'bot' || role==='successor'
+  const lead = role === 'lead' || role==='veteran'
   const side = role === 'rookie' ? -1 : 1
-  const ink = 0x172e39, teal = 0x128780, ivory = 0xffefcd, brass = 0xfbb440
+  const ink = 0x172e39, teal = role==='successor'?0xdf6e24:0x128780, ivory = 0xffefcd, brass = 0xfbb440
   const skin = bot ? teal : lead ? 0xbb6b49 : 0xf2af79
-  const hair = lead ? 0x2a202a : 0x683824
+  const hair = role==='veteran'?0x4e4542:lead ? 0x2a202a : 0x683824
   const coat = bot ? ivory : lead ? 0x166d71 : 0xde653b
   const trim = lead ? brass : ivory
   const materials = new Map()
@@ -91,7 +91,16 @@ export function character(T, role) {
     oval(head, hair, -.172, .309, .209, .271, .136, .162).rotation.z = .41
     oval(head, hair, .192, .341, .139, .228, .134, .178).rotation.z = -.45
     if (lead) {
-      oval(head, hair, -.1, .277, -.367, .219, .224, .202)
+      if(role==='veteran'){
+        for(const s of [-1,1]){
+          oval(head, 0x9b9a88,s*.39,.12,.076,.067,.17,.095)
+          oval(head, hair,s*.067,-.103,.417,.080,.031,.02).rotation.z=-s*.21
+          const rim=part(head,ink,new T.TorusGeometry(.106,.012,8,30),s*.155,.015,.437)
+          rim.scale.y=.90
+          cord(head,ink,.011,[[s*.258,.024,.434],[s*.404,.06,.103]])
+        }
+        cord(head,ink,.011,[[-.05,.019,.442],[0,.037,.45],[.05,.019,.442]])
+      }else oval(head, hair, -.1, .277, -.367, .219, .224, .202)
       cord(head, ink, .027, [[-.466,0,0],[-.38,.36,0],[0,.514,0],[.38,.36,0],[.466,0,0]])
       cord(head, ink, .014, [[-.486,0,.045],[-.414,-.153,.27],[-.182,-.185,.421]])
       oval(head, ink, -.182, -.185, .421, .059, .033, .036)

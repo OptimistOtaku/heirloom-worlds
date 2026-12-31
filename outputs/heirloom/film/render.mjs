@@ -18,20 +18,20 @@ await page.route('**/*',async r=>{
  if(!/^(film|web|shots)\/[a-zA-Z0-9_.\/-]+$/.test(key)||parts.includes('..'))return r.abort()
  try{
  const file=parts[0]==='shots'?resolve(dir,parts.at(-1)):resolve(key)
- const contentType={'.js':'text/javascript','.png':'image/png','.woff2':'font/woff2'}[extname(file)]
+ const contentType={'.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'}[extname(file)]
  if(!contentType)throw Error('type')
  await r.fulfill({contentType,body:await readFile(file)})
  }catch{console.log('missing',key);await r.abort()}
 })
 await page.goto(site)
-await page.evaluate(async()=>{
+await page.evaluate(async edition=>{
  const gl=document.createElement('canvas').getContext('webgl2')
  console.log('GPU',gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL))
  console.log('encoder',JSON.stringify(await VideoEncoder.isConfigSupported({codec:'avc1.64002a',width:innerWidth,height:innerHeight,bitrate:8000000,framerate:24,avc:{format:'annexb'}})))
  if(location.hash)return
  const {create}=await import('/film/direct.js')
- window.draw=await create(innerWidth,innerHeight)
-})
+ window.draw=await create(innerWidth,innerHeight,edition)
+},env.EDITION)
 if(!env.RENDER){
  for(const t of (env.STILLS||'2,7,11,17,24,29,34,39,46,53,59,67,72,75,80,86,94,103,110,116,123').split(',').map(Number)){
  const b64=await page.evaluate(t=>draw(t).toDataURL('image/jpeg',.94).split(',')[1],t)
