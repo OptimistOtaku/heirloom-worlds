@@ -1,0 +1,40 @@
+{
+  "cutoff": "2018-08-26",
+  "later_routes": 1492,
+  "panels": {
+    "all": {
+      "decisions": 430179,
+      "pair": 346315,
+      "search": 345080,
+      "combined": 346453,
+      "automatic": 209762,
+      "automated_correct": 205113,
+      "deferrals": 220417,
+      "forced": 3052
+    },
+    "later": {
+      "decisions": 209442,
+      "pair": 169929,
+      "search": 169232,
+      "combined": 170005,
+      "automatic": 102603,
+      "automated_correct": 100450,
+      "deferrals": 106839,
+      "forced": 1492
+    },
+    "earlier_or_same": {
+      "decisions": 220737,
+      "pair": 176386,
+      "search": 175848,
+      "combined": 176448,
+      "automatic": 107159,
+      "automated_correct": 104663,
+      "deferrals": 113578,
+      "forced": 1560
+    }
+  },
+  "comparisons": 1290537,
+  "sha256": "983cfa3644e85aad9fda21fa11b0f2c8d6305239347877cf340d845d0c3cb7f1",
+  "sdk": "0.3.8",
+  "metric": "fi.alk.evals.Equals"
+}
