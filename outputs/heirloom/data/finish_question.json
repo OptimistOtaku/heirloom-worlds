@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "pairs": 5368,
+    "disagreements": 281,
+    "history_prefers_finish": 119
+  },
+  "example_ticks": [
+    85,
+    657,
+    423,
+    691,
+    304
+  ]
+}

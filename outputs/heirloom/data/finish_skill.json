@@ -1,0 +1,1 @@
+{"fallback":"ask","max_stops":5,"objective":"finish","requires":["matrix","no_priority","no_windows"],"return_to_depot":false,"schema":"heirloom.finish/1","time_unit":"tenths of a second"}

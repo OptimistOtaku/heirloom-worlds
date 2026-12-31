@@ -1,0 +1,30 @@
+{
+  "routes": 3052,
+  "excluded": {
+    "restricted": 639
+  },
+  "eligible": 2413,
+  "timelines": 289560,
+  "restored": 2413,
+  "inherited_ticks": 7460792,
+  "skill_bytes": 188,
+  "skill_digest": "16667bdf0fb299dfb376ccb9f2ca00483b8fd20cce0b3ca8e7825e542ee2d1fe",
+  "nearest": {
+    "before_ticks": 7863149,
+    "improved": 1060,
+    "same": 1353,
+    "percent_reduction": 5.117
+  },
+  "ranker": {
+    "before_ticks": 7954195,
+    "improved": 1129,
+    "same": 1284,
+    "percent_reduction": 6.203
+  },
+  "history": {
+    "before_ticks": 8070619,
+    "improved": 1351,
+    "same": 1062,
+    "percent_reduction": 7.556
+  }
+}
