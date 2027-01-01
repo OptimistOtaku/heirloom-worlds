@@ -29,7 +29,7 @@ await page.evaluate(async edition=>{
  console.log('GPU',gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL))
  console.log('encoder',JSON.stringify(await VideoEncoder.isConfigSupported({codec:'avc1.64002a',width:innerWidth,height:innerHeight,bitrate:8000000,framerate:24,avc:{format:'annexb'}})))
  if(location.hash)return
- const {create}=await import('/film/direct.js')
+ const {create}=await import(edition==='launch'?'/film/premiere.js':'/film/direct.js')
  window.draw=await create(innerWidth,innerHeight,edition)
 },env.EDITION)
 if(!env.RENDER){

@@ -1,0 +1,117 @@
+1
+00:00:00,400 --> 00:00:03,500
+Your best dispatcher just gave notice.
+
+2
+00:00:04,000 --> 00:00:07,400
+Tomorrow, he hands back the keys.
+
+3
+00:00:08,000 --> 00:00:11,400
+What happens to everything he knows?
+
+4
+00:00:12,300 --> 00:00:15,200
+Introducing Heirloom Worlds.
+
+5
+00:00:15,800 --> 00:00:21,200
+A way to turn an expert’s unwritten
+rules into skills a new AI agent can use.
+
+6
+00:00:22,000 --> 00:00:26,800
+The World Model Generator rebuilds
+a working shift from your records.
+
+7
+00:00:27,100 --> 00:00:31,200
+The stops. The clock. The choices your team faced.
+
+8
+00:00:31,800 --> 00:00:36,000
+An AI apprentice steps in and tries the job.
+
+9
+00:00:36,300 --> 00:00:40,200
+Two deliveries left. The closer one looks obvious.
+
+10
+00:00:40,500 --> 00:00:43,600
+So why did Simon go the other way?
+
+11
+00:00:44,000 --> 00:00:48,300
+The log can’t tell us. The apprentice asks Simon.
+
+12
+00:00:48,800 --> 00:00:53,600
+His trick? When there’s no deadline,
+compare the time to finish both.
+
+13
+00:00:54,200 --> 00:00:58,100
+The Dream Engine runs both choices in parallel.
+
+14
+00:00:58,600 --> 00:01:04,900
+Here, starting farther away cuts eight
+and a half seconds of estimated driving.
+
+15
+00:01:06,100 --> 00:01:10,600
+With five stops left, it can test
+all one hundred and twenty orders.
+
+16
+00:01:11,300 --> 00:01:16,900
+The Inheritance Package keeps the goal,
+the limits, and when to ask for help.
+
+17
+00:01:17,400 --> 00:01:22,000
+A fresh planner loads the rule without
+ever seeing Simon’s conversation.
+
+18
+00:01:22,400 --> 00:01:27,400
+Watch it pick B. Add a priority
+delivery, and it stops to ask.
+
+19
+00:01:28,100 --> 00:01:32,700
+We tested tool choices with Llama
+and Qwen, both eight billion parameters.
+
+20
+00:01:33,200 --> 00:01:38,800
+With a scope check, both finished over two
+thousand simulated routes and referred the rest.
+
+21
+00:01:39,200 --> 00:01:43,300
+How often does our planner
+match the recorded next stop?
+
+22
+00:01:43,500 --> 00:01:49,800
+Over ninety-three percent of the time
+on the seven in ten decisions it accepts.
+
+23
+00:01:50,400 --> 00:01:55,700
+The rest go to review. Answer everything,
+and agreement falls to about eighty percent.
+
+24
+00:01:56,000 --> 00:02:01,100
+Across the project, we ran over five
+million offline comparisons with Future AGI.
+
+25
+00:02:02,000 --> 00:02:05,700
+People move on. Their judgment can stay.
+
+26
+00:02:06,300 --> 00:02:10,000
+Heirloom Worlds. Test your next handover.
