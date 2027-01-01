@@ -1,0 +1,107 @@
+{
+  "metric": "fi.alk.evals.Equals",
+  "sdk": "0.3.8",
+  "comparisons": 180,
+  "scope": "post-hoc replay",
+  "digest": "e2a4766d3211bbc69853b86d21fd41869e16c672151c3a308dd4d3594a64c46c",
+  "outcomes": {
+    "unrestricted": 2055,
+    "optimal_ticks": 14345673,
+    "nearest_ticks": 14848601,
+    "fixed_prefix_ticks": 199667440,
+    "shorter": 1117,
+    "restricted": 997
+  },
+  "results": {
+    "llama": {
+      "total_states": 60,
+      "states": 57,
+      "in_scope": 45,
+      "eligible_states": 48,
+      "all": {
+        "routes": 3052,
+        "completed": 2055,
+        "reviewed": 997,
+        "failed": 0,
+        "passed": 3052,
+        "calls": 426191,
+        "correct": 426191,
+        "finish_calls": 9217,
+        "finish_correct": 9217,
+        "drive_ticks": 214013113
+      },
+      "later": {
+        "routes": 1492,
+        "completed": 1037,
+        "reviewed": 455,
+        "failed": 0,
+        "passed": 1492,
+        "calls": 207622,
+        "correct": 207622,
+        "finish_calls": 4603,
+        "finish_correct": 4603,
+        "drive_ticks": 109459937
+      }
+    },
+    "qwen": {
+      "total_states": 60,
+      "states": 60,
+      "in_scope": 48,
+      "eligible_states": 48,
+      "all": {
+        "routes": 3052,
+        "completed": 2055,
+        "reviewed": 997,
+        "failed": 0,
+        "passed": 3052,
+        "calls": 426191,
+        "correct": 426191,
+        "finish_calls": 9217,
+        "finish_correct": 9217,
+        "drive_ticks": 214013113
+      },
+      "later": {
+        "routes": 1492,
+        "completed": 1037,
+        "reviewed": 455,
+        "failed": 0,
+        "passed": 1492,
+        "calls": 207622,
+        "correct": 207622,
+        "finish_calls": 4603,
+        "finish_correct": 4603,
+        "drive_ticks": 109459937
+      }
+    },
+    "explicit_rule": {
+      "total_states": 60,
+      "states": 60,
+      "in_scope": 48,
+      "eligible_states": 48,
+      "all": {
+        "routes": 3052,
+        "completed": 2055,
+        "reviewed": 997,
+        "failed": 0,
+        "passed": 3052,
+        "calls": 426191,
+        "correct": 426191,
+        "finish_calls": 9217,
+        "finish_correct": 9217,
+        "drive_ticks": 214013113
+      },
+      "later": {
+        "routes": 1492,
+        "completed": 1037,
+        "reviewed": 455,
+        "failed": 0,
+        "passed": 1492,
+        "calls": 207622,
+        "correct": 207622,
+        "finish_calls": 4603,
+        "finish_correct": 4603,
+        "drive_ticks": 109459937
+      }
+    }
+  }
+}

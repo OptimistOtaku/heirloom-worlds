@@ -1,0 +1,53 @@
+{
+  "all": {
+    "n": 430179,
+    "top2": 383556,
+    "correct": 346453,
+    "0.09_accepted": 209762,
+    "0.09_correct": 205113,
+    "0.09_forced": 3052,
+    "0.20_accepted": 265752,
+    "0.20_correct": 254031,
+    "0.20_forced": 3052,
+    "0.30_accepted": 302361,
+    "0.30_correct": 281982,
+    "0.30_forced": 3052,
+    "0.40_accepted": 332922,
+    "0.40_correct": 301976,
+    "0.40_forced": 3052
+  },
+  "later": {
+    "n": 209442,
+    "top2": 187749,
+    "correct": 170005,
+    "0.09_accepted": 102603,
+    "0.09_correct": 100450,
+    "0.09_forced": 1492,
+    "0.20_accepted": 130340,
+    "0.20_correct": 124830,
+    "0.20_forced": 1492,
+    "0.30_accepted": 148147,
+    "0.30_correct": 138620,
+    "0.30_forced": 1492,
+    "0.40_accepted": 163210,
+    "0.40_correct": 148549,
+    "0.40_forced": 1492
+  },
+  "earlier_or_same": {
+    "n": 220737,
+    "top2": 195807,
+    "correct": 176448,
+    "0.09_accepted": 107159,
+    "0.09_correct": 104663,
+    "0.09_forced": 1560,
+    "0.20_accepted": 135412,
+    "0.20_correct": 129201,
+    "0.20_forced": 1560,
+    "0.30_accepted": 154214,
+    "0.30_correct": 143362,
+    "0.30_forced": 1560,
+    "0.40_accepted": 169712,
+    "0.40_correct": 153427,
+    "0.40_forced": 1560
+  }
+}

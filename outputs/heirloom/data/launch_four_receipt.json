@@ -1,0 +1,23 @@
+{
+  "all": {
+    "n": 430179,
+    "correct": 343032,
+    "top2": 383556,
+    "top4": 410817,
+    "third_or_fourth": 6530,
+    "extra_hits": 2546
+  },
+  "later": {
+    "n": 209442,
+    "correct": 168193,
+    "top2": 187749,
+    "top4": 200498,
+    "third_or_fourth": 2986,
+    "extra_hits": 1172
+  },
+  "model_sha256": "0be4e1f04a04b718b242eb472c36f7ab62d0917e731fb6fcc19fd09b43e7bba0",
+  "decisions_sha256": "c7b9293aa99bb56494ac52078d084d0168187427789353a7d83cb54754553db5",
+  "sdk": "0.3.8",
+  "metric": "fi.alk.evals.Equals",
+  "comparisons": 430179
+}

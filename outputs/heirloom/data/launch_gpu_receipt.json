@@ -1,0 +1,145 @@
+{
+  "sdk": "0.3.8",
+  "metric": "fi.alk.evals.Equals",
+  "comparisons": 240,
+  "device": "Tesla T4",
+  "digest": "e2a4766d3211bbc69853b86d21fd41869e16c672151c3a308dd4d3594a64c46c",
+  "models": {
+    "llama": {
+      "before": {
+        "menu_correct": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "state_correct": 60,
+        "distinct_prompts": 60,
+        "all": {
+          "routes": 3052,
+          "calls": 430179,
+          "correct": 430179,
+          "finish_calls": 12208,
+          "finish_correct": 12208,
+          "completed": 3052,
+          "passed": 3052,
+          "drive_ticks": 309166009
+        },
+        "later": {
+          "routes": 1492,
+          "calls": 209442,
+          "correct": 209442,
+          "finish_calls": 5968,
+          "finish_correct": 5968,
+          "completed": 1492,
+          "passed": 1492,
+          "drive_ticks": 153639574
+        }
+      },
+      "after": {
+        "menu_correct": [
+          8,
+          9,
+          8,
+          9,
+          8,
+          5
+        ],
+        "state_correct": 47,
+        "distinct_prompts": 60,
+        "all": {
+          "routes": 3052,
+          "calls": 141209,
+          "correct": 138472,
+          "failed": 2737,
+          "finish_calls": 3019,
+          "finish_correct": 3019,
+          "reviewed": 315,
+          "passed": 315
+        },
+        "later": {
+          "routes": 1492,
+          "calls": 68744,
+          "correct": 67397,
+          "failed": 1347,
+          "finish_calls": 1509,
+          "finish_correct": 1509,
+          "reviewed": 145,
+          "passed": 145
+        }
+      }
+    },
+    "qwen": {
+      "before": {
+        "menu_correct": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "state_correct": 60,
+        "distinct_prompts": 60,
+        "all": {
+          "routes": 3052,
+          "calls": 430179,
+          "correct": 430179,
+          "finish_calls": 12208,
+          "finish_correct": 12208,
+          "completed": 3052,
+          "passed": 3052,
+          "drive_ticks": 309166009
+        },
+        "later": {
+          "routes": 1492,
+          "calls": 209442,
+          "correct": 209442,
+          "finish_calls": 5968,
+          "finish_correct": 5968,
+          "completed": 1492,
+          "passed": 1492,
+          "drive_ticks": 153639574
+        }
+      },
+      "after": {
+        "menu_correct": [
+          10,
+          10,
+          10,
+          9,
+          10,
+          9
+        ],
+        "state_correct": 58,
+        "distinct_prompts": 60,
+        "all": {
+          "routes": 3052,
+          "calls": 426191,
+          "correct": 425515,
+          "finish_calls": 9217,
+          "finish_correct": 9217,
+          "failed": 676,
+          "completed": 1379,
+          "passed": 2376,
+          "drive_ticks": 143673007,
+          "reviewed": 997
+        },
+        "later": {
+          "routes": 1492,
+          "calls": 207622,
+          "correct": 207285,
+          "finish_calls": 4603,
+          "finish_correct": 4603,
+          "completed": 700,
+          "passed": 1155,
+          "drive_ticks": 74570445,
+          "failed": 337,
+          "reviewed": 455
+        }
+      }
+    }
+  }
+}
