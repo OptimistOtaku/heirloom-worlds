@@ -6,6 +6,8 @@
 /outputs/*.webm
 /outputs/heirloom/film/*.h264
 /outputs/Handover-evidence.html
+/outputs/Heirloom-8B-handoff.ipynb
+/outputs/Heirloom-Launch-Evidence.html
 .env
 .env.*
 *.pyc
